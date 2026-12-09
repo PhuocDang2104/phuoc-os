@@ -59,7 +59,7 @@
 .home-portal {
   position: relative;
   isolation: isolate;
-  background: #060608;
+  background: #000;
   color: #eeeaf7;
   min-height: 85svh;
   outline: none;
@@ -92,9 +92,6 @@
 .home-continue:hover {
   color: #e1d5ff;
 }
-.home-portal-rim {
-  display: none;
-}
 .home-hero-track[data-scroll-ready="true"] {
   height: 222svh;
 }
@@ -112,18 +109,11 @@
 .home-hero-track[data-scroll-ready="true"] .home-scroll-cue {
   opacity: var(--cue-opacity, 1);
 }
-.home-hero-track[data-scroll-ready="true"] .home-portal,
-.home-hero-track[data-scroll-ready="true"] .home-portal-rim {
+.home-hero-track[data-scroll-ready="true"] .home-portal {
   position: absolute;
   inset: 0;
   min-height: 0;
   clip-path: circle(var(--portal-radius, 0px) at 46% 91%);
-}
-.home-hero-track[data-scroll-ready="true"] .home-portal-rim {
-  display: block;
-  pointer-events: none;
-  background: linear-gradient(120deg, #3d3355, #c1b1f2 42%, #605b88 75%, #1c1c2b);
-  clip-path: circle(calc(var(--portal-radius, 0px) + var(--portal-rim, 0px)) at 46% 91%);
 }
 .home-hero-track[data-scroll-ready="true"] .home-portal-content {
   height: 100%;
@@ -166,9 +156,6 @@
   .home-desktop-wrap .spatial-experience {
     height: calc(100svh - var(--topbar-height));
     bottom: auto;
-  }
-  .home-portal-rim {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

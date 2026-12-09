@@ -123,11 +123,9 @@ export function HomeExperience() {
         return;
       }
 
-      // A lavender rim closes around the dark aperture as it fills the viewport.
       const aperture = smooth(clamp((progress - 0.05) / 0.52));
       const radius = Math.hypot(screen.clientWidth * 0.54, height * 0.91) * 1.025 * aperture;
       root.style.setProperty("--portal-radius", `${radius.toFixed(2)}px`);
-      root.style.setProperty("--portal-rim", `${(Math.sin(aperture * Math.PI) * 14).toFixed(2)}px`);
       root.style.setProperty("--desk-scale", String(1 - smooth(progress) * 0.035));
       root.style.setProperty("--desk-lift", `${-smooth(progress) * 22}px`);
       root.style.setProperty("--intro-opacity", String(smooth(clamp((progress - 0.52) / 0.27))));
@@ -200,7 +198,6 @@ export function HomeExperience() {
               <ArrowDown size={15} aria-hidden="true" />
             </a>
           </div>
-          <div className="home-portal-rim" aria-hidden="true" />
           <div className="home-portal" id="overview" ref={portal} tabIndex={-1}>
             <div className="home-portal-grid" aria-hidden="true" />
             <div className="home-portal-content">

@@ -84,10 +84,11 @@ SOURCES = {
     "depth": Source(
         "JetODE · Depth completion",
         "/research/depth-completion",
-        "Ongoing research on real-time dense depth completion for low-cost autonomous "
-        "systems with MobileNetV4 and a Neural ODE. The CV describes a 583K-parameter "
-        "model and a static versus adaptive solver comparison. Final publication "
-        "details and metrics have not been announced in the portfolio.",
+        "Research manuscript on dense metric depth completion from RGB and sparse LiDAR. "
+        "JetODE evolves second-order surface jets on a stride-four grid with four neural field "
+        "evaluations. JetODE-Small achieves 776.60 mm RMSE on KITTI validation and 46.45 ms "
+        "median GPU-to-GPU latency at batch one on a Jetson Orin NX using mixed-precision "
+        "TensorRT with CUDA Graphs.",
     ),
     "mri": Source(
         "MRI segmentation & diffusion",

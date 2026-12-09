@@ -11,13 +11,21 @@ export type GalleryItem = {
 };
 export const galleryItems: GalleryItem[] = [
   {
+    id: "estagent",
+    title: "Estagent · 3D Property Tours",
+    category: "PROJECT / 2026",
+    art: "vision",
+    src: "/portfolio/projects/estagent.png",
+    action: { href: "/work/estagent" },
+  },
+  {
     id: "vnpt-meetmate",
     title: "Minute · Agentic AI",
     category: "PROJECT / 2025",
     art: "chip",
     src: "/portfolio/projects/vnpt-ai-banner.png",
     action: {
-      href: "/work",
+      href: "/work/vnpt-meetmate",
     },
   },
   {
@@ -27,7 +35,7 @@ export const galleryItems: GalleryItem[] = [
     art: "chip",
     src: "/portfolio/projects/iot_challenge_banner.png",
     action: {
-      href: "/work",
+      href: "/work/fpt-iot",
     },
   },
   {
@@ -37,7 +45,7 @@ export const galleryItems: GalleryItem[] = [
     art: "chip",
     src: "/portfolio/projects/pillars.svg",
     action: {
-      href: "/work",
+      href: "/work/pillars",
     },
   },
   {
@@ -45,9 +53,9 @@ export const galleryItems: GalleryItem[] = [
     title: "GreenFlow · Digital Twin",
     category: "PROJECT / 2026",
     art: "chip",
-    src: "/portfolio/projects/greenflow.svg",
+    src: "/portfolio/projects/evidence/greenflow-3d.webp",
     action: {
-      href: "/work",
+      href: "/work/greenflow",
     },
   },
   {
@@ -57,7 +65,7 @@ export const galleryItems: GalleryItem[] = [
     art: "chip",
     src: "/portfolio/projects/intel_ai_banner.png",
     action: {
-      href: "/work",
+      href: "/work/aiming",
     },
   },
   {
@@ -67,7 +75,7 @@ export const galleryItems: GalleryItem[] = [
     art: "chip",
     src: "/portfolio/projects/humanlog2025_banner.png",
     action: {
-      href: "/work",
+      href: "/work/savina",
     },
   },
   {
@@ -75,9 +83,9 @@ export const galleryItems: GalleryItem[] = [
     title: "xLSTM · Stock Selection",
     category: "COURSE PROJECT",
     art: "chip",
-    src: "/portfolio/projects/xlstm.svg",
+    src: "/portfolio/projects/evidence/xlstm-stability.webp",
     action: {
-      href: "/work",
+      href: "/work/xlstm-ranking",
     },
   },
   {
@@ -87,17 +95,17 @@ export const galleryItems: GalleryItem[] = [
     art: "vision",
     src: "/portfolio/research/wrist-fall-overview.png",
     action: {
-      href: "/research",
+      href: "/research/wrist-fall",
     },
   },
   {
     id: "depth-completion",
     title: "Depth Completion · JetODE",
-    category: "IN PROGRESS",
+    category: "RESEARCH MANUSCRIPT",
     art: "vision",
-    src: "/portfolio/research/depth-completion.svg",
+    src: "/portfolio/research/jetode/preview.webp",
     action: {
-      href: "/research",
+      href: "/research/depth-completion",
     },
   },
   {
@@ -107,7 +115,7 @@ export const galleryItems: GalleryItem[] = [
     art: "vision",
     src: "/portfolio/research/mri-segmentation.svg",
     action: {
-      href: "/research",
+      href: "/research/mri-segmentation-diffusion",
     },
   },
 ];

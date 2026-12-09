@@ -256,31 +256,17 @@
     clip-path: circle(200vmax at calc(100% - 130px) 19px);
   }
 }
-@property --route-radius {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
 .route-aperture {
   position: fixed;
   inset: 0;
   z-index: 79;
   pointer-events: none;
   visibility: hidden;
-  background: radial-gradient(ellipse at 50% 39%, #211633, #0d0913 68%);
+  background: #000;
+  clip-path: circle(0 at 46% 91%);
 }
-.route-aperture[data-phase] {
+.route-aperture[data-phase="cover"] {
   visibility: visible;
-}
-.route-aperture[data-phase="reveal"] {
-  mask-image: radial-gradient(
-    circle at 50% 39%,
-    transparent calc(var(--route-radius) - 16px),
-    #000 var(--route-radius)
-  );
-}
-:root[data-theme="light"] .route-aperture {
-  background: radial-gradient(ellipse at 50% 39%, #e3d9f5, #f5f0fa 68%);
 }
 @media (min-width: 761px) and (max-width: 850px) {
   .topbar-clock,

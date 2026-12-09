@@ -12,6 +12,7 @@ import { ContactSection } from "./contact-section";
 import { ProjectCarousel } from "./project-carousel";
 import { AwardResult } from "../ui/award-result";
 import { useCertificateRotation } from "../ui/use-certificate-rotation";
+import { AchievementSparkles } from "./achievement-sparkles";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
@@ -430,11 +431,15 @@ export function PortfolioOverview() {
         id="overview-achievements"
         aria-labelledby="ov-achievements-title"
       >
-        <div className="ov-section ov-museum-heading ov-reveal">
-          <h2 id="ov-achievements-title">The Achievement Room</h2>
-          <Link href="/awards" className="ov-link">
-            Awards archive <Icon name="external" size={16} />
-          </Link>
+        <div className="ov-museum-intro">
+          <div className="ov-museum-aurora" aria-hidden="true" />
+          <AchievementSparkles />
+          <div className="ov-section ov-museum-heading ov-reveal">
+            <h2 id="ov-achievements-title">The Achievement Room</h2>
+            <Link href="/awards" className="ov-link">
+              Awards archive <Icon name="external" size={16} />
+            </Link>
+          </div>
         </div>
         <div
           className="ov-museum"

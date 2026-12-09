@@ -78,7 +78,7 @@ test("overview remains readable with reduced motion and light theme", async ({ p
   await expect(page.locator(".ov-metric-value")).toHaveText(["1", "7", "2", "50"]);
   await expect(page.locator(".ov-exhibit")).toHaveCount(6);
   await expect(page.locator(".home-portal")).not.toHaveAttribute("inert");
-  await expect(page.locator(".home-portal")).toHaveCSS("background-color", "rgb(6, 6, 8)");
+  await expect(page.locator(".home-portal")).toHaveCSS("background-color", "rgb(0, 0, 0)");
   await page.locator("#overview-contact").scrollIntoViewIfNeeded();
   await expect(page.locator(".ov-contact-email")).toHaveAttribute(
     "href",
@@ -108,13 +108,13 @@ test("project carousel advances with controls and keyboard", async ({ page }) =>
   );
   await page.getByRole("link", { name: "Explore Minute", exact: true }).click();
   await expect(page).toHaveURL(/\/work\/vnpt-meetmate$/);
-  await expect(page.locator(".archive-article h2")).toContainText("Minute");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Minute");
   await expect(page.getByRole("link", { name: "Work", exact: true }).first()).toHaveAttribute(
     "aria-current",
     "page",
   );
   await page.reload();
-  await expect(page.locator(".archive-article h2")).toContainText("Minute");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Minute");
 });
 
 test("small laptop fits the résumé beside the panels and moves focus into the overview", async ({

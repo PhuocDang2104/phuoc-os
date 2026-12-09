@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { sections, type SectionId } from "@/lib/portfolio";
 import { Icon } from "@/components/ui/icon";
 import { EditorialArchive } from "@/components/editorial-archive";
+import { EditorialFrame } from "@/components/editorial-frame";
 import { AwardsWall } from "@/components/awards-wall";
 import { SocialPage } from "@/components/social-page";
 
@@ -22,7 +23,9 @@ export async function generateMetadata({
 export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
   if (!(section in sections)) notFound();
-  if (section === "work" || section === "research") return <EditorialArchive area={section} />;
+  if (section === "work" || section === "research") {
+    return <EditorialFrame area={section}><EditorialArchive area={section} /></EditorialFrame>;
+  }
   if (section === "awards") return <AwardsWall />;
   if (section === "social") return <SocialPage />;
   const content = sections[section as SectionId];

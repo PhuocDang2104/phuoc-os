@@ -62,7 +62,8 @@ test("Contact opens beside Awards without changing route, and Social shows verif
   await expect(page.getByRole("heading", { name: "SAVINA" })).toBeVisible();
   await expect(page.getByRole("img", { name: "SAVINA team at HumanLog 2025" })).toBeVisible();
   await page.goto("/research");
-  await page.getByRole("button", { name: /Explainable Wrist-Based Fall Detection/ }).click();
+  await page.getByRole("link", { name: /Explainable Wrist-Based Fall Detection/ }).click();
+  await expect(page).toHaveURL(/\/research\/wrist-fall$/);
   const paper = page.getByRole("link", { name: "Read paper PDF" });
   await expect(paper).toHaveAttribute("href", "/portfolio/research/wrist-fall-detection.pdf");
   const response = await request.head("/portfolio/research/wrist-fall-detection.pdf");
@@ -71,43 +72,62 @@ test("Contact opens beside Awards without changing route, and Social shows verif
 });
 
 test("theme and social links work across routes and reload", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  const header = page.locator(".topbar");
+  const darkHeader = await header.evaluate((bar) => getComputedStyle(bar).backgroundColor);
   await expect(page.locator(".topbar").getByRole("link", { name: "GitHub" })).toBeVisible();
   await expect(page.locator(".topbar").getByRole("link", { name: "LinkedIn" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Work" }).click();
+  await expect(page).toHaveURL(/\/work$/);
+  await expect(page.locator("main")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(header).toHaveCSS("background-color", darkHeader);
   await page.getByRole("button", { name: "Switch to light mode" }).click();
   await expect.poll(() => page.locator("html").getAttribute("data-theme")).toBe("light");
   await page
     .getByRole("navigation", { name: "Main navigation" })
-    .getByRole("link", { name: "Work" })
+    .getByRole("link", { name: "Research" })
     .click();
+  await expect(page).toHaveURL(/\/research$/);
+  await expect(page.locator("main")).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.reload();
   await expect(page.getByRole("button", { name: "Switch to dark mode" })).toBeVisible();
 });
 
-test("Work and Research have searchable folders and readable articles", async ({ page }) => {
-  for (const [area, folder, query, title] of [
-    ["work", "AI systems", "GreenFlow", "GreenFlow · Agentic Digital Twin"],
-    ["research", "Computer vision", "JetODE", "Depth Completion · JetODE"],
-  ]) {
+test("Work and Research have project directories and searchable indexes", async ({ page }) => {
+  const archives = [
+    { area: "work", title: "Estagent", id: "estagent", outline: ["Problem", "Approach", "Method", "Results", "Links"] },
+    { area: "research", title: "JetODE", id: "depth-completion", outline: ["Abstract", "Method", "Results", "Links"] },
+  ];
+  for (const { area, title, id, outline } of archives) {
     await page.goto(`/${area}`);
-    await page
-      .getByRole("complementary", { name: `${area} folders` })
-      .getByRole("button", { name: new RegExp(folder) })
-      .click();
+    const sidebar = page.getByRole("complementary", { name: new RegExp(`${area} directory`, "i") });
+    const file = sidebar.getByRole("link", { name: title, exact: true });
+    await expect(file).toHaveAttribute("href", `/${area}/${id}`);
+    if (area === "work") await expect(sidebar.getByRole("link", { name: "GreenFlow" })).toBeVisible();
     const search = page.getByRole("searchbox", { name: `Search ${area} articles` });
-    await search.fill(query);
+    await search.fill(title);
     await expect(page.locator(".archive-row")).toHaveCount(1);
     const thumbnail = page.locator(".archive-row .editorial-thumbnail");
     const imageBox = (await thumbnail.boundingBox())!;
     expect(imageBox.width / imageBox.height).toBeCloseTo(16 / 9, 1);
-    const sidebar = page.getByRole("complementary", { name: `${area} folders` });
     await expect(sidebar).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    await page.getByRole("button", { name: new RegExp(title) }).click();
-    await expect(page.locator(".archive-article h2")).toHaveText(title);
-    await page.getByRole("button", { name: "BACK TO INDEX" }).click();
+    await page.locator(".archive-row").click();
+    await expect(page).toHaveURL(new RegExp(`/${area}/${id}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(title);
+    await expect(file).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("main")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(page.getByRole("navigation", { name: "On this page" }).getByRole("link")).toHaveText(outline);
+    if (area === "research") {
+      const comparison = page.getByRole("slider", { name: /Compare RGB input/ });
+      await comparison.focus();
+      await comparison.press("ArrowRight");
+      await expect(comparison).toHaveValue("48");
+    }
+    await page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: area === "work" ? "Work" : "Research" }).click();
     await search.fill("no-note-has-this-phrase");
-    await expect(page.getByText("No matching notes.")).toBeVisible();
+    await expect(page.getByRole("heading", { name: /No matching/ })).toBeVisible();
   }
 });
 
