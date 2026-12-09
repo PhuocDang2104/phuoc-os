@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
+import { profile } from "./lib/portfolio";
 
 const nextConfig: NextConfig = {
+  ...(process.env.PORTFOLIO_STANDALONE === "1" ? { output: "standalone" as const } : {}),
   devIndicators: false,
   poweredByHeader: false,
   async headers() {
@@ -18,7 +20,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Disposition",
-            value: 'inline; filename="Dang_Nhu_Phuoc_CV_OLP_AI.pdf"',
+            value: `inline; filename="${profile.resumeFilename}"`,
           },
         ],
       },

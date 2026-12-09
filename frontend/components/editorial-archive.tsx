@@ -2,16 +2,24 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { entries, type EditorialArea } from "@/lib/editorial";
 import { Icon } from "./ui/icon";
 import { EditorialThumbnail } from "./editorial-thumbnail";
 
-export function EditorialArchive({ area }: { area: EditorialArea }) {
+export function EditorialArchive({
+  area,
+  initialArticle,
+}: {
+  area: EditorialArea;
+  initialArticle?: string;
+}) {
+  const router = useRouter();
   const content = entries.filter((entry) => entry.area === area);
   const categories = [...new Set(content.map((entry) => entry.category))];
   const [folder, setFolder] = useState("All notes");
   const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(initialArticle ?? null);
   const searchInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
@@ -37,6 +45,10 @@ export function EditorialArchive({ area }: { area: EditorialArea }) {
     });
   })();
   const article = content.find((entry) => entry.id === selected);
+  function clearArticle() {
+    setSelected(null);
+    if (initialArticle) router.replace(`/${area}`, { scroll: false });
+  }
   return (
     <main id="main" className="archive-page">
       <div className="archive-breadcrumb mono">
@@ -57,7 +69,7 @@ export function EditorialArchive({ area }: { area: EditorialArea }) {
               aria-pressed={folder === category}
               onClick={() => {
                 setFolder(category);
-                setSelected(null);
+                clearArticle();
               }}
             >
               <Icon name="folder" size={13} />
@@ -91,7 +103,7 @@ export function EditorialArchive({ area }: { area: EditorialArea }) {
                 value={query}
                 onChange={(event) => {
                   setQuery(event.target.value);
-                  setSelected(null);
+                  clearArticle();
                 }}
               />
               <kbd>/</kbd>
@@ -99,7 +111,7 @@ export function EditorialArchive({ area }: { area: EditorialArea }) {
           </div>
           {article ? (
             <article className="archive-article">
-              <button className="archive-back mono" onClick={() => setSelected(null)}>
+              <button className="archive-back mono" onClick={clearArticle}>
                 <Icon name="previous" size={13} /> BACK TO INDEX
               </button>
               <div className="archive-article-meta mono">
@@ -109,7 +121,28 @@ export function EditorialArchive({ area }: { area: EditorialArea }) {
               <h2>{article.title}</h2>
               <p className="archive-article-lead">{article.summary}</p>
               <EditorialThumbnail id={article.id} src={article.thumbnail} />
-              {article.document && <a className="archive-document" href={article.document.href} target="_blank" rel="noreferrer"><Icon name="file" size={15} /> {article.document.label} <Icon name="external" size={14} /></a>}
+              {article.document && (
+                <a
+                  className="archive-document"
+                  href={article.document.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Icon name="file" size={15} /> {article.document.label}{" "}
+                  <Icon name="external" size={14} />
+                </a>
+              )}
+              {article.source && (
+                <a
+                  className="archive-document"
+                  href={article.source}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Icon name="github" size={15} /> View repository{" "}
+                  <Icon name="external" size={14} />
+                </a>
+              )}
               <div className="archive-tags">
                 {article.tags.map((tag) => (
                   <span key={tag}>{tag}</span>
@@ -126,7 +159,7 @@ export function EditorialArchive({ area }: { area: EditorialArea }) {
                   </section>
                 ))}
               </div>
-              <button className="archive-back mono" onClick={() => setSelected(null)}>
+              <button className="archive-back mono" onClick={clearArticle}>
                 <Icon name="previous" size={13} /> ALL NOTES
               </button>
             </article>

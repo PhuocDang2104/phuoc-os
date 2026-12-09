@@ -1,4 +1,4 @@
-import { Desktop } from "@/components/desktop/desktop";
+import { HomeExperience } from "@/components/home/home-experience";
 export default function HomePage() {
-  return <Desktop />;
+  return <HomeExperience />;
 }

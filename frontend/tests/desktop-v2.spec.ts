@@ -13,7 +13,9 @@ test("compact chrome and file launcher leave the desktop free of decorative text
   await expect(
     page.locator(".desktop-intro, .desktop-watermark, .desktop-note, .workspace-context"),
   ).toHaveCount(0);
-  await page.getByRole("button", { name: "Close About me", exact: true }).click();
+  await expect(
+    page.locator(".window-about, .spatial-camera-controls, .milo-chat-handle"),
+  ).toHaveCount(0);
   await page.getByRole("button", { name: "Close Journey", exact: true }).click();
   await page.getByRole("button", { name: "Close Resume.pdf", exact: true }).click();
   await expect(page.locator(".app-window")).toHaveCount(0);
@@ -57,7 +59,9 @@ test("gallery opens at the bottom, loops, pauses, drags, and restores", async ({
 
 test("NAV.AI is a compact Home popup and project shortcut opens the carousel", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Draw to navigate", exact: true }).click();
+  await page.getByRole("button", { name: "Open command palette" }).click();
+  await page.getByRole("combobox").fill("Draw to navigate");
+  await page.getByRole("combobox").press("Enter");
   const popup = page.getByRole("region", { name: "Draw to navigate", exact: true });
   await expect(popup.getByRole("heading", { name: "Where to?" })).toBeVisible();
   expect((await popup.boundingBox())!.width).toBeLessThanOrEqual(425);
@@ -75,7 +79,9 @@ test("NAV.AI stays open and in place across navigation until explicitly closed",
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Draw to navigate", exact: true }).click();
+  await page.getByRole("button", { name: "Open command palette" }).click();
+  await page.getByRole("combobox").fill("Draw to navigate");
+  await page.getByRole("combobox").press("Enter");
   const popup = page.getByRole("region", { name: "Draw to navigate", exact: true });
   const before = (await popup.boundingBox())!;
   await popup.getByRole("button", { name: "1 Work experience" }).click();

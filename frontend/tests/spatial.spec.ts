@@ -11,7 +11,7 @@ test("Segmentation keeps its outer layer while the cursor core shows surface nor
   await expect(page.locator(".spatial-experience")).toHaveAttribute("data-ready", "true", {
     timeout: 30000,
   });
-  await page.getByRole("button", { name: "Focus scene", exact: true }).click();
+  await page.evaluate(() => window.dispatchEvent(new Event("phuoc:focus-scene")));
   const canvas = page.locator(".spatial-canvas");
   const box = (await canvas.boundingBox())!;
   const x = box.x + box.width * 0.59,
@@ -70,7 +70,7 @@ test("the real 3D scene renders distinct perception modes and retains the desk",
   const experience = page.getByRole("region", { name: "Interactive spatial intelligence scene" });
   await expect(experience).toHaveAttribute("data-ready", "true", { timeout: 30000 });
   await expect(experience).toHaveAttribute("data-mode", "segments");
-  await page.getByRole("button", { name: "Focus scene", exact: true }).click();
+  await page.evaluate(() => window.dispatchEvent(new Event("phuoc:focus-scene")));
   const modes = page.getByRole("group", { name: "Research areas" }).getByRole("button");
   await expect(modes.nth(0)).toHaveText("Segmentation");
   await expect(modes.nth(1)).toHaveText("3D & Object");
@@ -112,7 +112,7 @@ test("the real 3D scene renders distinct perception modes and retains the desk",
   ]) {
     await page.getByRole("button", { name, exact: true }).click();
     await expect(rendered).toHaveAttribute("data-mode", mode);
-    await expect(page.getByRole("img", { name: `${name} illustration` })).toBeVisible();
+    await expect(page.getByLabel(`${name} video preview`, { exact: true })).toBeVisible();
     const box = (await canvas.boundingBox())!;
     await page.mouse.move(box.x + box.width * 0.65, box.y + box.height * 0.52);
     await page.waitForTimeout(100);
@@ -140,7 +140,7 @@ test("the real 3D scene renders distinct perception modes and retains the desk",
   await page.getByRole("button", { name: "3D & Object", exact: true }).click();
   await expect(rendered).toHaveAttribute("data-vector-count", "0");
   await page.getByRole("button", { name: "Return to desk", exact: true }).click();
-  await expect(page.getByRole("region", { name: "About me", exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Resume.pdf", exact: true })).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   ).toBeTruthy();
@@ -156,7 +156,7 @@ test("pointer reveal fades back to clay, geometry is pickable, and context loss 
   await expect(page.locator(".spatial-experience")).toHaveAttribute("data-ready", "true", {
     timeout: 30000,
   });
-  await page.getByRole("button", { name: "Focus scene", exact: true }).click();
+  await page.evaluate(() => window.dispatchEvent(new Event("phuoc:focus-scene")));
   await page.getByRole("button", { name: "Pause traffic", exact: true }).click();
   const canvas = page.locator(".spatial-canvas");
   await page.mouse.move(10, 10);
@@ -236,23 +236,18 @@ test("pointer reveal fades back to clay, geometry is pickable, and context loss 
   }
 });
 
-test("actor inspection keeps its identity through camera changes and supports pause", async ({
-  page,
-}) => {
+test("actor inspection uses Street view and supports pause", async ({ page }) => {
   await page.goto("/?spatialDebug=1");
   await expect(page.locator(".spatial-experience")).toHaveAttribute("data-ready", "true", {
     timeout: 30000,
   });
-  await page.getByRole("button", { name: "Focus scene", exact: true }).click();
+  await page.evaluate(() => window.dispatchEvent(new Event("phuoc:focus-scene")));
   await page.getByLabel("Inspect scene actor").selectOption("CAR_004");
   const inspector = page.getByRole("complementary", { name: "Scene object inspector" });
   await expect(inspector).toContainText("CAR_004");
   await expect(inspector).toContainText("COMPUTED DISTANCES");
-  for (const view of ["top", "street", "isometric"]) {
-    await page.getByRole("button", { name: `${view} view`, exact: true }).click();
-    await expect(page.locator(".spatial-renderer")).toHaveAttribute("data-view", view);
-    await expect(inspector).toContainText("CAR_004");
-  }
+  await expect(page.locator(".spatial-renderer")).toHaveAttribute("data-view", "street");
+  await expect(page.getByRole("group", { name: "Camera view" })).toHaveCount(0);
   await page.getByRole("button", { name: "Pause traffic", exact: true }).click();
   await expect(page.locator(".spatial-renderer")).toHaveAttribute("data-paused", "true");
   await page.getByRole("button", { name: "Play traffic", exact: true }).click();

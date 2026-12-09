@@ -10,7 +10,7 @@ import { AppContent } from "./app-content";
 import { WorkGallery } from "./work-gallery";
 
 const SpatialExperience = dynamic(() => import("../spatial/spatial-experience"), { ssr: false });
-const profileApps: AppId[] = ["about", "gallery", "draw", "resume", "journey", "certifications"];
+const profileApps: AppId[] = ["gallery", "resume", "journey", "certifications"];
 const appOrder = Object.keys(apps);
 
 export function Desktop() {
@@ -34,13 +34,13 @@ export function Desktop() {
     .sort((a, b) => appOrder.indexOf(a.id) - appOrder.indexOf(b.id));
   const minimized = windows.filter((window) => window.minimized);
   return (
-    <main
-      id="main"
+    <section
+      aria-label="Interactive engineering workspace"
       className={`desktop workspace-0${galleryOpen && !focused ? " has-gallery" : ""}${focused ? " is-scene-focused" : ""}`}
       tabIndex={0}
     >
       <h1 className="sr-only">Dang Nhu Phuoc — personal engineering workspace</h1>
-      <SpatialExperience focused={focused} onToggleFocus={() => setFocused((value) => !value)} />
+      <SpatialExperience />
       <nav className="app-launcher" aria-label="Desktop apps">
         {profileApps.map((id) => (
           <button
@@ -69,6 +69,11 @@ export function Desktop() {
         ))}
       </div>
       {galleryOpen && !focused && <WorkGallery />}
+      {focused && (
+        <button className="desktop-return button" onClick={() => setFocused(false)}>
+          <Icon name="minimize" size={13} /> Return to desk
+        </button>
+      )}
       {minimized.length > 0 && (
         <div className="minimized-tray" aria-label="Minimized windows">
           {minimized.map((window) => (
@@ -80,6 +85,6 @@ export function Desktop() {
           ))}
         </div>
       )}
-    </main>
+    </section>
   );
 }

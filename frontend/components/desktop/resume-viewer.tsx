@@ -32,7 +32,7 @@ export function ResumeViewer() {
             <span>{fitWidth ? "Fit page" : "Enlarge"}</span>
           </button>
           <a className="button button-light" href={profile.resume}
-            download="Dang_Nhu_Phuoc_CV_OLP_AI.pdf">
+            download={profile.resumeFilename}>
             Download <Icon name="download" size={14} />
           </a>
         </div>

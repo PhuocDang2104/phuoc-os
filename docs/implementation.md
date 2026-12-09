@@ -1,5 +1,45 @@
 # Phase 1 — Repo foundation & Home
 
+## Home overview — December 2026
+
+Home now continues below the OS workspace with a dark overview, in this order:
+tagline and four contextual KPIs, About, Selected Projects, Experience Journey,
+Achievement, and Contact. Edit the curated content in `frontend/lib/overview.ts`.
+Project details retain their evaluation context; the Estagent and PILLARS drawings
+are original explanatory SVGs, while portraits, banners, logos and certificates use
+the existing portfolio assets.
+
+`HomeExperience` uses native document scrolling. On wide screens, the workspace
+recedes slightly and a lavender-edged dark circle reveals the introduction. Below
+1200px, on short screens, and with reduced motion, the same content stays in ordinary
+document flow. There is no wheel interception or additional animation dependency.
+The existing window manager, resume reader and persistent NAV.AI window remain active.
+
+The hero publishes `phuoc:hero-visibility` for Milo and `phuoc:scene-visibility` for
+rendering. Milo moves freely in the visible hero, morphs from 3D to a pixel sprite
+along a jump into the bottom-right corner, and remains a small guide below the hero.
+Returning to the workspace restores roaming. The city and Journey canvas stop
+rendering while hidden. Chat follows PALM's corner-dialog composition and retains
+the existing FastAPI/Groq client, shortcuts and conversation history.
+
+Reference material reviewed was the local `PALM-Dynamic-Landing-UI-Skill.zip` and
+installed `dynamic-product-landing` kit, plus PALM's `ProductGuide.tsx` in the local
+Procurement repository. No directory literally named `Desktop/dynamic-ui` was found.
+Visual references were [Miqdad's projects](https://miqdadbadjuber.id/),
+[Aditya's journey and contact](https://aditya-sai.vercel.app/), and
+[Rishit's museum](https://portfolio.rishit.site/). Their media were not copied.
+
+Overview dialogs use native modal focus management and Escape dismissal. Certificates
+retain their original proportions and support pointer or keyboard rotation. Project
+carousel controls support touch, buttons and arrow keys. Essential text and media
+remain visible without JavaScript; scroll reveals are added only after hydration.
+The lower overview deliberately remains near-black when the OS is in light mode.
+
+Regression coverage lives in `frontend/tests/home-overview.spec.ts`, alongside the
+existing resume, workspace and Milo tests. Browser review included 390×844,
+901×651, 1024×768, 1200×651 and 1440×900. Chat transport was checked with mocked API
+responses; this does not validate a live Groq key or model response.
+
 ## Visual direction
 
 Nền graphite/đen, accent lavender, Geist + Geist Mono self-host, border mảnh,

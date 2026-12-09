@@ -15,20 +15,123 @@ export function useCatMotion({
   reducedMotion,
   paused,
   context,
+  docked = false,
 }: {
   reducedMotion: boolean;
   paused: boolean;
   context: string;
+  docked?: boolean;
 }) {
   const body = useRef<HTMLDivElement>(null);
   const position = useRef({ x: -1, y: -1 });
   const cityPosition = useRef<CityPoint | null>(null);
   const lastCityHeading = useRef(0);
+  const wasDocked = useRef(false);
   const [action, setAction] = useState<CatAction>("sit");
   const [speech, setSpeech] = useState("");
 
   useEffect(() => {
     const element = body.current!;
+    const changedDock = wasDocked.current !== docked;
+    wasDocked.current = docked;
+    if (docked) {
+      // Keep the same companion during the handoff. Its projected 3D pose fades
+      // into the pixel sprite while both travel along one screen-space arc.
+      const source = element.getBoundingClientRect();
+      const from = {
+        x: position.current.x < 0 ? innerWidth - 112 : position.current.x,
+        y: position.current.y < 0 ? innerHeight - 112 : position.current.y,
+        width: source.width || 96,
+        height: source.height || 70,
+      };
+      const point = cityPosition.current;
+      cityPosition.current = null;
+      element.dataset.inCity = "false";
+      element.dataset.dragging = "false";
+      element.dataset.cityActivity = "docked";
+      element.style.opacity = "1";
+      element.style.visibility = "visible";
+      element.style.setProperty("--milo-facing", "-1");
+      element.style.setProperty("--milo-angle", "0deg");
+      let frame = 0;
+      let start = 0;
+      let active = true;
+      let idleTimer: ReturnType<typeof setTimeout> | undefined;
+      let idleStep = 0;
+      const target = () => ({ x: innerWidth - 112, y: innerHeight - 96 });
+      const rest = () => {
+        if (!active || paused || reducedMotion) return;
+        const gestures: CatAction[] = ["sit", "groom", "sit", "lie", "sleep", "stretch"];
+        setAction(gestures[idleStep++ % gestures.length]);
+        idleTimer = setTimeout(rest, 9000 + Math.random() * 6000);
+      };
+      const paintDock = (now: number) => {
+        if (!active) return;
+        if (!start) {
+          start = now;
+          setAction(changedDock && !reducedMotion ? "jump" : "sit");
+          setSpeech("");
+        }
+        const p = reducedMotion || !changedDock ? 1 : Math.min(1, (now - start) / 760);
+        const t = p * p * (3 - 2 * p);
+        const end = target();
+        position.current = {
+          x: from.x + (end.x - from.x) * t,
+          y: from.y + (end.y - from.y) * t - Math.sin(p * Math.PI) * 100,
+        };
+        const width = from.width + (96 - from.width) * t;
+        const height = from.height + (70 - from.height) * t;
+        element.style.width = `${width}px`;
+        element.style.height = `${height}px`;
+        element.style.transform = `translate3d(${position.current.x}px, ${position.current.y}px, 0)`;
+        const blend = point && !reducedMotion ? Math.max(0, 1 - p / 0.65) : 0;
+        element.style.setProperty("--milo-2d-opacity", String(1 - blend));
+        element.dataset.dimension = blend ? "morphing" : "2d";
+        element.dataset.dockState = p < 1 ? "arriving" : "settled";
+        if (point && blend) {
+          getCityBridge()?.companion({
+            point,
+            heading: lastCityHeading.current,
+            action: "jump",
+            blend,
+            facing: -1,
+            screen: { x: position.current.x + width * 0.52, y: position.current.y + height * 0.91 },
+          });
+        } else getCityBridge()?.companion(null);
+        if (p < 1) frame = requestAnimationFrame(paintDock);
+        else {
+          setAction("sit");
+          idleTimer = setTimeout(rest, 9000);
+        }
+      };
+      const resizeDock = () => {
+        cancelAnimationFrame(frame);
+        clearTimeout(idleTimer);
+        position.current = target();
+        element.style.width = "96px";
+        element.style.height = "70px";
+        element.style.transform = `translate3d(${position.current.x}px, ${position.current.y}px, 0)`;
+        element.style.setProperty("--milo-2d-opacity", "1");
+        element.dataset.dimension = "2d";
+        element.dataset.dockState = "settled";
+        getCityBridge()?.companion(null);
+        rest();
+      };
+      frame = requestAnimationFrame(paintDock);
+      window.addEventListener("resize", resizeDock);
+      return () => {
+        active = false;
+        cancelAnimationFrame(frame);
+        clearTimeout(idleTimer);
+        window.removeEventListener("resize", resizeDock);
+        getCityBridge()?.companion(null);
+      };
+    }
+    if (changedDock) {
+      element.style.width = "";
+      element.style.height = "";
+      element.dataset.dockState = "roaming";
+    }
     let frame = 0,
       previous = 0,
       clock = 0,
@@ -1096,6 +1199,6 @@ export function useCatMotion({
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", visibility);
     };
-  }, [reducedMotion, paused, context]);
+  }, [reducedMotion, paused, context, docked]);
   return { body, action, speech };
 }

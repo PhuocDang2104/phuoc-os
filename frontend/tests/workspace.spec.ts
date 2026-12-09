@@ -8,7 +8,7 @@ test("first paint tells the story and all main routes are reachable", async ({ p
       errors.push("Hydration mismatch");
   });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Dang Nhu Phuoc." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /personal engineering workspace/ })).toBeVisible();
   await expect(page.getByRole("region", { name: "Journey", exact: true })).toContainText("HCMUT");
   await expect(page.getByRole("region", { name: "Journey", exact: true })).toBeVisible();
   await expect(page.getByRole("region", { name: "Resume.pdf", exact: true })).toBeVisible();
@@ -28,16 +28,20 @@ test("first paint tells the story and all main routes are reachable", async ({ p
 
 test("windows minimize, restore, close, and reopen", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Minimize About me", exact: true }).click();
-  await expect(page.getByRole("region", { name: "About me", exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "about.md", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Dang Nhu Phuoc." })).toBeVisible();
-  await page.getByRole("button", { name: "Close About me", exact: true }).click();
+  const resume = page.getByRole("region", { name: "Resume.pdf", exact: true });
+  await page.getByRole("button", { name: "Minimize Resume.pdf", exact: true }).click();
+  await expect(resume).toHaveCount(0);
+  await page
+    .locator(".minimized-tray")
+    .getByRole("button", { name: "resume.pdf", exact: true })
+    .click();
+  await expect(resume).toBeVisible();
+  await page.getByRole("button", { name: "Close Resume.pdf", exact: true }).click();
   await page
     .getByRole("navigation", { name: "Desktop apps" })
-    .getByRole("button", { name: "About me" })
+    .getByRole("button", { name: "Resume.pdf", exact: true })
     .click();
-  await expect(page.getByRole("heading", { name: "Dang Nhu Phuoc." })).toBeVisible();
+  await expect(resume).toBeVisible();
 });
 
 test("command palette supports fuzzy search, keyboard selection, and focus return", async ({
@@ -49,10 +53,11 @@ test("command palette supports fuzzy search, keyboard selection, and focus retur
   await input.fill("cntct");
   await input.press("Enter");
   await expect(page.getByRole("region", { name: "Contact", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "phuoc.dang2104@gmail.com" })).toHaveAttribute(
-    "href",
-    "mailto:phuoc.dang2104@gmail.com",
-  );
+  await expect(
+    page
+      .getByRole("region", { name: "Contact", exact: true })
+      .getByRole("link", { name: "phuoc.dang2104@gmail.com" }),
+  ).toHaveAttribute("href", "mailto:phuoc.dang2104@gmail.com");
   await page.getByRole("button", { name: "Open command palette" }).click();
   await input.press("Escape");
   await expect(page.getByRole("dialog", { name: "Command palette" })).toHaveCount(0);
@@ -83,7 +88,9 @@ test("the single workspace, Milo, and the PDF have working navigation", async ({
 
 test("real local CNN recognizes a drawn one and reports inference", async ({ page, isMobile }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Draw to navigate", exact: true }).click();
+  await page.getByRole("button", { name: "Open command palette" }).click();
+  await page.getByRole("combobox").fill("Draw to navigate");
+  await page.getByRole("combobox").press("Enter");
   await expect(page.locator(".desktop")).toHaveClass(/workspace-0/);
   const canvas = page.getByLabel(
     "Draw a number from 1 to 6; alternatively use the destination buttons",
@@ -127,7 +134,9 @@ test("real local CNN recognizes a drawn one and reports inference", async ({ pag
 test("AI failure offers direct navigation and canvas clears", async ({ page }) => {
   await page.route("**/models/mnist.onnx", (route) => route.abort());
   await page.goto("/");
-  await page.getByRole("button", { name: "Draw to navigate", exact: true }).click();
+  await page.getByRole("button", { name: "Open command palette" }).click();
+  await page.getByRole("combobox").fill("Draw to navigate");
+  await page.getByRole("combobox").press("Enter");
   const canvas = page.getByLabel(
     "Draw a number from 1 to 6; alternatively use the destination buttons",
   );
@@ -150,7 +159,7 @@ test("AI failure offers direct navigation and canvas clears", async ({ page }) =
 test("desktop dragging and maximization stay within the workspace", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === "mobile", "Mobile uses stacked windows.");
   await page.goto("/");
-  const window = page.getByRole("region", { name: "About me", exact: true });
+  const window = page.getByRole("region", { name: "Resume.pdf", exact: true });
   const before = (await window.boundingBox())!;
   await page.mouse.move(before.x + 140, before.y + 18);
   await page.mouse.down();
@@ -159,9 +168,9 @@ test("desktop dragging and maximization stay within the workspace", async ({ pag
   const after = (await window.boundingBox())!;
   expect(after.x).toBeGreaterThan(before.x + 40);
   expect(after.y).toBeLessThan(before.y);
-  await page.getByRole("button", { name: "Maximize About me", exact: true }).click();
+  await page.getByRole("button", { name: "Maximize Resume.pdf", exact: true }).click();
   expect((await window.boundingBox())!.width).toBeGreaterThan(1300);
-  await page.getByRole("button", { name: "Restore About me", exact: true }).click();
+  await page.getByRole("button", { name: "Restore Resume.pdf", exact: true }).click();
   expect((await window.boundingBox())!.width).toBeLessThan(750);
 });
 

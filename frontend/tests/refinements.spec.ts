@@ -19,23 +19,12 @@ test("Milo can be dragged without triggering the pet action", async ({ page }) =
   await expect(cat).not.toHaveAttribute("data-action", "lie");
 });
 
-test("Home ID fits its content, Journey stays portrait, and Milo settles below windows", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(isMobile, "Desktop windows use the horizontal ID and portrait log layout.");
+test("Journey stays portrait and Milo settles below windows", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Desktop windows use the portrait log layout.");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const about = (await page.getByRole("region", { name: "About me", exact: true }).boundingBox())!;
   const journey = (await page.getByRole("region", { name: "Journey", exact: true }).boundingBox())!;
-  expect(about.width / about.height).toBeGreaterThan(1.1);
   expect(journey.height).toBeGreaterThan(journey.width);
-  expect(journey.x).toBeGreaterThan(about.x + about.width);
-  expect(
-    await page
-      .locator(".window-about .window-body")
-      .evaluate((node) => node.scrollHeight - node.clientHeight),
-  ).toBeLessThanOrEqual(1);
   const cat = page.locator(".milo");
   await expect(cat).toBeVisible();
   const start = (await cat.boundingBox())!;
@@ -79,8 +68,8 @@ test("Contact opens beside Awards without changing route, and Social shows verif
 
 test("theme and social links work across routes and reload", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "GitHub" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "LinkedIn" })).toBeVisible();
+  await expect(page.locator(".topbar").getByRole("link", { name: "GitHub" })).toBeVisible();
+  await expect(page.locator(".topbar").getByRole("link", { name: "LinkedIn" })).toBeVisible();
   await page.getByRole("button", { name: "Switch to light mode" }).click();
   await expect.poll(() => page.locator("html").getAttribute("data-theme")).toBe("light");
   await page
@@ -118,17 +107,19 @@ test("Work and Research have searchable folders and readable articles", async ({
   }
 });
 
-test("About portrait loads and Awards frames open a rotatable inspector", async ({
+test("Overview portrait loads and Awards frames open a rotatable inspector", async ({
   page,
   isMobile,
 }) => {
   await page.goto("/");
-  const portrait = page.getByRole("img", { name: "Portrait of Dang Nhu Phuoc" });
+  const portrait = page.getByRole("img", { name: "Dang Nhu Phuoc", exact: true });
   await expect(portrait).toBeVisible();
   expect(await portrait.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(
     400,
   );
   await page.goto("/awards");
+  await expect(page.locator(".award-document")).toHaveCount(7);
+  await expect(page.locator(".awards-wall")).not.toContainText("Asian Hackathon");
   const certificate = page.getByRole("button", { name: "Inspect VNPT AI Hackathon", exact: true });
   if (!isMobile) {
     const bounds = (await certificate.boundingBox())!;
@@ -184,10 +175,11 @@ test("About portrait loads and Awards frames open a rotatable inspector", async 
 });
 
 test("Milo shows an honest offline chat state and keeps direct navigation", async ({ page }) => {
+  await page.route("http://localhost:8000/ai/**", (route) => route.abort());
   await page.goto("/");
   await page.getByRole("button", { name: "Talk to Milo, the workspace companion" }).click();
   const dialog = page.getByRole("dialog", { name: "Milo workspace assistant" });
-  await expect(dialog).toContainText("GROQ READY WHEN CONFIGURED");
+  await expect(dialog).toContainText("Chat is offline");
   const input = page.getByRole("textbox", { name: "Ask Milo anything" });
   await input.fill("Hello Milo");
   await input.press("Enter");
@@ -222,7 +214,7 @@ test("Milo sends a multi-turn chat history to the configured API", async ({ page
   await page.goto("/");
   await page.getByRole("button", { name: "Talk to Milo, the workspace companion" }).click();
   const dialog = page.getByRole("dialog", { name: "Milo workspace assistant" });
-  await expect(dialog).toContainText("GROQ CONNECTED");
+  await expect(dialog).toContainText("Connected · ask me anything about this portfolio");
   const input = page.getByRole("textbox", { name: "Ask Milo anything" });
   await input.fill("What is NAV.AI?");
   await input.press("Enter");

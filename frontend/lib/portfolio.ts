@@ -9,6 +9,7 @@ export const profile = {
   github: "https://github.com/PhuocDang2104",
   linkedin: "https://www.linkedin.com/in/dangnhuphuoc/",
   resume: "/resume.pdf",
+  resumeFilename: "DangNhuPhuoc_FresherAIEngineer.pdf",
   portrait: "/portrait-github.png",
   bio: "I build intelligent systems across hardware, firmware, machine learning, and real-world deployment.",
   focus: ["Edge AI", "Computer Vision", "Embedded Systems"],
@@ -18,14 +19,6 @@ export const profile = {
     "MRI segmentation & diffusion",
   ],
 };
-
-// Listed in the primary CV; individual certificate files can be linked here later.
-export const certifications = [
-  "IELTS 6.5",
-  "Udemy · Advanced Python / C / C++",
-  "Udemy · PyTorch for Deep Learning Bootcamp",
-  "Udemy · Full Stack Generative and Agentic AI",
-];
 
 export const sections = {
   work: {

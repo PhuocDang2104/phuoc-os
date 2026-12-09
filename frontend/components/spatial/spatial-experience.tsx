@@ -7,7 +7,6 @@ import {
   DEFAULT_SPATIAL_SETTINGS,
   SPATIAL_CONFIG,
   type ActorSnapshot,
-  type CameraView,
   type SpatialSettings,
 } from "./config";
 import { SpatialEngine } from "./engine";
@@ -51,13 +50,7 @@ function CityFallback() {
   );
 }
 
-export default function SpatialExperience({
-  focused,
-  onToggleFocus,
-}: {
-  focused: boolean;
-  onToggleFocus: () => void;
-}) {
+export default function SpatialExperience() {
   const { reducedMotion } = useWorkstation();
   const host = useRef<HTMLDivElement>(null),
     labels = useRef<HTMLDivElement>(null),
@@ -73,15 +66,12 @@ export default function SpatialExperience({
     (id: string | null) => setSettings((previous) => ({ ...previous, selected: id })),
     [],
   );
-  const view = useCallback((view: CameraView) => {
-    engine.current?.resetCamera(view);
-    setSettings((previous) => ({ ...previous, view }));
-  }, []);
   const togglePause = useCallback(
     () => setSettings((previous) => ({ ...previous, paused: !previous.paused })),
     [],
   );
   useEffect(() => {
+    window.dispatchEvent(new Event("phuoc:scene-mounted"));
     try {
       const events = host.current!.closest<HTMLElement>(".desktop")!;
       const instance = new SpatialEngine(
@@ -94,7 +84,6 @@ export default function SpatialExperience({
           onError: setError,
           onSelect: select,
           onSnapshot: setSnapshot,
-          onView: view,
           onPause: togglePause,
         },
       );
@@ -109,14 +98,14 @@ export default function SpatialExperience({
         setError("WebGL is unavailable on this device. Your workspace is still ready."),
       );
     }
-  }, [retry, select, view, togglePause]);
+  }, [retry, select, togglePause]);
   useEffect(() => {
     settingsRef.current = settings;
     engine.current?.setSettings({ ...settings, reducedMotion });
   }, [settings, reducedMotion, ready]);
   return (
     <section
-      className={`spatial-experience ${focused ? "is-focused" : ""} ${error ? "has-fallback" : ""}`}
+      className={`spatial-experience${error ? " has-fallback" : ""}`}
       aria-label="Interactive spatial intelligence scene"
       data-ready={ready && !error}
       data-mode={settings.mode}
@@ -135,25 +124,6 @@ export default function SpatialExperience({
           }))
         }
       />
-      <div className="spatial-controls spatial-camera-controls">
-        <div role="group" aria-label="Camera view">
-          {(["isometric", "top", "street"] as CameraView[]).map((item, index) => (
-            <button
-              key={item}
-              aria-label={`${item} view`}
-              aria-pressed={settings.view === item}
-              onClick={() => view(item)}
-            >
-              <small>{index + 1}</small>
-              {item === "isometric" ? "ISO" : item.toUpperCase()}
-            </button>
-          ))}
-        </div>
-        <button className="spatial-focus-button" aria-pressed={focused} onClick={onToggleFocus}>
-          <Icon name={focused ? "minimize" : "maximize"} size={12} />
-          {focused ? "Return to desk" : "Focus scene"}
-        </button>
-      </div>
       <div ref={inspector} className="spatial-inspector-anchor">
         {snapshot && settings.selected && (
           <aside className="spatial-inspector" aria-label="Scene object inspector">

@@ -3,9 +3,10 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { certifications, profile, type AppId } from "@/lib/portfolio";
+import { profile, type AppId } from "@/lib/portfolio";
 import { useWorkstation } from "../shell";
 import { Icon } from "../ui/icon";
+import { CertificationLibrary } from "./certification-library";
 import { JourneyLog } from "./journey-log";
 import { ResumeViewer } from "./resume-viewer";
 
@@ -163,36 +164,7 @@ export function AppContent({ id }: { id: AppId }) {
     );
   if (id === "journey") return <JourneyLog />;
   if (id === "resume") return <ResumeViewer />;
-  if (id === "certifications")
-    return (
-      <div className="content-pad certification-content">
-        <span className="eyebrow">CREDENTIALS / DOCUMENTS</span>
-        <h2>Certifications.</h2>
-        <div className="certification-list">
-          {certifications.map((title) => (
-            <a key={title} href={profile.resume} target="_blank" rel="noreferrer">
-              <Icon name="award" size={16} />
-              <span>
-                {title}
-                <small>Listed in the primary CV</small>
-              </span>
-              <Icon name="external" size={14} />
-            </a>
-          ))}
-          <Link href="/awards">
-            <Icon name="award" size={16} />
-            <span>
-              Awards & recognition
-              <small>FPT AIoT · VNPT · FPT IoT · Asian Green · Intel · HumanLog</small>
-            </span>
-            <Icon name="external" size={14} />
-          </Link>
-        </div>
-        <Link href="/awards" className="text-link">
-          Visit the awards wall <Icon name="external" size={14} />
-        </Link>
-      </div>
-    );
+  if (id === "certifications") return <CertificationLibrary />;
   if (id === "experiments")
     return (
       <div className="content-pad">

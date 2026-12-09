@@ -45,7 +45,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const hydrated = useSyncExternalStore(subscribeHydration, clientHydration, serverHydration);
   const [windows, setWindows] = useState<WindowState[]>([
-    { id: "about", minimized: false },
     { id: "journey", minimized: false },
     { id: "resume", minimized: false },
   ]);
@@ -93,6 +92,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       setWindows((previous) => [...previous.filter((w) => w.id !== id), { id, minimized: false }]);
       if (id !== "contact") {
         if (pathname !== "/") router.push("/");
+        else window.dispatchEvent(new Event("phuoc:show-desktop"));
       }
     },
     [pathname, router],
@@ -194,21 +194,32 @@ export function Shell({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         <header className="topbar">
-          <Link href="/" className="wordmark" aria-label="PHUOC.OS home">
+          <Link
+            href="/"
+            className="wordmark"
+            aria-label="PHUOC.OS home"
+            onClick={() => window.dispatchEvent(new Event("phuoc:show-desktop"))}
+          >
             <span className="brand-symbol">
               p<span>_</span>
             </span>
             <span>Dang Nhu Phuoc</span>
           </Link>
           <nav className="main-nav" aria-label="Main navigation" inert={!hydrated}>
-            <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>
+            <Link
+              href="/"
+              aria-current={pathname === "/" ? "page" : undefined}
+              onClick={() => window.dispatchEvent(new Event("phuoc:show-desktop"))}
+            >
               Home
             </Link>
             {Object.entries(sections).map(([key, section]) => (
               <Link
                 key={key}
                 href={`/${key}`}
-                aria-current={pathname === `/${key}` ? "page" : undefined}
+                aria-current={
+                  pathname === `/${key}` || pathname.startsWith(`/${key}/`) ? "page" : undefined
+                }
               >
                 {section.label}
               </Link>

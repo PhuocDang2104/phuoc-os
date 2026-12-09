@@ -46,7 +46,7 @@ export const SPATIAL_CONFIG = {
 export const MODE_NAMES: ScanMode[] = ["normal", "lidar", "segments", "depth", "control"];
 export const DEFAULT_SPATIAL_SETTINGS: SpatialSettings = {
   mode: "segments",
-  view: "isometric",
+  view: "street",
   full: false,
   boxes: true,
   labels: false,

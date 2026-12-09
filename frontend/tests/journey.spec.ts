@@ -94,7 +94,7 @@ test("Milo enters the actual city, traverses its platforms, and remains draggabl
   await expect(page.locator(".spatial-experience")).toHaveAttribute("data-ready", "true", {
     timeout: 30000,
   });
-  await page.getByRole("button", { name: "Focus scene", exact: true }).click();
+  await page.evaluate(() => window.dispatchEvent(new Event("phuoc:focus-scene")));
   const cat = page.locator(".milo");
   await expect(cat).toHaveAttribute("data-in-city", "true", { timeout: 20000 });
   await expect(cat).toHaveAttribute("data-city-surface", "roof");
@@ -118,7 +118,9 @@ test("Milo enters the actual city, traverses its platforms, and remains draggabl
   await page.mouse.move(650, 400, { steps: 12 });
   await page.mouse.up();
   await expect(cat).toHaveAttribute("data-dragging", "false");
-  await page.getByRole("button", { name: "Open Milo chat", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Talk to Milo, the workspace companion", exact: true })
+    .click();
   await expect(page.getByRole("dialog", { name: "Milo workspace assistant" })).toBeVisible();
 });
 
@@ -137,7 +139,7 @@ test("Milo dissolves into real city geometry and returns to the 2D companion", a
   await expect(page.locator(".spatial-experience")).toHaveAttribute("data-ready", "true", {
     timeout: 30000,
   });
-  await page.getByRole("button", { name: "Focus scene", exact: true }).click();
+  await page.evaluate(() => window.dispatchEvent(new Event("phuoc:focus-scene")));
   const cat = page.locator(".milo"),
     rendered = page.locator(".spatial-renderer");
   const history = await cat.evaluateHandle((node) => {

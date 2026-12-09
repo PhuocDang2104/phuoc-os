@@ -12,6 +12,8 @@
 @import url("../styles/spatial.css");
 @import url("../styles/journey.css");
 @import url("../styles/resume.css");
+@import url("../styles/overview.css");
+@import url("../styles/home.css");
 
 :root {
   --bg: #09090b;

@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type PointerEvent,
+} from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useWorkstation } from "./shell";
 import { Icon } from "./ui/icon";
@@ -9,6 +16,39 @@ import { useCatMotion } from "./milo/use-cat-motion";
 import { askMilo, checkMiloConnection, type ChatLine } from "@/lib/milo-chat";
 
 const suggestions = ["What is Phuoc building?", "Tell me about NAV.AI", "How can I contact Phuoc?"];
+const guideHints = {
+  "overview-projects": {
+    text: "Drag the projects to browse. Open any slide to read how it was built.",
+    href: "/work",
+    label: "Browse Work",
+  },
+  "overview-journey": {
+    text: "Scroll the timeline to see each chapter. Curious about the research?",
+    href: "/research",
+    label: "Visit Research",
+  },
+  "overview-achievements": {
+    text: "Move your light across the wall. Click a certificate for a closer look.",
+    href: "/awards",
+    label: "View Awards",
+  },
+  "overview-contact": {
+    text: "Looking for a résumé or the quickest way to reach Phuoc?",
+    href: "/#overview-contact",
+    label: "Contact details",
+  },
+};
+const defaultHint = {
+  text: "Need a hand finding a project, paper, or résumé?",
+  href: "/work",
+  label: "Browse Work",
+};
+const subscribeHero = (callback: () => void) => {
+  window.addEventListener("phuoc:hero-visibility", callback);
+  return () => window.removeEventListener("phuoc:hero-visibility", callback);
+};
+const heroSnapshot = () => document.documentElement.dataset.heroActive !== "false";
+const serverHeroSnapshot = () => true;
 
 export function Companion() {
   const { openApp, reducedMotion, windows } = useWorkstation();
@@ -18,7 +58,11 @@ export function Companion() {
   const [prompt, setPrompt] = useState("");
   const [messages, setMessages] = useState<ChatLine[]>([]);
   const [busy, setBusy] = useState(false);
+  const [guideHint, setGuideHint] = useState<typeof defaultHint | null>(null);
+  const skipHint = useRef(false);
   const [connection, setConnection] = useState<"checking" | "ready" | "offline">("checking");
+  const heroVisible = useSyncExternalStore(subscribeHero, heroSnapshot, serverHeroSnapshot);
+  const docked = pathname !== "/" || !heroVisible;
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const transcript = useRef<HTMLDivElement>(null);
@@ -30,20 +74,45 @@ export function Companion() {
     reducedMotion,
     paused: open,
     context: `${pathname}:${gallery}`,
+    docked,
   });
 
   function show() {
+    setGuideHint(null);
     returnFocus.current = document.activeElement as HTMLElement;
     setOpen(true);
   }
   useEffect(() => {
     const listener = () => {
+      setGuideHint(null);
       returnFocus.current = document.activeElement as HTMLElement;
       setOpen(true);
     };
     window.addEventListener("milo:chat", listener);
     return () => window.removeEventListener("milo:chat", listener);
   }, []);
+  useEffect(() => {
+    if (pathname !== "/" || !docked || open || skipHint.current) return;
+    let next: ReturnType<typeof setTimeout>;
+    let hide: ReturnType<typeof setTimeout>;
+    function remind() {
+      if (skipHint.current) return;
+      if (!document.hidden && !document.querySelector("dialog[open]")) {
+        const hint = Object.entries(guideHints).find(([id]) => {
+          const bounds = document.getElementById(id)?.getBoundingClientRect();
+          return bounds && bounds.top <= innerHeight * 0.65 && bounds.bottom >= innerHeight * 0.45;
+        })?.[1];
+        setGuideHint(hint ?? defaultHint);
+        hide = setTimeout(() => setGuideHint(null), 12500);
+      }
+      next = setTimeout(remind, 36000);
+    }
+    next = setTimeout(remind, 9000);
+    return () => {
+      clearTimeout(next);
+      clearTimeout(hide);
+    };
+  }, [docked, open, pathname]);
   useEffect(() => {
     if (!open) return;
     const controller = new AbortController();
@@ -53,33 +122,23 @@ export function Companion() {
     return () => controller.abort();
   }, [open]);
   useEffect(() => {
-    transcript.current?.scrollTo({ top: transcript.current.scrollHeight, behavior: "smooth" });
-  }, [messages, busy]);
+    transcript.current?.scrollTo({
+      top: transcript.current.scrollHeight,
+      behavior: reducedMotion ? "instant" : "smooth",
+    });
+  }, [messages, busy, reducedMotion]);
   useLayoutEffect(() => {
     if (!open) return;
     const element = dialog.current!;
-    const place = () => {
-      const anchor = body.current!.getBoundingClientRect();
-      element.style.left = `${Math.max(12, Math.min(innerWidth - element.offsetWidth - 12, anchor.left + anchor.width / 2 - element.offsetWidth / 2))}px`;
-      const above = anchor.top - element.offsetHeight - 12;
-      const below = anchor.bottom + 8;
-      element.style.top = `${Math.max(45, Math.min(innerHeight - element.offsetHeight - 12, above > 42 ? above : below))}px`;
-    };
     element.showModal();
-    place();
     input.current?.focus();
-    const observer = new ResizeObserver(place);
-    observer.observe(element);
-    window.addEventListener("resize", place);
     return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", place);
       element.close();
       requestAnimationFrame(() => {
         if (returnFocus.current?.isConnected) returnFocus.current.focus({ preventScroll: true });
       });
     };
-  }, [open, body]);
+  }, [open]);
 
   function navigate(run: () => void) {
     run();
@@ -108,7 +167,7 @@ export function Companion() {
     }
   }
   function dragStart(event: PointerEvent<HTMLButtonElement>) {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || docked) return;
     suppressPet.current = false;
     drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -138,25 +197,29 @@ export function Companion() {
     <>
       <div
         ref={body}
-        className={`milo action-${action}${open ? " milo-paused" : ""}`}
+        className={`milo action-${action}${open ? " milo-paused" : ""}${docked ? " milo-docked" : ""}`}
         data-action={action}
+        data-docked={docked}
       >
         <span className="milo-shadow" aria-hidden="true" />
         <button
           className="milo-pet"
-          aria-label="Pet or drag Milo"
+          aria-label={docked ? "Open Milo portfolio guide" : "Pet or drag Milo"}
+          aria-haspopup={docked ? "dialog" : undefined}
+          aria-expanded={docked ? open : undefined}
           onPointerDown={dragStart}
           onPointerMove={dragMove}
           onPointerUp={dragEnd}
           onPointerCancel={dragEnd}
           onClick={() => {
+            if (docked) return show();
             if (suppressPet.current) {
               suppressPet.current = false;
               return;
             }
             window.dispatchEvent(new Event("milo:pet"));
           }}
-          title="Click to pet · drag to move"
+          title={docked ? "Ask Milo" : "Click to pet · drag to move"}
         >
           <span className="milo-orientation">
             <span className="milo-direction">
@@ -164,7 +227,45 @@ export function Companion() {
             </span>
           </span>
         </button>
-        {speech && !open && (
+        {docked && (
+          <span className="milo-dock-label" aria-hidden="true">
+            Ask Milo <Icon name="spark" size={10} />
+          </span>
+        )}
+        {pathname === "/" && docked && guideHint && !open && (
+          <aside className="milo-guide-tip" aria-label="Tip from Milo">
+            <div className="milo-guide-tip-heading">
+              <span>
+                <Icon name="spark" size={12} /> Milo
+              </span>
+              <button
+                type="button"
+                aria-label="Dismiss Milo tips"
+                onClick={() => {
+                  skipHint.current = true;
+                  setGuideHint(null);
+                }}
+              >
+                <Icon name="close" size={15} />
+              </button>
+            </div>
+            <p>{guideHint.text}</p>
+            <div className="milo-guide-tip-actions">
+              <button onClick={show}>
+                Ask Milo <Icon name="arrow" size={13} />
+              </button>
+              <button
+                onClick={() => {
+                  setGuideHint(null);
+                  router.push(guideHint.href);
+                }}
+              >
+                {guideHint.label}
+              </button>
+            </div>
+          </aside>
+        )}
+        {speech && !open && !docked && (
           <button
             className="milo-bubble"
             onClick={show}
@@ -175,14 +276,6 @@ export function Companion() {
             <Icon name="external" size={10} />
           </button>
         )}
-        <button
-          className="milo-chat-handle"
-          onClick={show}
-          aria-label="Open Milo chat"
-          title="Ask Milo"
-        >
-          <span>···</span>
-        </button>
       </div>
       {open && (
         <dialog
@@ -195,23 +288,46 @@ export function Companion() {
           }}
         >
           <div className="milo-dialog-header">
-            <span>
-              <Icon name="cat" size={15} />
-              milo.os <small>resident intelligence</small>
+            <span className="milo-dialog-avatar" aria-hidden="true">
+              <CatArt action="sit" />
             </span>
+            <div className="milo-dialog-heading">
+              <strong>Milo</strong>
+              <span>Phuoc’s portfolio guide</span>
+            </div>
             <button className="icon-button" onClick={() => setOpen(false)} aria-label="Close Milo">
-              <Icon name="close" size={14} />
+              <Icon name="close" size={18} />
             </button>
           </div>
-          <div className="milo-chat-status mono" data-ready={connection === "ready"}>
+          <div className="milo-chat-status" data-ready={connection === "ready"}>
             <span className="status-dot" />
-            {connection === "ready" ? "GROQ CONNECTED" : "GROQ READY WHEN CONFIGURED"}
+            {connection === "ready"
+              ? "Connected · ask me anything about this portfolio"
+              : connection === "checking"
+                ? "Connecting…"
+                : "Chat is offline · shortcuts are always available"}
           </div>
-          <div className="milo-transcript" ref={transcript} aria-live="polite">
-            <div className="milo-message assistant">
-              <span>milo</span>
-              <p>Hi, I’m Milo. Ask me about Phuoc’s work, research, or this little workspace.</p>
-            </div>
+          <div
+            className="milo-transcript"
+            ref={transcript}
+            role="log"
+            aria-label="Conversation with Milo"
+            aria-live="polite"
+          >
+            {messages.length === 0 && (
+              <div className="milo-welcome">
+                <span className="milo-welcome-kicker">A little curiosity goes a long way</span>
+                <h2>
+                  What would you
+                  <br />
+                  like to explore?
+                </h2>
+                <p>
+                  I can help you discover Phuoc’s projects, research and the ideas behind this
+                  workspace.
+                </p>
+              </div>
+            )}
             {messages.map((line, index) => (
               <div
                 key={index}
@@ -224,7 +340,11 @@ export function Companion() {
             {busy && (
               <div className="milo-message assistant milo-typing">
                 <span>milo</span>
-                <p aria-label="Milo is thinking">···</p>
+                <p aria-label="Milo is thinking">
+                  <i />
+                  <i />
+                  <i />
+                </p>
               </div>
             )}
           </div>
@@ -232,7 +352,7 @@ export function Companion() {
             <div className="milo-prompts" aria-label="Suggested questions">
               {suggestions.map((suggestion) => (
                 <button key={suggestion} onClick={() => send(suggestion)}>
-                  {suggestion} <Icon name="arrow" size={11} />
+                  {suggestion} <Icon name="external" size={14} />
                 </button>
               ))}
             </div>
@@ -250,7 +370,6 @@ export function Companion() {
               send();
             }}
           >
-            <span>❯</span>
             <input
               ref={input}
               aria-label="Ask Milo anything"
@@ -265,11 +384,11 @@ export function Companion() {
               aria-label="Send Milo a message"
               disabled={!prompt.trim() || busy}
             >
-              <Icon name="arrow" size={14} />
+              <Icon name="arrow" size={18} />
             </button>
           </form>
           <div className="milo-chat-note mono">
-            Responses use Groq when the backend is connected.
+            Built with curiosity. Grounded in Phuoc’s portfolio.
           </div>
         </dialog>
       )}

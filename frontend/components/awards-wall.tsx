@@ -4,18 +4,12 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { awards, type AwardItem } from "@/lib/awards";
 import { Icon } from "./ui/icon";
+import { AwardResult } from "./ui/award-result";
 import { AuroraBackground } from "./ui/aurora-background";
 import { useCertificateRotation, type CertificateRotation } from "./ui/use-certificate-rotation";
 
 function AwardImage({ award }: { award: AwardItem }) {
-  if (!award.src)
-    return (
-      <span className="award-placeholder" aria-label={`${award.label}, image pending`}>
-        <Icon name="award" size={32} />
-        <strong>{award.label}</strong>
-        <small className="mono">ORIGINAL CERTIFICATE TO FOLLOW</small>
-      </span>
-    );
+  if (!award.src) return <AwardResult award={award} />;
   return (
     <span className="certificate-paper">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -206,6 +200,11 @@ export function AwardsWall() {
                   aria-label="Open original certificate"
                 >
                   <Icon name="external" size={15} />
+                </a>
+              )}
+              {selected.evidence && (
+                <a href={selected.evidence} target="_blank" rel="noreferrer">
+                  Result announcement <Icon name="external" size={14} />
                 </a>
               )}
             </div>

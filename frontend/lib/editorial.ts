@@ -8,12 +8,39 @@ export type EditorialEntry = {
   summary: string;
   tags: string[];
   thumbnail?: string;
+  source?: string;
   document?: { label: string; href: string };
   sections: { heading: string; text: string }[];
 };
 
 // Content aligned to the supplied primary CV; MRI is an owner-specified research direction.
 export const entries: EditorialEntry[] = [
+  {
+    id: "estagent",
+    area: "work",
+    category: "AI systems",
+    kind: "PROJECT / 2026",
+    title: "Estagent · AI-Powered 3D Property Tours",
+    summary:
+      "A multimodal workflow turns panoramas into narrated, navigable 3D tours. Global second place out of 400 teams at the OpenAI Codex Hackathon.",
+    tags: ["LangGraph", "OpenAI VLM", "Blender", "GLB"],
+    thumbnail: "/portfolio/projects/estagent.png",
+    source: "https://github.com/PhuocDang2104/MLIoT_Estagent_Codex",
+    sections: [
+      {
+        heading: "Workflow and review",
+        text: "A checkpointed LangGraph workflow uses an OpenAI vision-language model to observe walls, openings, and fixtures. A spatial planner combines observations, available camera poses, and an optional floor plan. Creators review the layout before Blender runs and approve narration before synthesis. Confirmed edits rerun affected stages and reuse unchanged artifacts.",
+      },
+      {
+        heading: "Tour generation",
+        text: "The approved layout drives Blender geometry and textured GLB export. A recorded run with three real panoramas and a floor plan produced 18 observed fixtures and four narration clips totaling 50.85 seconds. The voice guide answers from approved room descriptions and validates navigation against the published tour.",
+      },
+      {
+        heading: "Web delivery",
+        text: "Docker, HTTPS, and private MinIO support delivery on a VNPT VM. The Seoul demo GLB shrank from 115.27 MB to 30.73 MB, a 73.3% reduction, while preserving 1,686,672 triangles.",
+      },
+    ],
+  },
   {
     id: "vnpt-meetmate",
     area: "work",
@@ -52,11 +79,11 @@ export const entries: EditorialEntry[] = [
     sections: [
       {
         heading: "System",
-        text: "Collected and labeled more than 5,000 real-world interactions across 50+ perfume SKUs. A BERT and spaCy NER pipeline extracts intents and keywords for recommendations and analytics.",
+        text: "Collected and labeled more than 5,000 real-world interactions across 50+ perfume SKUs. A spaCy NER pipeline extracts entities for recommendations and analytics.",
       },
       {
         heading: "Deployment",
-        text: "Lightweight Random Forest models run on Silicon Labs EFR32 MCUs and Raspberry Pi for recommendation and breaking/drop detection without a cloud dependency.",
+        text: "An embedding-based model ranks perfume recommendations, while a compact audio model detects bottle drops and breakage. Silicon Labs devices and a Raspberry Pi Linux gateway run the core experience locally.",
       },
       {
         heading: "Recognition",
@@ -73,15 +100,15 @@ export const entries: EditorialEntry[] = [
     summary:
       "Long-term AIoT remote supervision combining activity sensing, freezing-of-gait and fall-direction recognition, voice classification and MCU deployment.",
     tags: ["DS-TCN", "TreeSHAP", "INT8", "TFLite Micro"],
-    thumbnail: "/portfolio/projects/pillars.svg",
+    thumbnail: "/portfolio/projects/pillars-wristband.png",
     sections: [
       {
         heading: "Sensing and models",
-        text: "A leakage-safe multimodal pipeline processes 2.18 million sensor samples with subject-independent evaluation. Feature selection combines LightGBM and TreeSHAP with bootstrap audits; a compact DS-TCN handles freezing-of-gait and fall-direction recognition.",
+        text: "A multimodal pipeline processes 2.18 million sensor samples with subject-independent evaluation. LightGBM and TreeSHAP reduce 1,122 features to 256 with bootstrap audits. A 30K-parameter DS-TCN uses 293K MACs. The freezing-of-gait evaluation achieved 97.15% PR-AUC and 90.49% F1. Fall direction and voice classification use separate model paths.",
       },
       {
         heading: "Deployment",
-        text: "DS-TCN models were deployed on Silicon Labs MCUs using INT8 quantization. A TENet12 voice classifier was also quantized to full-INT8 TFLite and checked against TFLite Micro C++ outputs.",
+        text: "DS-TCN models were deployed on Silicon Labs MCUs using INT8 quantization, reducing storage by 58.63% and inference latency by 18.89%. A TENet12 voice classifier was quantized to full-INT8 TFLite and checked against TFLite Micro C++ outputs.",
       },
       {
         heading: "Recognition",

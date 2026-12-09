@@ -1,0 +1,14 @@
+**
+!package.json
+!package-lock.json
+!frontend/
+!frontend/package.json
+!frontend/tsconfig.json
+!frontend/next.config.ts
+!frontend/app/**
+!frontend/components/**
+!frontend/lib/**
+!frontend/scripts/copy-ort.mjs
+!frontend/public/**
+!frontend/styles/**
+frontend/public/ort/

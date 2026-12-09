@@ -118,7 +118,10 @@ export function JourneyLog() {
       elapsed = 0,
       previous = 0,
       current = -1;
+    let visible = true;
     function tick(now: number) {
+      if (!visible || document.hidden || document.documentElement.dataset.sceneActive === "false")
+        return;
       if (!document.hidden) elapsed += previous ? Math.min(now - previous, 40) : 0;
       previous = now;
       const progress = (elapsed % 8200) / 8200,
@@ -144,9 +147,25 @@ export function JourneyLog() {
       }
       frame = requestAnimationFrame(tick);
     }
-    frame = requestAnimationFrame(tick);
+    function resume() {
+      cancelAnimationFrame(frame);
+      previous = 0;
+      if (visible && !document.hidden && document.documentElement.dataset.sceneActive !== "false")
+        frame = requestAnimationFrame(tick);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      resume();
+    });
+    observer.observe(root.current!);
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("phuoc:scene-visibility", resume);
+    resume();
     return () => {
       cancelAnimationFrame(frame);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("phuoc:scene-visibility", resume);
       wave.dispose();
     };
   }, [intro, replay, reducedMotion]);

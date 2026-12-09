@@ -27,7 +27,6 @@ type Callbacks = {
   onError: (message: string) => void;
   onSelect: (id: string | null) => void;
   onSnapshot: (actor: ActorSnapshot | null) => void;
-  onView: (view: CameraView) => void;
   onPause: () => void;
 };
 type Label = {
@@ -58,6 +57,9 @@ export class SpatialEngine {
   private scanner: PointerScanner;
   private settings = { ...DEFAULT_SPATIAL_SETTINGS };
   private observer: ResizeObserver;
+  private visibilityObserver: IntersectionObserver;
+  private viewportVisible = true;
+  private sceneVisible = true;
   private frame = 0;
   private previous = 0;
   private time = 0;
@@ -159,9 +161,15 @@ export class SpatialEngine {
     this.host.dataset.pedestrianCount = String(SPATIAL_CONFIG.world.pedestrianCount);
     this.world.actors.forEach((actor) => this.actorById.set(actor.id, actor));
     this.scanner = new PointerScanner(this.renderer);
-    this.applyPreset("isometric", true);
+    this.applyPreset(DEFAULT_SPATIAL_SETTINGS.view, true);
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(host);
+    this.sceneVisible = document.documentElement.dataset.sceneActive !== "false";
+    this.visibilityObserver = new IntersectionObserver(([entry]) => {
+      this.viewportVisible = entry.isIntersecting;
+      this.syncRendering();
+    });
+    this.visibilityObserver.observe(host);
     this.resize();
     const roofs = this.world.sceneObjects.subjects.filter(
       (subject) =>
@@ -261,7 +269,13 @@ export class SpatialEngine {
         this.host.dataset.miloBlend = String(pose?.blend ?? 0);
         this.dirty = true;
       },
-      available: () => !this.stopped && this.host.isConnected && !document.hidden,
+      available: () =>
+        !this.stopped &&
+        this.viewportVisible &&
+        this.sceneVisible &&
+        document.documentElement.dataset.heroActive !== "false" &&
+        this.host.isConnected &&
+        !document.hidden,
       anchors: () =>
         anchors.filter(
           (anchor) =>
@@ -371,10 +385,10 @@ export class SpatialEngine {
     );
     this.listen(events, "wheel", this.onWheel, { passive: false, capture: true });
     this.listen(events, "keydown", this.onKey, true);
-    this.listen(document, "visibilitychange", () => {
-      cancelAnimationFrame(this.frame);
-      this.previous = 0;
-      if (!document.hidden && !this.stopped) this.frame = requestAnimationFrame(this.tick);
+    this.listen(document, "visibilitychange", this.syncRendering);
+    this.listen(window, "phuoc:scene-visibility", (event) => {
+      this.sceneVisible = (event as CustomEvent<{ active: boolean }>).detail.active;
+      this.syncRendering();
     });
     this.listen(this.renderer.domElement, "webglcontextlost", (event) => {
       event.preventDefault();
@@ -385,6 +399,14 @@ export class SpatialEngine {
     this.frame = requestAnimationFrame(this.tick);
     callbacks.onReady();
   }
+  private syncRendering = () => {
+    cancelAnimationFrame(this.frame);
+    this.previous = 0;
+    this.dirty = true;
+    const active = this.viewportVisible && this.sceneVisible && !document.hidden && !this.stopped;
+    this.host.dataset.renderActive = String(active);
+    if (active) this.frame = requestAnimationFrame(this.tick);
+  };
   private listen(
     target: EventTarget,
     type: string,
@@ -440,9 +462,6 @@ export class SpatialEngine {
       this.camera.lookAt(this.target);
     }
     this.dirty = true;
-  }
-  resetCamera(view: CameraView) {
-    this.applyPreset(view, this.settings.reducedMotion);
   }
   private resize() {
     const wasMobile = this.mobile;
@@ -548,11 +567,6 @@ export class SpatialEngine {
   private onKey: EventListener = (raw) => {
     const event = raw as KeyboardEvent;
     if ((event.target as HTMLElement).closest("input,textarea,select,.app-window,dialog")) return;
-    const views: Record<string, CameraView> = { "1": "isometric", "2": "top", "3": "street" };
-    if (views[event.key]) {
-      event.preventDefault();
-      this.callbacks.onView(views[event.key]);
-    }
     if (event.code === "Space" && !(event.target as HTMLElement).closest("button,a,summary")) {
       event.preventDefault();
       event.stopPropagation();
@@ -732,7 +746,7 @@ export class SpatialEngine {
     }
   }
   private tick = (now: number) => {
-    if (this.stopped || document.hidden) return;
+    if (this.stopped || document.hidden || !this.viewportVisible || !this.sceneVisible) return;
     this.frame = requestAnimationFrame(this.tick);
     const frameInterval = this.mobile ? 1000 / SPATIAL_CONFIG.quality.mobileFps : 0;
     if (now - this.lastDraw < frameInterval) return;
@@ -908,6 +922,7 @@ export class SpatialEngine {
     this.unregisterCity?.();
     cancelAnimationFrame(this.frame);
     this.observer.disconnect();
+    this.visibilityObserver.disconnect();
     this.listeners.forEach((remove) => remove());
     this.labels.forEach((label) => label.node.remove());
     this.buildingPlay.dispose();
