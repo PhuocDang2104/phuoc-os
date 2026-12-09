@@ -1,0 +1,234 @@
+\documentclass[10pt,a4paper]{article}
+
+% MoMo Talent 2027 — Machine Learning Engineering application.
+\usepackage[a4paper,left=0.55in,right=0.55in,top=0.49in,bottom=0.55in]{geometry}
+\usepackage{fix-cm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{MoMoPink}{HTML}{A50064}
+\usepackage[normalem]{ulem}
+\usepackage[hidelinks,unicode]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{
+  pdftitle={Dang Nhu Phuoc - Machine Learning Engineering CV},
+  pdfauthor={Dang Nhu Phuoc},
+  pdfsubject={Education, AI engineering, research, and achievements},
+  pdfkeywords={Machine Learning Engineering, Recommendation Systems, Python, Model Evaluation, Deployment}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\hyphenpenalty=10000
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\fontsize{8.5}{10}\selectfont\thepage\,/\,2}
+\setlength{\footskip}{20pt}
+
+\titleformat{\section}{\centering\fontsize{10}{12}\selectfont\bfseries\color{MoMoPink}}{}{0pt}{\MakeUppercase}[\vspace{2pt}{\color{black}\titlerule}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\setlist[itemize]{
+  leftmargin=16pt,label=\textbullet,labelsep=5pt,
+  topsep=3pt,itemsep=2.5pt,parsep=0pt,partopsep=0pt
+}
+
+\newcommand{\entry}[3]{%
+  \Needspace{4\baselineskip}%
+  \textbf{#1}\hfill#2\\[0.5pt]
+  #3\par
+}
+\newcommand{\project}[2]{%
+  \Needspace{4\baselineskip}%
+  \vspace{6pt}\textbf{#1}\\[0.5pt]
+  {\fontsize{9.5}{11.5}\selectfont\textit{#2}}\par
+}
+\newcommand{\skill}[2]{\textbf{#1:} #2\par\vspace{2pt}}
+\newcommand{\metric}[1]{\textbf{#1}}
+\newcommand{\cvlink}[2]{\href{#1}{\uline{#2}}}
+\setlength{\ULdepth}{1.5pt}
+\renewcommand{\ULthickness}{0.35pt}
+
+% Exact link destinations extracted from the owner's official PDF.
+\newcommand{\fallurl}{https://drive.google.com/file/d/1lrHHxZbVj71SGaFWlWwNt9_vtPMYKkGh/view?usp=sharing}
+\newcommand{\fptresearchurl}{https://drive.google.com/file/d/1ke2EjyzCG-NPDW7Z7q7cdp7WgxTgMl8P/view?usp=drive_link}
+\newcommand{\fptcerturl}{https://www.linkedin.com/posts/dangnhuphuoc_fptsoftware-silabs-edgelectronix-ugcPost-7377641784991961088-O-cx/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFRShfQBAdsCHD2NnAhWBbxkCO6eYMlvmnI}
+
+\begin{document}
+\fontsize{10}{12}\selectfont
+
+\noindent\begin{minipage}[c]{\dimexpr\textwidth-85pt\relax}
+  \raggedright
+  {\fontsize{16}{19}\selectfont\bfseries\color{MoMoPink} DANG NHU PHUOC}\\[4pt]
+  {\fontsize{9.3}{11.5}\selectfont\bfseries\color{MoMoPink}
+    MACHINE LEARNING ENGINEERING\enspace|\enspace MODEL DEVELOPMENT \& DEPLOYMENT}\\[5pt]
+  {\fontsize{9}{11}\selectfont
+    Ho Chi Minh City, Vietnam\enspace|\enspace +84 938 361 039\enspace|\enspace
+      \cvlink{mailto:phuoc.dang2104@gmail.com}{phuoc.dang2104@gmail.com}}\\[5pt]
+  {\fontsize{9}{11}\selectfont
+    \cvlink{https://github.com/PhuocDang2104}{GitHub}\enspace|\enspace
+    \cvlink{https://www.linkedin.com/in/dangnhuphuoc/}{LinkedIn}\enspace|\enspace
+    \cvlink{https://phuoc-os.vercel.app/}{Portfolio}\enspace|\enspace
+    \cvlink{https://leetcode.com/u/DangNhuPhuoc/}{LeetCode}}
+\end{minipage}\hfill
+\begin{minipage}[c]{72pt}
+  \includegraphics[width=72pt,height=72pt]{../assets/portrait.png}
+\end{minipage}\par
+\vspace{3pt}
+
+\section{Education}
+\entry{Ho Chi Minh City University of Technology (HCMUT), VNU-HCM}{2023 -- 2027}
+  {Electrical \& Electronic Engineering}
+Most recent semester \textbf{GPA: 3.0/4.0}\par
+Relevant coursework: Linear Algebra, Probability \& Statistics, Calculus, Applied Machine Learning\par
+English proficiency: \textbf{IELTS 6.5}
+
+\section{Technical Skills}
+\skill{Programming \& Data}{\textbf{Python}, SQL, NumPy, pandas, Matplotlib, C/C++}
+\skill{Machine Learning}{\textbf{Recommendation systems}, regression, classification, scikit-learn,
+  XGBoost, LightGBM, Random Forest, SVM, Ridge/LASSO, ensemble learning, SHAP}
+\skill{Model Development \& Evaluation}{Data labeling, feature engineering and selection,
+  hyperparameter tuning, cross-validation, ablation studies, explainable AI, benchmarking}
+\skill{Engineering \& Deployment}{Linux, Docker, FastAPI, Git/GitHub, PostgreSQL,
+  ONNX, OpenVINO, TensorFlow Lite, INT8 quantization}
+\skill{Deep Learning}{PyTorch, TensorFlow/Keras, CNN, MLP, RNN/LSTM, TCN/DS-TCN,
+  Transformers, ViT, CLIP, Neural ODEs, attention, multi-task learning, knowledge distillation}
+\skill{Computer Vision \& GenAI}{OpenCV, Object Detection, Depth Completion, Sensor Fusion,
+  Time-Series Modeling, BERT, spaCy, ASR, Agentic RAG}
+
+\section{Honors \& Awards}
+\begin{itemize}[itemsep=1.5pt,topsep=1pt]
+  \item \textbf{1st at HCMUT / 3rd in Southern Region (current standing)} --- Vietnam Olympiad in
+    Artificial Intelligence 2026
+  \item \textbf{2nd / 687 teams} --- FPT IoT Challenge 2026, Global
+  \item \textbf{2nd / 400 teams} --- OpenAI Codex Hackathon 2026, Vietnam edition
+  \item \textbf{2nd / 140 teams} --- FPT IoT Challenge 2025, National
+  \item \textbf{3rd / 200+ teams} --- VNPT AI Hackathon 2025, National
+  \item \textbf{3rd / 165 teams} --- HumanLog 2025, National
+  \item \textbf{Innovation \& AI Impact Recognition} --- Intel AI Global Impact
+\end{itemize}
+
+\section{Research Experience}
+\entry{MLIoT Research Lab, HCMUT}{2025 -- Present}
+  {AI Research Assistant \& AI Engineering Mentor}
+
+\project{\cvlink{\fallurl}{Explainable Wrist-Based Fall Detection \& Direction Recognition}}
+  {Accepted --- CSoNet 2026, Springer LNCS (SJR 2024: Q2)}
+\begin{itemize}
+  \item First author of an accepted research paper on explainable multi-task fall detection and
+    direction recognition, using \metric{10-fold subject-disjoint evaluation}.
+  \item Engineered a leakage-safe XAI pipeline combining Integrated Gradients, Gradient
+    \texttimes\ Input, and permutation-based feature selection; reduced \metric{561} IMU features to \metric{256},
+    improving Macro-F1 from \metric{0.7669 to 0.8179}.
+  \item Designed a \metric{6,653-parameter} dual-head MLP, achieving \metric{95.89\% fall recall} and \metric{0.8145
+    direction Macro-F1}, with only \metric{6.50 KiB} estimated INT8 weight storage.
+\end{itemize}
+
+\project{\cvlink{https://dynamic-jet-dc.vercel.app/}{JetODE \textbar\ Real-Time Dense Depth Completion for Edge AI}}
+  {First-author research manuscript}
+\begin{itemize}
+  \item Built a Neural ODE model that uses RGB images and sparse LiDAR measurements to estimate
+    dense depth on an edge device.
+  \item Benchmarked JetODE Small at \metric{776.60 mm RMSE} on KITTI validation and
+    \metric{46.45 ms} median GPU-to-GPU latency on Jetson Orin NX using TensorRT and CUDA Graphs.
+\end{itemize}
+
+\newpage
+
+{\fontsize{9}{11}\selectfont\textbf{\textcolor{MoMoPink}{DANG NHU PHUOC}}\hfill Machine Learning Engineering}\par
+\vspace{-3pt}
+\section{AI Engineering Experience \& Projects}
+\setlist*[itemize]{topsep=1.5pt}
+\newcommand{\projectgap}{\vspace{8pt}}
+
+\entry{FPT Software / Silicon Labs}{Jun 2026 -- Sep 2026}
+  {\cvlink{\fptresearchurl}{IoT Challenge 2026 Internship} --- Project Lead \textbar\ \textbf{First Runner-Up Prize}}
+\begin{itemize}
+  \item Led the Python data pipeline for \cvlink{https://icc26-pillars.vercel.app/}{P.I.L.L.A.R.S}.
+    Fused wrist and ankle IMU data across \metric{2.18M} time steps, expanded freezing-of-gait (FoG)
+    training windows \metric{4-fold}, and selected \metric{256 of 1,122} features with LightGBM and TreeSHAP.
+  \item Trained two DS-TCNs and evaluated them on unseen participants, reaching \metric{97.15\% PR-AUC}
+    for FoG detection and \metric{87.46\% macro-F1} for four-class fall recognition. Deployed both
+    in INT8 on EFR32xG26, cutting model storage by \metric{58.63\%} versus FP32 and inference time
+    by \metric{18.89\%} versus CPU-only execution.
+  \item Designed a LangGraph workflow for caregiver Q\&A and built APIs for authorized access to
+    patient histories and reports.
+\end{itemize}
+\projectgap
+
+\entry{FPT Software / Silicon Labs}{May 2025 -- Sep 2025}
+  {\cvlink{\fptcerturl}{IoT Challenge 2025} --- S.C.E.N.T. Smart Shelf \textbar\ Project Lead \textbar\ \textbf{First Runner-Up Prize}}
+\begin{itemize}
+  \item Built a labeled dataset of \metric{5,000+} shopper interactions across \metric{50+ perfume SKUs}.
+    Trained a spaCy model to extract \metric{8 preference types}, including scent and budget,
+    with \metric{92.38\% entity F1}.
+  \item Trained a contrastive MLP to map \metric{260} input features to \metric{64-dimensional}
+    embeddings and ranked products by cosine similarity. Deployed the INT8 ranking model on EFR32xG24.
+  \item Deployed Flask, spaCy, and Redis on a Raspberry Pi 4 (Linux). The gateway sent preferences
+    over UART and matched recommendations to shelf pickups received via OpenThread.
+  \item Trained a spectrogram CNN on roughly \metric{4,500 bottle-drop clips} plus background sounds
+    and deployed it with TensorFlow Lite Micro on EFR32xG26.
+\end{itemize}
+\projectgap
+
+\entry{VNPT AI Hackathon 2025}{Dec 2025}
+  {\cvlink{https://minute-lpbank-vnpt.vercel.app/}{Minute} --- Project Lead \textbar\ \textbf{Second Runner-Up Prize}}
+\begin{itemize}
+  \item Led development of a meeting assistant for LPBank that combined real-time VNPT GoMeet
+    transcription with permission-aware retrieval and bilingual Q\&A.
+  \item Built REST and WebSocket APIs with FastAPI, then deployed the Dockerized backend on
+    VNPT private cloud with PostgreSQL and pgvector.
+  \item Tuned Dockerized speech recognition, reducing CPU requirements by \metric{75\%}
+    (\metric{4 cores to 1}) at the cost of about \metric{3 seconds} of additional latency.
+\end{itemize}
+\projectgap
+
+\entry{OpenAI Codex Hackathon 2026 --- Estagent}{\cvlink{https://estagent.duckdns.org}{Live demo}}
+  {Project Lead \textbar\ \cvlink{https://github.com/PhuocDang2104/MLIoT_Estagent_Codex}{\textbf{First Runner-Up Prize (2nd / 400 teams)}}}
+\begin{itemize}
+  \item Built a checkpointed LangGraph workflow that uses an OpenAI vision-language model to plan a
+    textured Blender tour from up to \metric{12 panoramas}. Approval steps control layout and narration.
+    Versioned edits rerun only the affected stages.
+  \item Added bilingual voice Q\&A grounded in approved room descriptions and validated navigation
+    against the published tour. Verified private MinIO uploads and access after restarts.
+    Cut demo GLB size by \metric{73.3\%} while preserving \metric{1.69M triangles}.
+\end{itemize}
+\projectgap
+
+\entry{AIMING \textbar\ Intel AI Global Impact}{}
+  {Computer Vision \& Edge Deployment \textbar\ \textbf{Innovation \& AI Impact Recognition}}
+\begin{itemize}
+  \item Developed a \metric{four-head} MobileNetV3 for agricultural computer vision, achieving \metric{91\%
+    fruit recognition}, \metric{88\% ripeness classification}, and \metric{85\% defect detection accuracy}.
+  \item Optimized inference on Intel hardware through Keras \textrightarrow\ ONNX
+    \textrightarrow\ OpenVINO IR, achieving \metric{3\texttimes\ inference acceleration}.
+\end{itemize}
+\projectgap
+
+\entry{HumanLog 2025}{Apr 2025}
+  {AIoT Project Developer \textbar\ \textbf{Second Runner-Up Prize}}
+\begin{itemize}
+  \item Developed a lightweight YOLO-based monitoring system integrating ESP32-CAM
+    and drone video streams for restricted-zone detection and real-time logistics alerts.
+\end{itemize}
+\projectgap
+
+\entry{Stars Academy Company}{Jun 2024 -- Feb 2025}
+  {STEM \& Robotics Instructor}
+\begin{itemize}
+  \item Delivered STEM, Robotics, and Technology education to classes of \metric{40+ students} across
+    \metric{20+ public schools}, contributing to hands-on curriculum development.
+\end{itemize}
+
+\end{document}

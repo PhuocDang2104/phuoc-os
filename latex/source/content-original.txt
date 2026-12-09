@@ -1,0 +1,66 @@
+DANG NHU PHUOC
+AI ENGINEER | MACHINE LEARNING • DEEP LEARNING • COMPUTER VISION • EDGE AI
+Ho Chi Minh City, Vietnam | +84 938 361 039 | phuoc.dang2104@gmail.com
+GitHub | LinkedIn | Portfolio
+EDUCATION
+Ho Chi Minh City University of Technology (HCMUT), VNU-HCMB.Eng. in Electrical Engineering | 2023 – 2027
+Most Recent Semester GPA: 3.0/4.0
+Relevant Coursework: Linear Algebra, Probability & Statistics, Calculus, Applied Machine Learning
+English Proficiency: IELTS 6.5
+TECHNICAL SKILLS
+Programming: Python, C/C++, SQL.
+AI/ML Frameworks & Libraries: PyTorch, TensorFlow/Keras, scikit-learn, NumPy, Pandas, LightGBM, XGBoost, OpenCV, spaCy, SHAP.
+Core Expertise: Machine Learning, Deep Learning (CNN, MLP, LSTM, TCN, Transformer), Computer Vision, Time-Series Modeling, Explainable AI, Agentic RAG, Sensor Fusion.
+Model Development: Feature Engineering, Hyperparameter Tuning, Cross-Validation, Ablation Studies, Model Optimization & Evaluation.
+Engineering & Deployment: Git/GitHub, Linux, Docker, FastAPI, ONNX, OpenVINO, TensorFlow Lite, INT8 Quantization, Edge AI Deployment.
+HONORS & AWARDS
+1st at HCMUT / 3rd in Southern Region (current standing) – Vietnam Olympiad in Artificial Intelligence 2026, Semifinal.
+2nd / 687 teams – FPT IoT Challenge 2026, Global.
+2nd / 400 teams – OpenAI Codex Hackathon 2026, Global.
+2nd / 140 teams – FPT IoT Challenge 2025, National.
+3rd / 200+ teams – VNPT AI Hackathon 2025, National.
+3rd / 165 teams – HumanLog 2025, National.
+Innovation & AI Impact Recognition – Intel AI Global Impact.
+RESEARCH EXPERIENCE
+MLIoT Research Lab, HCMUT | AI Research Assistant & AI Engineering Mentor2025 – Present
+Explainable Wrist-Based Fall Detection & Direction RecognitionAccepted – CSoNet 2026 | Springer LNCS (SJR 2024: Q2)
+Fist-author an accepted research paper on explainable multi-task fall detection and direction recognition, using 10-fold subject-disjoint evaluation.
+Engineered a leakage-safe XAI pipeline combining Integrated Gradients, Gradient × Input, and permutation-based feature selection; reduced 561 IMU features to 256, improving Macro-F1 from 0.7669 to 0.8179.
+Designed a 6,653-parameter dual-head MLP, achieving 95.89% fall recall and 0.8145 direction Macro-F1, with only 6.50 KiB estimated INT8 weight storage.
+JetODE | Real-Time Dense Depth Completion for Edge AIFirst-Author Research – Targeting CVPR 2027 (A* Conference)
+Designed JetODE, a lightweight 1.03M-parameter EfficientViT–Neural ODE architecture with multi-scale RGB–sparse depth fusion for resource-constrained depth completion.
+Developed second-order inverse-depth geometric modeling with fixed-step Neural ODE dynamics, local attention-guided geometric readout, and uncertainty-aware depth refinement.
+Reported 770.22 mm RMSE, 208.48 mm MAE, 2.16 iRMSE, and 0.89 iMAE on the KITTI depth completion test submission and 50.33 ms median inference latency on Jetson Orin AGX (Fastest SOTA Runtime).
+AI ENGINEERING EXPERIENCE & PROJECTS
+FPT Software / Silicon Labs | IoT Challenge 2026 Internship — Project LeadJun 2026 – Sep 2026
+Led multimodal AI development across 2.18M sensor samples, implementing subject-independent evaluation and LightGBM–TreeSHAP feature selection to reduce 1,122 features to 256.
+Designed a 30K-parameter DS-TCN (293K MACs), achieving 97.15% PR-AUC and 90.49% F1 for freezing-of-gait detection.
+Deployed INT8 models on Silicon Labs MCUs, reducing model storage by 58.63% and inference latency by 18.89%.
+OpenAI Codex Hackathon 2026 | Global Runner-Up (2nd / 400 Teams) – Project Lead
+Led Estagent’s architecture and LangGraph workflow design, integrating panorama processing, OpenAI multimodal APIs, 3D Gaussian Splatting, Blender MCP, ASR, and audio narration into an interactive 3D property-tour platform.
+Build production deployment using Docker, HTTPS, and private MinIO on a VNPT VM; optimized demo GLB assets by 73.3%, preserving 1.69M triangles.
+Demo: https://estagent.duckdns.org 
+VNPT AI Hackathon 2025 | Minute — Project LeadDec 2025
+Architected an Agentic RAG meeting platform integrating real-time VNPT GoMeet ASR and bilingual meeting intelligence.
+Engineered event-driven REST/WebSocket APIs and a private-cloud backend using FastAPI, PostgreSQL/pgvector, and Docker.
+Optimized Dockerized ASR inference, reducing CPU requirements by 75% (4 to 1 cores) with approximately 3 seconds of additional latency.
+FPT Software / Silicon Labs | IoT Challenge 2025 — Project LeadMay 2025 – Sep 2025
+Built reproducible data pipelines, collecting and labeling 5,000+ real-world interactions across 50+ product SKUs for ML recommendation modeling.
+Developed a BERT + spaCy NER pipeline to extract customer intents and keywords from voice/text inputs for personalized recommendations.
+Deployed lightweight Random Forest models on Silicon Labs EFR32 MCUs and Raspberry Pi, enabling real-time recommendation and breakage/drop detection without cloud dependency.
+AIMING | Intel AI Global Impact — Computer Vision & Edge Deployment
+Developed a four-head MobileNetV3 for agricultural computer vision, achieving 91% fruit recognition, 88% ripeness classification, and 85% defect detection accuracy.
+Optimized inference on Intel hardware through Keras → ONNX → OpenVINO IR, achieving 3× inference acceleration.
+HumanLog 2025 | 2nd Runner-Up — AIoT Project DeveloperApr 2025
+Developed a lightweight YOLO-based monitoring system integrating ESP32-CAM and drone video streams for restricted-zone detection and real-time logistics alerts.
+Stars Academy Company | STEM & Robotics InstructorJun 2024 – Feb 2025
+Delivered STEM, Robotics, and Technology education to classes of 40+ students across 20+ public schools, contributing to hands-on curriculum development.
+
+LINK TARGETS:
+https://estagent.duckdns.org
+https://phuoc-os.vercel.app/
+https://estagent.duckdns.org
+https://phuoc-os.vercel.app/
+https://github.com/PhuocDang2104
+https://www.linkedin.com/in/dangnhuphuoc/
+https://www.linkedin.com/in/dangnhuphuoc/

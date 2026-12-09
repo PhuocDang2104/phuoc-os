@@ -40,6 +40,7 @@ export function ResearchArea({
         options={areas}
         mode={mode}
         onChange={onChange}
+        rotate
       />
       <PreviewPanel
         title="My Expertise"
@@ -62,6 +63,7 @@ function PreviewPanel<Mode extends string>({
   options,
   mode,
   onChange,
+  rotate = false,
 }: {
   title: string;
   groupLabel: string;
@@ -70,8 +72,11 @@ function PreviewPanel<Mode extends string>({
   options: readonly PreviewOption<Mode>[];
   mode: Mode;
   onChange: (mode: Mode) => void;
+  rotate?: boolean;
 }) {
   const video = useRef<HTMLVideoElement>(null);
+  const manualUntil = useRef(0);
+  const restartRotation = useRef<(() => void) | null>(null);
   const { reducedMotion } = useWorkstation();
   const area = options.find((item) => item.mode === mode)!;
   const base = `${folder}/${mode}`;
@@ -81,7 +86,9 @@ function PreviewPanel<Mode extends string>({
     if (!player) return;
     player.muted = true;
     let visible = true;
+    let timer: ReturnType<typeof setTimeout>;
     const update = () => {
+      clearTimeout(timer);
       if (
         !reducedMotion &&
         visible &&
@@ -89,6 +96,16 @@ function PreviewPanel<Mode extends string>({
         !document.hidden
       ) {
         void player.play().catch(() => {});
+        if (rotate) {
+          timer = setTimeout(
+            () => {
+              manualUntil.current = 0;
+              const next = (options.indexOf(area) + 1) % options.length;
+              onChange(options[next].mode);
+            },
+            Math.max(5000, manualUntil.current - performance.now()),
+          );
+        }
       } else player.pause();
     };
     window.addEventListener("phuoc:hero-visibility", update);
@@ -98,14 +115,17 @@ function PreviewPanel<Mode extends string>({
       update();
     });
     observer.observe(player);
+    restartRotation.current = update;
     update();
     return () => {
       window.removeEventListener("phuoc:hero-visibility", update);
       document.removeEventListener("visibilitychange", update);
       observer.disconnect();
+      restartRotation.current = null;
+      clearTimeout(timer);
       player.pause();
     };
-  }, [mode, reducedMotion]);
+  }, [area, onChange, options, reducedMotion, rotate]);
 
   return (
     <section className="research-area" aria-label={title}>
@@ -121,7 +141,13 @@ function PreviewPanel<Mode extends string>({
             <button
               key={area.mode}
               aria-pressed={mode === area.mode}
-              onClick={() => onChange(area.mode)}
+              onClick={() => {
+                if (rotate) {
+                  manualUntil.current = performance.now() + 10000;
+                  restartRotation.current?.();
+                }
+                onChange(area.mode);
+              }}
             >
               <Icon name={area.icon} size={13} />
               {area.label}

@@ -431,23 +431,8 @@ export function PortfolioOverview() {
         id="overview-achievements"
         aria-labelledby="ov-achievements-title"
       >
-        <div
-          className="ov-museum-scene"
-          onPointerMove={(event) => {
-            if (event.pointerType !== "mouse" || reducedMotion) return;
-            const scene = event.currentTarget;
-            const bounds = scene.getBoundingClientRect();
-            scene.style.setProperty("--light-x", `${event.clientX - bounds.left}px`);
-            scene.style.setProperty("--light-y", `${event.clientY - bounds.top}px`);
-            scene.dataset.lit = "true";
-          }}
-          onPointerLeave={(event) => {
-            delete event.currentTarget.dataset.lit;
-          }}
-        >
-          <div className="ov-museum-aurora" aria-hidden="true" />
+        <div className="ov-museum-scene">
           <AchievementSparkles />
-          <div className="ov-museum-lamp" aria-hidden="true" />
           <div className="ov-section ov-museum-heading ov-reveal">
             <h2 id="ov-achievements-title">The Achievement Room</h2>
             <Link href="/awards" className="ov-link">

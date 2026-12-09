@@ -7,6 +7,7 @@ import {
   DEFAULT_SPATIAL_SETTINGS,
   SPATIAL_CONFIG,
   type ActorSnapshot,
+  type ScanMode,
   type SpatialSettings,
 } from "./config";
 import { SpatialEngine } from "./engine";
@@ -66,6 +67,13 @@ export default function SpatialExperience() {
     (id: string | null) => setSettings((previous) => ({ ...previous, selected: id })),
     [],
   );
+  const setMode = useCallback((mode: ScanMode) => {
+    setSettings((previous) => ({
+      ...previous,
+      mode,
+      labels: mode === "normal" || mode === "control" || mode === "lidar",
+    }));
+  }, []);
   const togglePause = useCallback(
     () => setSettings((previous) => ({ ...previous, paused: !previous.paused })),
     [],
@@ -114,16 +122,7 @@ export default function SpatialExperience() {
       {(!ready || error) && <CityFallback />}
       <div className="spatial-renderer" ref={host} />
       <div className="spatial-label-layer" ref={labels} />
-      <ResearchArea
-        mode={settings.mode}
-        onChange={(mode) =>
-          setSettings((previous) => ({
-            ...previous,
-            mode,
-            labels: mode === "normal" || mode === "control" || mode === "lidar",
-          }))
-        }
-      />
+      <ResearchArea mode={settings.mode} onChange={setMode} />
       <div ref={inspector} className="spatial-inspector-anchor">
         {snapshot && settings.selected && (
           <aside className="spatial-inspector" aria-label="Scene object inspector">
