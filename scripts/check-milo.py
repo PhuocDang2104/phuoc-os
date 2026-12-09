@@ -58,6 +58,11 @@ def main() -> None:
         raise AssertionError(f"Milo cited a DOI for ongoing work: {mri['reply']}")
     verify(mri, "/research/mri-segmentation-diffusion", ("doi",))
     print("PASS no invented MRI DOI")
+    award = ask(base, "Did the Codex team win USD 15,000 in cash? What place did they finish?")
+    verify(award, "/awards", ("credits",))
+    if not re.search(r"second|2nd", award["reply"], re.IGNORECASE):
+        raise AssertionError(f"Missing second-place result: {award['reply']}")
+    print("PASS Codex award scope and prize type")
 
 
 if __name__ == "__main__":
