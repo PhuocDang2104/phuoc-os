@@ -7,6 +7,7 @@ export type AwardItem = {
   src: string | null;
   place?: string;
   evidence?: string;
+  pdf?: string;
   photo?: boolean;
 };
 const labAnnouncements = "https://vn.linkedin.com/company/mliotlab";
@@ -23,8 +24,9 @@ export const awards: AwardItem[] = [
     id: "fpt-2026",
     label: "FPT IoT Challenge 2026",
     category: "2026 / 2nd of 687 teams · Global",
-    src: "/portfolio/awards/fpt-2026-ceremony.jpg",
-    photo: true,
+    src: "/portfolio/awards/fpt-iot-challenge-2026.webp",
+    pdf: "/portfolio/awards/fpt-iot-challenge-2026.pdf",
+    place: "2nd",
     evidence: "https://github.com/baotrq/pillars-showcase",
   },
   {
@@ -32,8 +34,8 @@ export const awards: AwardItem[] = [
     label: "OpenAI Codex Hackathon 2026",
     category: "2026 / 2nd of 400 teams · Vietnam edition",
     place: "2nd",
-    src: null,
-    evidence: labAnnouncements,
+    src: "/portfolio/awards/codex-1st-runnerup.png",
+    evidence: "https://github.com/PhuocDang2104/MLIoT_Estagent_Codex",
   },
   {
     id: "vnpt-2025",
@@ -52,6 +54,7 @@ export const awards: AwardItem[] = [
     label: "Intel AI Global Impact Festival",
     category: "2025 / Innovation & AI Impact Recognition",
     src: "/portfolio/awards/intel-certi.png",
+    pdf: "/portfolio/awards/intel-certi.pdf",
   },
   {
     id: "humanlog-2025",

@@ -7,7 +7,9 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
 } from "react";
@@ -44,14 +46,77 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const hydrated = useSyncExternalStore(subscribeHydration, clientHydration, serverHydration);
-  const [windows, setWindows] = useState<WindowState[]>([
-    { id: "journey", minimized: false },
-    { id: "resume", minimized: false },
-  ]);
+  const [windows, setWindows] = useState<WindowState[]>([{ id: "resume", minimized: false }]);
   const [commandOpen, setCommandOpen] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [time, setTime] = useState("--:--");
+  const aperture = useRef<HTMLDivElement>(null);
+  const routeTransition = useRef<{
+    href: string;
+    timer: number;
+    animation: Animation;
+  } | null>(null);
+
+  const clearRouteTransition = useCallback(() => {
+    const pending = routeTransition.current;
+    routeTransition.current = null;
+    if (!pending) return;
+    window.clearTimeout(pending.timer);
+    pending.animation.cancel();
+    if (aperture.current) delete aperture.current.dataset.phase;
+  }, []);
+
+  useLayoutEffect(() => {
+    const pending = routeTransition.current;
+    const layer = aperture.current;
+    if (!pending || pending.href !== pathname || !layer) return;
+
+    window.clearTimeout(pending.timer);
+    pending.animation.cancel();
+    layer.dataset.phase = "reveal";
+    pending.animation = layer.animate(
+      [{ "--route-radius": "0px" }, { "--route-radius": "135vmax" }],
+      { duration: 550, easing: "cubic-bezier(0.35, 0.05, 0.18, 1)", fill: "forwards" },
+    );
+    void pending.animation.finished.then(
+      () => {
+        if (routeTransition.current === pending) clearRouteTransition();
+      },
+      () => {},
+    );
+  }, [pathname, clearRouteTransition]);
+
+  useEffect(() => clearRouteTransition, [clearRouteTransition]);
+  useEffect(() => {
+    if (reducedMotion) clearRouteTransition();
+  }, [reducedMotion, clearRouteTransition]);
+
+  function switchTab(href: string, event: { preventDefault: () => void }) {
+    const layer = aperture.current;
+    if (
+      href === pathname ||
+      reducedMotion ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !layer
+    )
+      return;
+    event.preventDefault();
+    clearRouteTransition();
+    layer.dataset.phase = "cover";
+    const animation = layer.animate(
+      [{ clipPath: "circle(0 at 50% 39%)" }, { clipPath: "circle(135vmax at 50% 39%)" }],
+      { duration: 240, easing: "cubic-bezier(0.55, 0, 0.22, 1)", fill: "forwards" },
+    );
+    const pending = { href, timer: window.setTimeout(clearRouteTransition, 6500), animation };
+    routeTransition.current = pending;
+    void animation.finished.then(
+      () => {
+        if (routeTransition.current === pending) router.push(href);
+      },
+      () => {},
+    );
+  }
 
   useEffect(() => {
     const storedTheme = () => {
@@ -198,6 +263,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             href="/"
             className="wordmark"
             aria-label="PHUOC.OS home"
+            onNavigate={(event) => switchTab("/", event)}
             onClick={() => window.dispatchEvent(new Event("phuoc:show-desktop"))}
           >
             <span className="brand-symbol">
@@ -209,6 +275,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <Link
               href="/"
               aria-current={pathname === "/" ? "page" : undefined}
+              onNavigate={(event) => switchTab("/", event)}
               onClick={() => window.dispatchEvent(new Event("phuoc:show-desktop"))}
             >
               Home
@@ -217,6 +284,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <Link
                 key={key}
                 href={`/${key}`}
+                onNavigate={(event) => switchTab(`/${key}`, event)}
                 aria-current={
                   pathname === `/${key}` || pathname.startsWith(`/${key}/`) ? "page" : undefined
                 }
@@ -312,6 +380,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
         {children}
+        <div ref={aperture} className="route-aperture" aria-hidden="true" />
         {windows.some((item) => item.id === "draw" && !item.minimized) && (
           <div className="global-window-layer">
             <AppWindow

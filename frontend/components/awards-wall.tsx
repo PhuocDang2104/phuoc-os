@@ -194,7 +194,7 @@ export function AwardsWall() {
               </button>
               {selected.src && (
                 <a
-                  href={selected.src}
+                  href={selected.pdf ?? selected.src}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Open original certificate"

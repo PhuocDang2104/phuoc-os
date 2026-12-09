@@ -29,7 +29,7 @@ const achievementCertificates: Certificate[] = [
           {
             title: award.label,
             image: award.src,
-            pdf: award.id === "intel-2025" ? "/portfolio/awards/intel-certi.pdf" : undefined,
+            pdf: award.pdf,
           },
         ]
       : [],

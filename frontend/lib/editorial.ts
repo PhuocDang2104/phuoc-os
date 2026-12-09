@@ -112,9 +112,13 @@ export const entries: EditorialEntry[] = [
       },
       {
         heading: "Recognition",
-        text: "The CV lists Top 2 of 687 teams at the global FPT AIoT Challenge 2026. Project photos and the 2026 certificate can be added when available.",
+        text: "First runner-up among 687 teams at the global FPT IoT Challenge 2026, organized by FPT Software and Silicon Labs.",
       },
     ],
+    document: {
+      label: "View first runner-up award PDF",
+      href: "/portfolio/awards/fpt-iot-challenge-2026.pdf",
+    },
   },
   {
     id: "greenflow",

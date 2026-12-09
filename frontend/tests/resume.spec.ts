@@ -1,10 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("Home opens the two documents with a full-width CV and optional page fit", async ({
-  page,
-  request,
-  isMobile,
-}) => {
+test("Home opens only the full-width CV with optional page fit", async ({ page, request }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const about = page.getByRole("region", { name: "About me", exact: true });
@@ -12,14 +8,8 @@ test("Home opens the two documents with a full-width CV and optional page fit", 
   const journey = page.getByRole("region", { name: "Journey", exact: true });
   await expect(about).toHaveCount(0);
   await expect(resume).toBeVisible();
-  await expect(journey).toBeVisible();
+  await expect(journey).toHaveCount(0);
   await expect(page.getByRole("region", { name: "Work gallery", exact: true })).toHaveCount(0);
-  if (!isMobile) {
-    const r = (await resume.boundingBox())!,
-      j = (await journey.boundingBox())!;
-    expect(r.x + r.width).toBeLessThan(j.x);
-    expect(j.height / j.width).toBeCloseTo(16 / 9, 1);
-  }
   const reader = page.getByRole("region", { name: "Resume pages", exact: true });
   await reader.scrollIntoViewIfNeeded();
   const images = reader.getByRole("img");

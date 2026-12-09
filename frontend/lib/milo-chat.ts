@@ -1,4 +1,10 @@
-export type ChatLine = { role: "user" | "assistant"; content: string; error?: boolean };
+type ChatSource = { label: string; href: string };
+export type ChatLine = {
+  role: "user" | "assistant";
+  content: string;
+  error?: boolean;
+  sources?: ChatSource[];
+};
 
 const configured = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
 const base = configured || (process.env.NODE_ENV === "development" ? "http://localhost:8000" : "");
@@ -15,7 +21,7 @@ export async function checkMiloConnection(signal?: AbortSignal): Promise<boolean
   }
 }
 
-export async function askMilo(messages: ChatLine[]): Promise<string> {
+export async function askMilo(messages: ChatLine[]): Promise<ChatLine> {
   if (!base) throw new Error("Add NEXT_PUBLIC_API_URL to connect Milo to the backend.");
   let response: Response;
   try {
@@ -37,8 +43,18 @@ export async function askMilo(messages: ChatLine[]): Promise<string> {
   if (response.status === 429)
     throw new Error("Milo is taking a short break. Please try again soon.");
   if (!response.ok) throw new Error("Milo could not answer just now. Please try again.");
-  const data = (await response.json()) as { reply?: unknown };
+  const data = (await response.json()) as { reply?: unknown; sources?: unknown };
   if (typeof data.reply !== "string" || !data.reply.trim())
     throw new Error("Milo received an empty answer. Please try again.");
-  return data.reply.trim();
+  const sources = Array.isArray(data.sources)
+    ? data.sources
+        .filter(
+          (item): item is ChatSource =>
+            typeof item?.label === "string" &&
+            typeof item.href === "string" &&
+            /^\/(?![\\/])/.test(item.href),
+        )
+        .slice(0, 3)
+    : [];
+  return { role: "assistant", content: data.reply.trim(), sources };
 }

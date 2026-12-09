@@ -127,7 +127,7 @@ function CertificateDialog({ award, onClose }: { award: AwardItem; onClose: () =
               <button className="ov-link" onClick={() => spin.setRotation({ x: 0, y: 0 })}>
                 Reset view <Icon name="scan" size={15} />
               </button>
-              <a className="ov-link" href={award.src} target="_blank" rel="noreferrer">
+              <a className="ov-link" href={award.pdf ?? award.src} target="_blank" rel="noreferrer">
                 Original <Icon name="external" size={15} />
               </a>
               {award.evidence && (

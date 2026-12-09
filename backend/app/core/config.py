@@ -17,7 +17,9 @@ class Settings(BaseSettings):
     postgres_user: str = "portfolio"
     postgres_password: SecretStr = SecretStr("")
     groq_api_key: SecretStr = SecretStr("")
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_api_key_2: SecretStr = SecretStr("")
+    groq_api_key_3: SecretStr = SecretStr("")
+    groq_model: str = "openai/gpt-oss-120b"
 
     @model_validator(mode="after")
     def validate_production(self):
@@ -30,6 +32,15 @@ class Settings(BaseSettings):
             ):
                 raise ValueError("Production CORS origins must be explicit HTTPS origins")
         return self
+
+    @property
+    def groq_api_keys(self) -> tuple[str, ...]:
+        keys = (
+            self.groq_api_key.get_secret_value().strip(),
+            self.groq_api_key_2.get_secret_value().strip(),
+            self.groq_api_key_3.get_secret_value().strip(),
+        )
+        return tuple(dict.fromkeys(key for key in keys if key))
 
     @property
     def database_url(self) -> URL:

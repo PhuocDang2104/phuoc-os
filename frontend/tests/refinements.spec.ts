@@ -23,6 +23,10 @@ test("Journey stays portrait and Milo settles below windows", async ({ page, isM
   test.skip(isMobile, "Desktop windows use the portrait log layout.");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await page
+    .getByRole("navigation", { name: "Desktop apps" })
+    .getByRole("button", { name: "Journey" })
+    .click();
   const journey = (await page.getByRole("region", { name: "Journey", exact: true }).boundingBox())!;
   expect(journey.height).toBeGreaterThan(journey.width);
   const cat = page.locator(".milo");

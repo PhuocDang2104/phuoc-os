@@ -125,14 +125,12 @@ test("small laptop keeps every desktop window in flow and moves focus into the o
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.goto("/");
   await expect(page.locator(".home-hero-track")).toHaveAttribute("data-scroll-ready", "false");
-  for (const name of ["journey", "resume"]) {
-    const visible = await page.locator(`.window-${name}`).evaluate((node) => {
-      const window = node.getBoundingClientRect();
-      const screen = node.closest(".home-hero-stage")!.getBoundingClientRect();
-      return window.top >= screen.top && window.bottom <= screen.bottom;
-    });
-    expect(visible).toBe(true);
-  }
+  const visible = await page.locator(".window-resume").evaluate((node) => {
+    const window = node.getBoundingClientRect();
+    const screen = node.closest(".home-hero-stage")!.getBoundingClientRect();
+    return window.top >= screen.top && window.bottom <= screen.bottom;
+  });
+  expect(visible).toBe(true);
   await page.locator(".home-scroll-cue").focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#overview")).toBeFocused();

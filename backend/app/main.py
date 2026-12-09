@@ -6,6 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine
 
+from app.api.chat import GroqPool
 from app.api.chat import router as chat_router
 from app.api.health import router
 from app.core.config import Settings, get_settings
@@ -47,6 +48,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url="/openapi.json" if config.app_env != "production" else None,
     )
     application.state.settings = config
+    application.state.groq_pool = GroqPool(config.groq_api_keys)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=config.cors_origins,

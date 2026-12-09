@@ -5,6 +5,10 @@ test("Journey keeps four chapters on one descending trajectory and opens chapter
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await page
+    .getByRole("navigation", { name: "Desktop apps" })
+    .getByRole("button", { name: "Journey" })
+    .click();
   const log = page.locator(".journey-log-experience");
   await expect(log).toHaveAttribute("data-intro", "done");
   await expect(log.locator(".j-view-switch,.j-network-soft,.j-orbit,.j-scroll")).toHaveCount(0);
@@ -48,6 +52,10 @@ test("Journey ignition is contained, flows down the path, and supports replay", 
   page,
 }) => {
   await page.goto("/");
+  await page
+    .getByRole("navigation", { name: "Desktop apps" })
+    .getByRole("button", { name: "Journey" })
+    .click();
   const log = page.locator(".journey-log-experience");
   await expect(log).toHaveAttribute("data-intro", "done", { timeout: 15000 });
   const head = log.locator(".j-flow-signal"),

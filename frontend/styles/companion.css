@@ -609,6 +609,27 @@
 .milo-message.is-error > p {
   color: #d9afb6;
 }
+.milo-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.milo-sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border: 1px solid #b8a7ff40;
+  border-radius: 4px;
+  color: #d7c8ff;
+  font-size: 11px;
+}
+.milo-sources a:is(:hover, :focus-visible) {
+  background: #b8a7ff20;
+}
 .milo-typing > p {
   display: flex;
   gap: 5px;

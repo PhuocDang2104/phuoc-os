@@ -153,7 +153,7 @@ export function Companion() {
     setBusy(true);
     try {
       const reply = await askMilo(next);
-      setMessages((current) => [...current, { role: "assistant", content: reply }]);
+      setMessages((current) => [...current, reply]);
       setConnection("ready");
     } catch (error) {
       setMessages((current) => [
@@ -335,6 +335,17 @@ export function Companion() {
               >
                 <span>{line.role === "user" ? "you" : line.error ? "connection" : "milo"}</span>
                 <p>{line.content}</p>
+                {!!line.sources?.length && (
+                  <ul className="milo-sources" aria-label="Portfolio sources">
+                    {line.sources.map((source) => (
+                      <li key={source.href}>
+                        <a href={source.href} target="_blank" rel="noreferrer">
+                          {source.label} <Icon name="external" size={11} />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
             {busy && (
