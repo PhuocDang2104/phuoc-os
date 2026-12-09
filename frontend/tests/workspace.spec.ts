@@ -163,10 +163,10 @@ test("desktop dragging and maximization stay within the workspace", async ({ pag
   const before = (await window.boundingBox())!;
   await page.mouse.move(before.x + 140, before.y + 18);
   await page.mouse.down();
-  await page.mouse.move(before.x + 210, before.y - 20, { steps: 10 });
+  await page.mouse.move(before.x + 70, before.y - 20, { steps: 10 });
   await page.mouse.up();
   const after = (await window.boundingBox())!;
-  expect(after.x).toBeGreaterThan(before.x + 40);
+  expect(after.x).toBeLessThan(before.x - 40);
   expect(after.y).toBeLessThan(before.y);
   await page.getByRole("button", { name: "Maximize Resume.pdf", exact: true }).click();
   expect((await window.boundingBox())!.width).toBeGreaterThan(1300);

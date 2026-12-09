@@ -1,4 +1,4 @@
-/* The profile desk opens as three separate, readable documents. */
+/* The résumé occupies the right edge of the desktop workspace. */
 @media (min-width: 901px) {
   .desktop.workspace-0 {
     --desk-journey-height: min(620px, calc(100svh - 210px));
@@ -9,12 +9,16 @@
     top: max(296px, calc(45svh - var(--topbar-height)));
   }
   .desktop.workspace-0 .window-resume:not(.is-maximized) {
-    left: max(350px, calc(31vw));
-    right: calc(var(--desk-journey-width) + 58px);
-    top: 30px;
-    width: auto;
-    height: min(740px, calc(100svh - 130px));
+    left: auto;
+    right: 16px;
+    top: 14px;
+    bottom: 14px;
+    width: min(660px, calc(100% - 365px));
+    height: auto;
     max-height: none;
+  }
+  .desktop.workspace-0.has-gallery .window-resume:not(.is-maximized) {
+    bottom: 146px;
   }
   .desktop.workspace-0 .window-journey:not(.is-maximized) {
     right: 18px;
@@ -164,49 +168,17 @@
   color: var(--text);
 }
 
-@media (min-width: 901px) and (max-width: 1199px) {
-  .desktop.workspace-0 {
-    height: auto;
-    padding: 380px 20px 80px;
-  }
-  .desktop.workspace-0 .window-stage {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-  }
-  .desktop.workspace-0 .window-about:not(.is-maximized),
-  .desktop.workspace-0 .window-resume:not(.is-maximized),
-  .desktop.workspace-0 .window-journey:not(.is-maximized) {
-    position: relative;
-    left: auto;
-    right: auto;
-    top: auto;
-    transform: none;
-  }
-  .desktop.workspace-0 .window-about:not(.is-maximized) {
-    width: 440px;
-  }
-  .desktop.workspace-0 .window-resume:not(.is-maximized) {
-    width: min(556px, 100%);
-  }
-  .desktop.workspace-0 .window-about {
-    order: -2;
-  }
-  .desktop.workspace-0 .window-resume {
-    order: -1;
-  }
-}
 @media (max-width: 900px) {
   .desktop.workspace-0 {
-    padding-top: 380px;
+    padding-top: calc(
+      var(--desk-panel-top) + 2 * var(--desk-panel-height) + var(--desk-panel-gap) + 18px
+    );
   }
   .window-resume {
     order: -1;
   }
   .window-resume:not(.is-maximized) {
-    height: min(720px, calc(100svh - 100px));
+    height: calc(100svh - var(--topbar-height) - 24px);
     max-height: none;
   }
   .resume-content .resume-toolbar {

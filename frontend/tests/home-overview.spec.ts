@@ -117,7 +117,7 @@ test("project carousel advances with controls and keyboard", async ({ page }) =>
   await expect(page.locator(".archive-article h2")).toContainText("Minute");
 });
 
-test("small laptop keeps every desktop window in flow and moves focus into the overview", async ({
+test("small laptop fits the résumé beside the panels and moves focus into the overview", async ({
   page,
   isMobile,
 }) => {
@@ -128,7 +128,11 @@ test("small laptop keeps every desktop window in flow and moves focus into the o
   const visible = await page.locator(".window-resume").evaluate((node) => {
     const window = node.getBoundingClientRect();
     const screen = node.closest(".home-hero-stage")!.getBoundingClientRect();
-    return window.top >= screen.top && window.bottom <= screen.bottom;
+    return (
+      Math.abs(window.top - screen.top - 14) < 2 &&
+      Math.abs(screen.bottom - window.bottom - 14) < 2 &&
+      Math.abs(screen.right - window.right - 16) < 2
+    );
   });
   expect(visible).toBe(true);
   await page.locator(".home-scroll-cue").focus();

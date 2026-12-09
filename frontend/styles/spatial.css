@@ -1,4 +1,8 @@
 .desktop.workspace-0 {
+  --desk-preview-width: 119px;
+  --desk-panel-top: 94px;
+  --desk-panel-gap: 8px;
+  --desk-panel-height: calc(var(--desk-preview-width) * 16 / 9 + 53px);
   background: #080b12;
 }
 .workspace-0 .app-launcher {
@@ -71,11 +75,13 @@
 }
 .spatial-mode-controls {
   left: 14px;
-  top: 94px;
+  top: var(--desk-panel-top);
+  display: grid;
+  gap: var(--desk-panel-gap);
 }
 .research-area {
   --research-ink: #eeedf4;
-  width: 316px;
+  width: min(316px, calc(100vw - 28px));
   padding: 12px 10px;
   background: #11141da8;
   border: 1px solid #bdbbce1a;
@@ -95,6 +101,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
+  height: 16px;
 }
 .research-area h2 {
   font-size: 13px;
@@ -108,14 +115,14 @@
 }
 .research-area-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 119px;
+  grid-template-columns: minmax(0, 1fr) var(--desk-preview-width);
   align-items: stretch;
   gap: 10px;
   margin-top: 11px;
 }
 .research-area-options {
   display: grid;
-  grid-template-rows: repeat(5, 1fr);
+  grid-auto-rows: 1fr;
   gap: 5px;
 }
 .research-area-options button {
@@ -158,6 +165,8 @@
   background: #0a0d16;
 }
 .research-preview video {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -565,8 +574,8 @@
   }
 }
 @media (max-width: 900px) {
-  .research-area {
-    width: 312px;
+  .desktop.workspace-0 {
+    --desk-preview-width: 105px;
   }
   .spatial-experience {
     position: absolute;
@@ -608,7 +617,7 @@
     display: none;
   }
   .is-scene-focused .spatial-mode-controls {
-    display: block;
+    display: grid;
     top: 67px;
     left: 12px;
   }
@@ -662,8 +671,8 @@
     width: min(260px, calc(100vw - 24px));
   }
 }
-@media (max-width: 760px) {
-  .research-area {
-    width: 310px;
+@media (max-height: 690px) {
+  .desktop.workspace-0 {
+    --desk-preview-width: 97px;
   }
 }
