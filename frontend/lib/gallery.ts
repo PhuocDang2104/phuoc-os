@@ -108,14 +108,4 @@ export const galleryItems: GalleryItem[] = [
       href: "/research/depth-completion",
     },
   },
-  {
-    id: "mri-segmentation-diffusion",
-    title: "MRI Segmentation & Diffusion",
-    category: "RESEARCH DIRECTION",
-    art: "vision",
-    src: "/portfolio/research/mri-segmentation.svg",
-    action: {
-      href: "/research/mri-segmentation-diffusion",
-    },
-  },
 ];

@@ -25,8 +25,7 @@ type EntryFields = {
 export type WorkId = "estagent" | "vnpt-meetmate" | "fpt-iot" | "pillars" | "greenflow" | "aiming" | "savina" | "xlstm-ranking";
 export type WorkEntry = EntryFields & { area: "work"; id: WorkId };
 export type PaperEntry = EntryFields & { area: "research"; paper: "wrist-fall" | "jetode" };
-export type ResearchDirectionEntry = EntryFields & { area: "research"; paper?: never };
-export type EditorialEntry = WorkEntry | PaperEntry | ResearchDirectionEntry;
+export type EditorialEntry = WorkEntry | PaperEntry;
 
 export const entries: EditorialEntry[] = [
   {
@@ -149,17 +148,6 @@ export const entries: EditorialEntry[] = [
     tags: ["Depth completion", "Neural ODE", "KITTI", "TensorRT"],
     thumbnail: "/portfolio/research/jetode/preview.webp",
     paper: "jetode",
-  },
-  {
-    id: "mri-segmentation-diffusion",
-    navTitle: "MRI Segmentation & Diffusion",
-    area: "research",
-    category: "Medical imaging",
-    kind: "Research direction",
-    title: "MRI Segmentation & Diffusion",
-    summary: "Research direction in MRI segmentation and diffusion modeling.",
-    tags: ["MRI", "Segmentation", "Diffusion"],
-    thumbnail: "/portfolio/research/mri-segmentation.svg",
   },
 ];
 

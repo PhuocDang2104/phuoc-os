@@ -90,12 +90,6 @@ SOURCES = {
         "median GPU-to-GPU latency at batch one on a Jetson Orin NX using mixed-precision "
         "TensorRT with CUDA Graphs.",
     ),
-    "mri": Source(
-        "MRI segmentation & diffusion",
-        "/research/mri-segmentation-diffusion",
-        "Ongoing MRI segmentation and diffusion research direction. The portfolio "
-        "does not document a final dataset, evaluation or publication yet.",
-    ),
     "awards": Source(
         "Awards archive",
         "/awards",

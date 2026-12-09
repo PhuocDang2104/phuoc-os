@@ -291,7 +291,7 @@ export function PortfolioOverview() {
               </div>
               <div>
                 <span>CURRENT RESEARCH</span>
-                <strong>Sensing. Depth. Medical imaging.</strong>
+                <strong>Wearable sensing and depth completion</strong>
                 <small>Explainable, efficient intelligence</small>
               </div>
             </div>
@@ -431,59 +431,58 @@ export function PortfolioOverview() {
         id="overview-achievements"
         aria-labelledby="ov-achievements-title"
       >
-        <div className="ov-museum-intro">
+        <div
+          className="ov-museum-scene"
+          onPointerMove={(event) => {
+            if (event.pointerType !== "mouse" || reducedMotion) return;
+            const scene = event.currentTarget;
+            const bounds = scene.getBoundingClientRect();
+            scene.style.setProperty("--light-x", `${event.clientX - bounds.left}px`);
+            scene.style.setProperty("--light-y", `${event.clientY - bounds.top}px`);
+            scene.dataset.lit = "true";
+          }}
+          onPointerLeave={(event) => {
+            delete event.currentTarget.dataset.lit;
+          }}
+        >
           <div className="ov-museum-aurora" aria-hidden="true" />
           <AchievementSparkles />
+          <div className="ov-museum-lamp" aria-hidden="true" />
           <div className="ov-section ov-museum-heading ov-reveal">
             <h2 id="ov-achievements-title">The Achievement Room</h2>
             <Link href="/awards" className="ov-link">
               Awards archive <Icon name="external" size={16} />
             </Link>
           </div>
-        </div>
-        <div
-          className="ov-museum"
-          aria-label="Certificate exhibition"
-          onPointerMove={(event) => {
-            if (event.pointerType !== "mouse" || reducedMotion) return;
-            const wall = event.currentTarget;
-            const bounds = wall.getBoundingClientRect();
-            wall.style.setProperty("--light-x", `${event.clientX - bounds.left}px`);
-            wall.style.setProperty("--light-y", `${event.clientY - bounds.top}px`);
-            wall.dataset.lit = "true";
-          }}
-          onPointerLeave={(event) => {
-            delete event.currentTarget.dataset.lit;
-          }}
-        >
-          <div className="ov-museum-lamp" aria-hidden="true" />
-          {achievementExhibits.map((award, index) => (
-            <button
-              key={award.id}
-              className="ov-exhibit ov-reveal"
-              onClick={() => setSelection(award)}
-              aria-label={`Inspect ${award.label}`}
-              style={
-                {
-                  "--exhibit-rotation": `${index % 2 ? 0.65 : -0.65}deg`,
-                  "--reveal-delay": `${(index % 3) * 85}ms`,
-                } as CSSProperties
-              }
-            >
-              <span className="ov-exhibit-image">
-                {award.src ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={award.src} alt="" loading="lazy" draggable={false} />
-                ) : (
-                  <AwardResult award={award} />
-                )}
-              </span>
-              <span className="ov-exhibit-caption">
-                <strong>{award.label}</strong>
-                <span>{award.category}</span>
-              </span>
-            </button>
-          ))}
+          <div className="ov-museum" role="group" aria-label="Certificate exhibition">
+            {achievementExhibits.map((award, index) => (
+              <button
+                key={award.id}
+                className="ov-exhibit ov-reveal"
+                onClick={() => setSelection(award)}
+                aria-label={`Inspect ${award.label}`}
+                style={
+                  {
+                    "--exhibit-rotation": `${index % 2 ? 0.65 : -0.65}deg`,
+                    "--reveal-delay": `${(index % 3) * 85}ms`,
+                  } as CSSProperties
+                }
+              >
+                <span className="ov-exhibit-image">
+                  {award.src ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={award.src} alt="" loading="lazy" draggable={false} />
+                  ) : (
+                    <AwardResult award={award} />
+                  )}
+                </span>
+                <span className="ov-exhibit-caption">
+                  <strong>{award.label}</strong>
+                  <span>{award.category}</span>
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 

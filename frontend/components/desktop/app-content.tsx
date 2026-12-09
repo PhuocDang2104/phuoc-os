@@ -65,7 +65,7 @@ export function AppContent({ id }: { id: AppId }) {
               FOCUS <b>Edge AI · Computer Vision · Embedded Systems</b>
             </span>
             <span>
-              RESEARCH <b>Fall detection · Depth completion · MRI</b>
+              RESEARCH <b>Fall detection · Depth completion</b>
             </span>
           </div>
           <div className="about-actions">

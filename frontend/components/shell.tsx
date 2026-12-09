@@ -69,7 +69,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   useLayoutEffect(() => {
     const pending = routeTransition.current;
-    if (pending?.href === pathname) clearRouteTransition();
+    const layer = aperture.current;
+    if (!pending || pending.href !== pathname || !layer) return;
+
+    window.clearTimeout(pending.timer);
+    pending.animation.cancel();
+    layer.dataset.phase = "reveal";
+    pending.animation = layer.animate(
+      [{ "--route-radius": "0px" }, { "--route-radius": "135vmax" }],
+      { duration: 550, easing: "cubic-bezier(0.35, 0.05, 0.18, 1)", fill: "forwards" },
+    );
+    void pending.animation.finished.then(
+      () => {
+        if (routeTransition.current === pending) clearRouteTransition();
+      },
+      () => {},
+    );
   }, [pathname, clearRouteTransition]);
 
   useEffect(() => clearRouteTransition, [clearRouteTransition]);
@@ -89,10 +104,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
     event.preventDefault();
     clearRouteTransition();
     layer.dataset.phase = "cover";
-    const radius = Math.hypot(layer.clientWidth * 0.54, layer.clientHeight * 0.91) * 1.025;
     const animation = layer.animate(
-      [{ clipPath: "circle(0px at 46% 91%)" }, { clipPath: `circle(${radius}px at 46% 91%)` }],
-      { duration: 390, easing: "cubic-bezier(0.45, 0, 0.2, 1)", fill: "forwards" },
+      [{ clipPath: "circle(0 at 50% 39%)" }, { clipPath: "circle(135vmax at 50% 39%)" }],
+      { duration: 240, easing: "cubic-bezier(0.55, 0, 0.22, 1)", fill: "forwards" },
     );
     const pending = { href, timer: window.setTimeout(clearRouteTransition, 6500), animation };
     routeTransition.current = pending;

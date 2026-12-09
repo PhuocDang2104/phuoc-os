@@ -16,7 +16,6 @@ export const profile = {
   research: [
     "Explainable wrist-based fall detection",
     "Depth completion",
-    "MRI segmentation & diffusion",
   ],
 };
 
