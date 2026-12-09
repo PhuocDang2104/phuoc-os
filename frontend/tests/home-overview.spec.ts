@@ -123,11 +123,12 @@ test("small laptop fits the résumé beside the panels and moves focus into the 
 }) => {
   test.skip(isMobile, "This checks the intermediate laptop breakpoint.");
   await page.setViewportSize({ width: 1024, height: 768 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".home-hero-track")).toHaveAttribute("data-scroll-ready", "false");
   const visible = await page.locator(".window-resume").evaluate((node) => {
     const window = node.getBoundingClientRect();
-    const screen = node.closest(".home-hero-stage")!.getBoundingClientRect();
+    const screen = node.closest(".desktop")!.getBoundingClientRect();
     return (
       Math.abs(window.top - screen.top - 14) < 2 &&
       Math.abs(screen.bottom - window.bottom - 14) < 2 &&
