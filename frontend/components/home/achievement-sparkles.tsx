@@ -41,13 +41,13 @@ export function AchievementSparkles() {
         const pulse = ((1 + Math.sin(star.phase + elapsed * star.speed)) / 2) ** 2;
         const x = star.x * width + Math.sin(elapsed * 0.24 + star.phase) * 8;
         const y = (star.y * (height + 80) + elapsed * star.fall) % (height + 80) - 40;
-        ctx.globalAlpha = 0.13 + pulse * 0.48;
+        ctx.globalAlpha = 0.19 + pulse * 0.66;
         ctx.beginPath();
         ctx.arc(x, y, star.size, 0, Math.PI * 2);
         ctx.fill();
         if (star.size > 1.1 && pulse > 0.42) {
           const ray = star.size * (1.4 + pulse * 1.6);
-          ctx.globalAlpha = (pulse - 0.42) * 0.62;
+          ctx.globalAlpha = (pulse - 0.42) * 0.86;
           ctx.fillRect(x - ray, y - 0.3, ray * 2, 0.6);
           ctx.fillRect(x - 0.3, y - ray, 0.6, ray * 2);
         }

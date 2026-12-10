@@ -58,7 +58,9 @@ export function useCatMotion({
       let active = true;
       let idleTimer: ReturnType<typeof setTimeout> | undefined;
       let idleStep = 0;
-      const target = () => ({ x: innerWidth - 112, y: innerHeight - 96 });
+      const dockWidth = 110;
+      const dockHeight = 80;
+      const target = () => ({ x: innerWidth - dockWidth - 16, y: innerHeight - dockHeight - 35 });
       const rest = () => {
         if (!active || paused || reducedMotion) return;
         const gestures: CatAction[] = ["sit", "groom", "sit", "lie", "sleep", "stretch"];
@@ -79,8 +81,8 @@ export function useCatMotion({
           x: from.x + (end.x - from.x) * t,
           y: from.y + (end.y - from.y) * t - Math.sin(p * Math.PI) * 100,
         };
-        const width = from.width + (96 - from.width) * t;
-        const height = from.height + (70 - from.height) * t;
+        const width = from.width + (dockWidth - from.width) * t;
+        const height = from.height + (dockHeight - from.height) * t;
         element.style.width = `${width}px`;
         element.style.height = `${height}px`;
         element.style.transform = `translate3d(${position.current.x}px, ${position.current.y}px, 0)`;
@@ -108,8 +110,8 @@ export function useCatMotion({
         cancelAnimationFrame(frame);
         clearTimeout(idleTimer);
         position.current = target();
-        element.style.width = "96px";
-        element.style.height = "70px";
+        element.style.width = `${dockWidth}px`;
+        element.style.height = `${dockHeight}px`;
         element.style.transform = `translate3d(${position.current.x}px, ${position.current.y}px, 0)`;
         element.style.setProperty("--milo-2d-opacity", "1");
         element.dataset.dimension = "2d";

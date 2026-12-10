@@ -228,71 +228,10 @@
   align-items: center;
 }
 .ov-about-portrait {
-  width: 100%;
-  max-width: 340px;
-}
-.ov-portrait-frame {
-  position: relative;
-  padding: 10px;
-  border: 1px solid #b8a7ff24;
-}
-.ov-portrait-frame::before {
-  content: "";
-  position: absolute;
-  inset: -14px;
-  background-image: radial-gradient(#b8a7ff1c 1px, transparent 1px);
-  background-size: 8px 8px;
-  z-index: -1;
-  mask-image: linear-gradient(135deg, black, transparent 70%);
-}
-.ov-portrait-frame img {
   display: block;
   width: 100%;
+  max-width: 340px;
   height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  filter: saturate(0.55);
-  transition: filter 0.6s;
-}
-.ov-portrait-frame:hover img {
-  filter: saturate(1);
-}
-.ov-portrait-cross {
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  border: solid #c4b2f1;
-}
-.ov-portrait-cross-a {
-  left: -1px;
-  top: -1px;
-  border-width: 1px 0 0 1px;
-}
-.ov-portrait-cross-b {
-  right: -1px;
-  bottom: -1px;
-  border-width: 0 1px 1px 0;
-}
-.ov-portrait-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 18px;
-  color: #928a9f;
-  font: 8px/1.5 var(--mono);
-  letter-spacing: 0.3px;
-}
-.ov-portrait-caption > span:first-child {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.ov-portrait-caption i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #c4b2f1;
 }
 .ov-about-copy > p {
   color: #a29da9;
@@ -334,6 +273,38 @@
   color: #8e8798;
   font-size: 11px;
   line-height: 1.6;
+}
+.ov-about-education {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ov-about-education img {
+  flex: none;
+  object-fit: contain;
+}
+.ov-about-education strong,
+.ov-about-education small {
+  display: block;
+}
+.ov-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ov-tech-stack li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #d7d0df;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ov-tech-stack img {
+  filter: invert(90%);
 }
 .ov-about-actions {
   display: flex;
@@ -1176,6 +1147,23 @@
   pointer-events: none;
   mask-image: linear-gradient(transparent, #000 11% 90%, transparent);
 }
+.ov-museum-lamp {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse min(34vw, 510px) 365px at var(--light-x, 50%) var(--light-y, 50%),
+    #b9adf064,
+    #8974b331 38%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.ov-museum-scene[data-lit] .ov-museum-lamp {
+  opacity: 1;
+}
 .ov-museum-scene .ov-museum-heading {
   display: grid;
   justify-items: center;
@@ -1242,6 +1230,11 @@
 .ov-exhibit-caption > span {
   font: 10px/1.6 var(--mono);
   color: #b2a1af;
+}
+.ov-exhibit-caption b {
+  color: #f9f4ff;
+  font-weight: 800;
+  text-shadow: 0 0 10px #bca8ff75;
 }
 .ov-result-preview {
   display: grid;

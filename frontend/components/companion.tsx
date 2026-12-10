@@ -226,12 +226,12 @@ export function Companion() {
               <CatArt action={action} />
             </span>
           </span>
+          {docked && (
+            <span className="milo-dock-label" aria-hidden="true">
+              Ask Milo <Icon name="spark" size={15} />
+            </span>
+          )}
         </button>
-        {docked && (
-          <span className="milo-dock-label" aria-hidden="true">
-            Ask Milo <Icon name="spark" size={10} />
-          </span>
-        )}
         {pathname === "/" && docked && guideHint && !open && (
           <aside className="milo-guide-tip" aria-label="Tip from Milo">
             <div className="milo-guide-tip-heading">

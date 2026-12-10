@@ -16,6 +16,17 @@ import { AchievementSparkles } from "./achievement-sparkles";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
+const techStack = [
+  ["Python", "python"],
+  ["C++", "cplusplus"],
+  ["PyTorch", "pytorch"],
+  ["LangGraph", "langgraph"],
+  ["OpenCV", "opencv"],
+  ["Docker", "docker"],
+] as const;
+
+const rankPattern = /(\b\d+(?:st|nd|rd|th)\b|\bTop \d+\b)/g;
+
 export function OverviewIntro() {
   return (
     <section className="overview-intro" aria-labelledby="overview-promise">
@@ -244,41 +255,28 @@ export function PortfolioOverview() {
           <span className="ov-section-coordinate">ABOUT.MD</span>
         </div>
         <div className="ov-about-grid">
-          <div className="ov-about-portrait ov-reveal ov-reveal-image">
-            <div className="ov-portrait-frame">
-              <Image
-                src={profile.portrait}
-                alt="Dang Nhu Phuoc"
-                width={480}
-                height={480}
-                sizes="(max-width: 720px) 75vw, 340px"
-              />
-              <span className="ov-portrait-cross ov-portrait-cross-a" />
-              <span className="ov-portrait-cross ov-portrait-cross-b" />
-            </div>
-            <div className="ov-portrait-caption">
-              <span>
-                <i /> OPEN TO OPPORTUNITIES
-              </span>
-              <span>HCMC / VN</span>
-            </div>
-          </div>
+          <Image
+            className="ov-about-portrait"
+            src="/portfolio/portrait-cv.png"
+            alt="Dang Nhu Phuoc"
+            width={1254}
+            height={1254}
+            sizes="(max-width: 720px) 72vw, 340px"
+          />
           <div className="ov-about-copy ov-reveal">
             <h2 id="ov-about-title" className="ov-reveal">
-              Curiosity in.
-              <br />
-              <span>Intelligence out.</span>
+              Building AI for the real world.
             </h2>
             <p
               className="ov-about-lead ov-reveal"
               style={{ "--reveal-delay": "85ms" } as CSSProperties}
             >
-              I’m Phuoc, an AI &amp; Embedded Engineer connecting models with the physical world.
+              I’m Phuoc, an AI Engineer building models that interact with the physical world and
+              understand human language.
             </p>
             <p>
-              My work moves between machine learning, computer vision and hardware. I like
-              understanding the full system — the data it learns from, the decisions it makes and
-              the device it eventually runs on.
+              I develop computer vision and machine learning models for edge devices, and build
+              AI agents that turn natural-language requests into actions.
             </p>
             <div
               className="ov-about-facts ov-reveal"
@@ -286,13 +284,24 @@ export function PortfolioOverview() {
             >
               <div>
                 <span>FOUNDATION</span>
-                <strong>Electrical &amp; Electronic Engineering</strong>
-                <small>Ho Chi Minh City University of Technology</small>
+                <div className="ov-about-education">
+                  <Image src="/portfolio/logos/hcmut.png" alt="" width={38} height={38} />
+                  <div>
+                    <strong>Electrical &amp; Electronic Engineering</strong>
+                    <small>Ho Chi Minh City University of Technology</small>
+                  </div>
+                </div>
               </div>
               <div>
-                <span>CURRENT RESEARCH</span>
-                <strong>Wearable sensing and depth completion</strong>
-                <small>Explainable, efficient intelligence</small>
+                <span>TECH STACK</span>
+                <ul className="ov-tech-stack" aria-label="Tech stack">
+                  {techStack.map(([name, icon]) => (
+                    <li key={icon}>
+                      <Image src={`/portfolio/tech/${icon}.svg`} alt="" width={16} height={16} />
+                      {name}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
             <div className="ov-about-actions">
@@ -431,7 +440,21 @@ export function PortfolioOverview() {
         id="overview-achievements"
         aria-labelledby="ov-achievements-title"
       >
-        <div className="ov-museum-scene">
+        <div
+          className="ov-museum-scene"
+          onPointerMove={(event) => {
+            if (event.pointerType !== "mouse" || reducedMotion) return;
+            const scene = event.currentTarget;
+            const bounds = scene.getBoundingClientRect();
+            scene.style.setProperty("--light-x", `${event.clientX - bounds.left}px`);
+            scene.style.setProperty("--light-y", `${event.clientY - bounds.top}px`);
+            scene.dataset.lit = "true";
+          }}
+          onPointerLeave={(event) => {
+            delete event.currentTarget.dataset.lit;
+          }}
+        >
+          <div className="ov-museum-lamp" aria-hidden="true" />
           <AchievementSparkles />
           <div className="ov-section ov-museum-heading ov-reveal">
             <h2 id="ov-achievements-title">The Achievement Room</h2>
@@ -463,7 +486,11 @@ export function PortfolioOverview() {
                 </span>
                 <span className="ov-exhibit-caption">
                   <strong>{award.label}</strong>
-                  <span>{award.category}</span>
+                  <span>
+                    {award.category.split(rankPattern).map((part, index) =>
+                      index % 2 === 1 ? <b key={index}>{part}</b> : part,
+                    )}
+                  </span>
                 </span>
               </button>
             ))}

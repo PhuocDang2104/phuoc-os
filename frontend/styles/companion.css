@@ -270,24 +270,28 @@
 }
 .milo-dock-label {
   position: absolute;
-  bottom: -16px;
+  bottom: -20px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
   gap: 7px;
   white-space: nowrap;
-  padding: 4px 9px;
-  border: 1px solid #b8a7ff35;
-  border-radius: 5px;
-  color: #e9e2ff;
-  background: #17141fe8;
-  font: 9px var(--mono);
+  padding: 6px 10px;
+  border: 1px solid #b8a7ff78;
+  border-radius: 7px;
+  color: #f7f2ff;
+  background: #231c31;
+  font: 650 12px/1.2 var(--mono);
   opacity: 0;
   transition: opacity 0.3s;
 }
 .milo[data-dock-state="settled"] .milo-dock-label {
   opacity: 1;
+}
+.milo-pet:is(:hover, :focus-visible) .milo-dock-label {
+  background: #352747;
+  border-color: #c4b2f1;
 }
 
 .milo-dialog.milo-chat {
