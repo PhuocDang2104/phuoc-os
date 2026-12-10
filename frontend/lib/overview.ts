@@ -1,5 +1,3 @@
-import { entries } from "./editorial";
-
 // Curated overview of the owner's portfolio. Figures retain their project/evaluation context.
 // Source: editorial.ts, awards.ts and the owner's verified Estagent runtime/evaluation notes.
 export const overviewMetrics = [
@@ -19,18 +17,19 @@ export const overviewMetrics = [
   { value: 50, suffix: "+", label: "Problems solved", note: "LeetCode & AI Olympiad" },
 ] as const;
 
-const featured = [
-  { id: "estagent", title: "Estagent" },
-  { id: "pillars", title: "PILLARS" },
-  { id: "vnpt-meetmate", title: "Minute" },
-  { id: "fpt-iot", title: "S.C.E.N.T" },
-  { id: "wrist-fall", title: "Wrist-Based Fall Detection" },
-];
+const evidence = "/portfolio/projects/evidence";
 
-export const overviewProjects = featured.map(({ id, title }) => {
-  const entry = entries.find((item) => item.id === id)!;
-  return { id, title, image: entry.thumbnail!, href: `/${entry.area}/${id}` };
-});
+export const overviewProjects = [
+  { title: "Estagent", image: `${evidence}/estagent-graph.webp`, href: "/work/estagent" },
+  { title: "PILLARS", image: `${evidence}/pillars-training.webp`, href: "/work/pillars" },
+  { title: "Minute", image: `${evidence}/minute-architecture.webp`, href: "/work/vnpt-meetmate" },
+  { title: "S.C.E.N.T", image: `${evidence}/scent-architecture.webp`, href: "/work/fpt-iot" },
+  {
+    title: "Wrist-Based Fall Detection",
+    image: "/portfolio/research/wrist/pipeline.webp",
+    href: "/research/wrist-fall",
+  },
+];
 
 export const overviewJourney = [
   {

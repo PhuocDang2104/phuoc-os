@@ -265,7 +265,7 @@ export function ProjectCarousel() {
                   aria-label={`Explore ${project.title}`}
                   prefetch={false}
                 >
-                  <div className={`ov-project-image ov-project-image-${project.id}`}>
+                  <div className="ov-project-image">
                     <Image
                       src={project.image}
                       alt=""
@@ -273,12 +273,6 @@ export function ProjectCarousel() {
                       sizes="(max-width: 720px) 82vw, 65vw"
                       draggable={false}
                     />
-                    {project.id === "pillars" && (
-                      <div className="ov-project-pillars-copy" aria-hidden="true">
-                        <strong>PILLARS</strong>
-                        <p>Wearable sensing and edge inference</p>
-                      </div>
-                    )}
                     <span className="ov-project-launch">
                       <Icon name="external" size={21} />
                     </span>
@@ -296,7 +290,7 @@ export function ProjectCarousel() {
           <div className="ov-project-steps" aria-label="Choose a project">
             {overviewProjects.map((project, index) => (
               <button
-                key={project.id}
+                key={project.href}
                 aria-label={`Show ${project.title}`}
                 aria-pressed={index === active}
                 onClick={() => glide(deck.current!, index + edge, reducedMotion)}

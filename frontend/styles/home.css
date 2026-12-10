@@ -38,15 +38,16 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 16px;
-  color: #eeeaf9;
-  background: #101016dc;
-  border: 1px solid #b8a7ff38;
+  padding: 12px 19px;
+  color: #faf7ff;
+  background: #15131be8;
+  border: 1px solid #b8a7ff78;
   border-radius: 30px;
-  font: 10px var(--mono);
-  letter-spacing: 0.02em;
+  font: 650 clamp(10px, 1.08vw, 14px)/1.15 var(--mono);
+  letter-spacing: 0.085em;
   transform: translateX(-50%);
   backdrop-filter: blur(12px);
+  animation: home-scroll-glow 2.3s ease-in-out infinite;
 }
 .home-scroll-cue:hover {
   color: #fff;
@@ -54,7 +55,7 @@
   border-color: #b8a7ff88;
 }
 .home-scroll-cue svg {
-  animation: home-scroll-arrow 2.6s ease-in-out infinite;
+  animation: home-scroll-arrow 1.6s ease-in-out infinite;
 }
 .home-portal {
   position: relative;
@@ -126,13 +127,16 @@
 }
 @keyframes home-scroll-arrow {
   0%,
-  65%,
   100% {
     transform: translateY(0);
   }
-  80% {
-    transform: translateY(3px);
+  55% {
+    transform: translateY(5px);
   }
+}
+@keyframes home-scroll-glow {
+  0%, 100% { box-shadow: 0 0 10px #b8a7ff26; }
+  50% { box-shadow: 0 0 24px #b8a7ff69; }
 }
 @media (max-width: 1199px), (max-height: 650px) {
   .home-hero-track {
@@ -159,7 +163,12 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .home-scroll-cue,
   .home-scroll-cue svg {
     animation: none;
   }
+}
+.reduce-motion .home-scroll-cue,
+.reduce-motion .home-scroll-cue svg {
+  animation: none;
 }

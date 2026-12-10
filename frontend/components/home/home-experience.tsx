@@ -194,8 +194,8 @@ export function HomeExperience() {
           <div className="home-desktop-wrap" ref={desk}>
             <Desktop />
             <a className="home-scroll-cue" href="#overview" onClick={explore}>
-              <span>Beyond the workspace</span>
-              <ArrowDown size={15} aria-hidden="true" />
+              <span>PLEASE SCROLL TO EXPLORE</span>
+              <ArrowDown size={19} aria-hidden="true" />
             </a>
           </div>
           <div className="home-portal" id="overview" ref={portal} tabIndex={-1}>

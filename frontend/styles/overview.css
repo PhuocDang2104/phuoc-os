@@ -938,44 +938,9 @@
   transform: none;
 }
 .ov-project-image > img {
-  object-fit: cover;
-}
-.ov-project-image-estagent > img {
-  object-position: center 42%;
-}
-.ov-project-image-wrist-fall {
-  background: #e8e7ec;
-}
-.ov-project-image-pillars {
-  background: radial-gradient(ellipse at 75% 52%, #fff, #eae8ef 76%);
-}
-.ov-project-image-wrist-fall > img {
   object-fit: contain;
-}
-.ov-project-image-pillars > img {
-  object-fit: contain;
-  object-position: right center;
-  mix-blend-mode: multiply;
-}
-.ov-project-pillars-copy {
-  position: absolute;
-  left: 8%;
-  top: 50%;
-  width: 36%;
-  text-align: left;
-  color: #201a26;
-  transform: translateY(-50%);
-}
-.ov-project-pillars-copy strong {
-  font-size: clamp(18px, 4vw, 78px);
-  letter-spacing: -0.065em;
-  line-height: 1;
-  font-weight: 600;
-}
-.ov-project-pillars-copy p {
-  margin-top: 9px;
-  font-size: clamp(8px, 1.15vw, 18px);
-  line-height: 1.4;
+  padding: clamp(7px, 1.25vw, 22px);
+  background: #eeeeef;
 }
 .ov-project-slide h3 {
   margin: 15px 8px 8px;
@@ -1150,33 +1115,24 @@
 .ov-museum-curtain {
   position: absolute;
   z-index: -3;
-  inset: -9% -14%;
+  inset: 0;
   pointer-events: none;
-  background:
-    repeating-linear-gradient(0deg, #b7b0c414 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(94deg, #cdc6d311 0 1px, transparent 1px 4px),
-    linear-gradient(155deg, #09090c77 4%, transparent 34%, #14121952 58%, #05050699 93%),
-    repeating-linear-gradient(
-      94deg,
-      #070708 0%,
-      #100f13 1.4%,
-      #2b2930 2.8%,
-      #35323a 3.6%,
-      #1d1b20 5%,
-      #09090b 7%
-    );
-  mask-image: linear-gradient(transparent, #000 9% 87%, transparent);
-  opacity: 0.88;
-  transform-origin: top center;
+  background: #09090b url("/portfolio/achievement-curtain.webp") center / cover no-repeat;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .os-shell:not(.reduce-motion) .ov-museum-curtain {
-    animation: ov-curtain-sway 11s ease-in-out infinite alternate;
-  }
+.ov-museum-curtain canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
 }
-@keyframes ov-curtain-sway {
-  from { transform: skewX(-5deg) translateX(-3%) scale(1.02, 1.04); }
-  to { transform: skewX(5deg) translateX(3%) scale(1.09, 1.10); }
+.ov-museum-curtain canvas[data-cloth-ready] {
+  visibility: visible;
+}
+.ov-museum-curtain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#07070824, #07070837 62%, #070708a6);
 }
 @media (min-width: 900px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
   .os-shell[data-hydrated="true"]:not(.reduce-motion) .ov-achievements::after {
@@ -1582,5 +1538,19 @@
   .ov-footer {
     padding: 0 0 103px;
     font-size: 8px;
+  }
+}
+
+/* Keep the two title lines together and leave time for the last photo burn to resolve. */
+.ov-journey-sticky {
+  container-type: inline-size;
+}
+.ov-journey-sticky h2 {
+  font-size: clamp(19px, 8.4cqi, 49px);
+  line-height: 1.12;
+}
+@media (min-width: 721px) {
+  .ov-chapter:last-child {
+    padding-bottom: clamp(290px, 44svh, 480px);
   }
 }

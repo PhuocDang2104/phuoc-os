@@ -14,6 +14,7 @@ import { AwardResult } from "../ui/award-result";
 import { useCertificateRotation } from "../ui/use-certificate-rotation";
 import { AchievementSparkles } from "./achievement-sparkles";
 import { JourneyPhoto } from "./journey-photo";
+import { MuseumCurtain } from "./museum-curtain";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
@@ -447,7 +448,7 @@ export function PortfolioOverview() {
             delete event.currentTarget.dataset.lit;
           }}
         >
-          <div className="ov-museum-curtain" aria-hidden="true" />
+          <MuseumCurtain reducedMotion={reducedMotion} />
           <div className="ov-museum-lamp" aria-hidden="true" />
           <AchievementSparkles />
           <div className="ov-section ov-museum-heading ov-reveal">
