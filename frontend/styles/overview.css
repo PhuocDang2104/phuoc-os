@@ -1,4 +1,4 @@
-/* The overview is an intentionally dark reading room, independent of the OS theme. */
+/* The landing follows the workstation theme. */
 .overview-intro,
 .portfolio-overview,
 .ov-dialog {
@@ -1135,7 +1135,7 @@
   inset: 0;
   background:
     linear-gradient(#0004, #0004),
-    linear-gradient(to bottom, #000e, #0007 11%, transparent 32%),
+    linear-gradient(to bottom, #000 0%, #000e 8%, #0009 20%, transparent 45%),
     radial-gradient(ellipse at 50% 36%, transparent 26%, #07070835 64%, #07070891 100%),
     linear-gradient(#07070832, #07070848 62%, #070708af);
 }
@@ -1165,9 +1165,9 @@
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
-    ellipse min(34vw, 510px) 365px at var(--light-x, 50%) var(--light-y, 50%),
-    #b9adf064,
-    #8974b331 38%,
+    ellipse min(44vw, 680px) 465px at var(--light-x, 50%) var(--light-y, 50%),
+    var(--museum-light-core, #d9cdff91),
+    var(--museum-light-edge, #9d88c54d) 42%,
     transparent 100%
   );
   opacity: 0;
@@ -1189,6 +1189,14 @@
   font-size: clamp(36px, 5.1vw, 77px);
   line-height: 1.04;
   text-wrap: balance;
+  text-shadow: 0 7px 16px var(--museum-title-shadow, #000b);
+  transition: text-shadow 140ms ease-out;
+}
+.ov-museum-scene[data-lit] .ov-museum-heading h2 {
+  text-shadow:
+    var(--shadow-x, 0px) var(--shadow-y, 8px) 13px var(--museum-title-shadow, #000e),
+    calc(var(--shadow-x, 0px) * 1.45) calc(var(--shadow-y, 8px) * 1.45)
+      27px var(--museum-title-penumbra, #000a);
 }
 .ov-museum {
   display: grid;
@@ -1558,4 +1566,111 @@
   .ov-chapter:last-child {
     padding-bottom: clamp(290px, 44svh, 480px);
   }
+}
+
+:root[data-theme="light"] :is(.overview-intro, .portfolio-overview, .ov-dialog) {
+  --ov-bg: #fff;
+  --ov-text: #21192c;
+  --ov-muted: #51485e;
+  --ov-soft: #65586f;
+  --ov-line: #e7e0ee;
+  --ov-accent: #63409a;
+  color-scheme: light;
+}
+:root[data-theme="light"] :is(.overview-intro, .portfolio-overview, .ov-dialog) a:hover {
+  color: #542d86;
+}
+:root[data-theme="light"] .ov-metric {
+  border-color: #e7deef;
+  background: linear-gradient(160deg, #f9f5fc, #f5f0fa 68%);
+}
+:root[data-theme="light"] :is(
+  .ov-intro-statement h2 > span:nth-child(2), .ov-metric > strong, .ov-chapter-year,
+  .ov-exhibit-caption b
+) {
+  color: var(--ov-accent);
+}
+:root[data-theme="light"] :is(
+  .ov-metric h3, .ov-about-copy h2, .ov-journey-sticky h2, .ov-about-facts strong,
+  .ov-tech-stack li, .ov-chapter-heading h3, .ov-project-slide h3,
+  .ov-museum-heading h2, .ov-exhibit-caption, .ov-link-light
+) {
+  color: var(--ov-text);
+}
+:root[data-theme="light"] :is(
+  .ov-metric p, .ov-about-copy > p, .ov-about-copy > .ov-about-lead,
+  .ov-about-facts span, .ov-about-facts small, .ov-discipline-strip,
+  .ov-about-copy h2 > span, .ov-journey-sticky h2 > span, .ov-project-heading h2 span,
+  .ov-link, .ov-chapter-year > span, .ov-chapter-heading > div > span, .ov-chapter > p,
+  .ov-chapter-highlights li, .ov-journey-index a, .ov-journey-index a > span,
+  .ov-journey-preview p, .ov-journey-preview li, .ov-exhibit-caption > span,
+  .ov-contact-description, .ov-footer
+) {
+  color: var(--ov-muted);
+}
+:root[data-theme="light"] .ov-tech-stack img {
+  filter: none;
+}
+:root[data-theme="light"] .ov-journey-index a[aria-current] {
+  color: var(--ov-accent);
+}
+:root[data-theme="light"] .ov-projects {
+  background: #fff;
+}
+:root[data-theme="light"] .ov-carousel-controls button {
+  color: #51485e;
+}
+:root[data-theme="light"] .ov-carousel-controls button:hover {
+  color: #21192c;
+  background: #eee7f6;
+}
+:root[data-theme="light"] .ov-project-steps button[aria-pressed="true"] span {
+  background: #63409a;
+}
+:root[data-theme="light"] .ov-journey-line {
+  background: #ded4ea;
+}
+:root[data-theme="light"] .ov-chapter-node {
+  background: #fff;
+}
+:root[data-theme="light"] .ov-chapter-reached .ov-chapter-node {
+  background: #9d7cbe;
+  border-color: #76559b;
+}
+:root[data-theme="light"] .ov-achievements {
+  --museum-background: #fff;
+  --museum-light-core: #dfd1f3a8;
+  --museum-light-edge: #e6dcf287;
+  --museum-title-shadow: #4f3b7460;
+  --museum-title-penumbra: #4f3b7433;
+}
+:root[data-theme="light"] .ov-museum-curtain {
+  filter: invert(1) grayscale(1);
+  opacity: 0.17;
+}
+:root[data-theme="light"] .ov-museum-stars {
+  filter: invert(1);
+  opacity: 0.48;
+}
+:root[data-theme="light"] .ov-exhibit-caption b {
+  text-shadow: none;
+}
+:root[data-theme="light"] .ov-contact {
+  --contact-accent: #63409a;
+  color: var(--ov-text);
+  background: #fff;
+}
+:root[data-theme="light"] .ov-contact-atmosphere {
+  background: #fff;
+}
+:root[data-theme="light"] .ov-contact h2 > span {
+  background-image: linear-gradient(105deg, #4f297e, #725196 65%, #604084);
+}
+:root[data-theme="light"] :is(.ov-contact-links > a, .ov-contact-location) {
+  color: #51485e;
+  background: #faf7fd;
+}
+:root[data-theme="light"] .ov-contact-links > a:is(:hover, :focus-visible) {
+  color: #472474;
+  background: #efe5fa;
 }

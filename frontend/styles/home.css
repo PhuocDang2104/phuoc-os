@@ -72,6 +72,10 @@
   min-height: 85svh;
   outline: none;
 }
+:root[data-theme="light"] :is(.home-experience, .home-hero-track, .home-portal) {
+  background: #fff;
+  color: #21192c;
+}
 .home-portal-grid {
   position: absolute;
   inset: 0;

@@ -78,7 +78,7 @@ test("overview remains readable with reduced motion and light theme", async ({ p
   await expect(page.locator(".ov-metric-value")).toHaveText(["1", "7", "2", "50"]);
   await expect(page.locator(".ov-exhibit")).toHaveCount(6);
   await expect(page.locator(".home-portal")).not.toHaveAttribute("inert");
-  await expect(page.locator(".home-portal")).toHaveCSS("background-color", "rgb(0, 0, 0)");
+  await expect(page.locator(".home-portal")).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await page.locator("#overview-contact").scrollIntoViewIfNeeded();
   await expect(page.locator(".ov-contact-email")).toHaveAttribute(
     "href",

@@ -442,6 +442,13 @@ export function PortfolioOverview() {
             const bounds = scene.getBoundingClientRect();
             scene.style.setProperty("--light-x", `${event.clientX - bounds.left}px`);
             scene.style.setProperty("--light-y", `${event.clientY - bounds.top}px`);
+            const heading = scene.querySelector("#ov-achievements-title")?.getBoundingClientRect();
+            if (heading) {
+              const shadowX = (heading.left + heading.width / 2 - event.clientX) * 0.07;
+              const shadowY = (heading.top + heading.height / 2 - event.clientY) * 0.08;
+              scene.style.setProperty("--shadow-x", `${Math.max(-38, Math.min(38, shadowX))}px`);
+              scene.style.setProperty("--shadow-y", `${Math.max(-24, Math.min(30, shadowY))}px`);
+            }
             scene.dataset.lit = "true";
           }}
           onPointerLeave={(event) => {
