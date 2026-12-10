@@ -17,6 +17,7 @@ type CaseStudy = {
   figure: ArticleFigure;
   methodFigure?: ArticleFigure;
   secondaryFigure?: ArticleFigure;
+  eventPhotos?: ArticleFigure[];
   results: string[];
   chart?: ProjectChart;
   links: { label: string; href: string }[];
@@ -185,6 +186,28 @@ export const caseStudies: Record<WorkId, CaseStudy> = {
       caption: "P-Station hardware at the competition final.",
       source: `${pillars}/blob/main/assets/hero.jpg`,
     },
+    eventPhotos: [
+      {
+        src: `${evidence}/pillars-presenters.webp`, width: 1080, height: 1080,
+        alt: "Two PILLARS team members speaking at the 2026 IoT Challenge",
+        caption: "PILLARS presenters at the Grand Final.",
+      },
+      {
+        src: `${evidence}/pillars-presentation.webp`, width: 1600, height: 1066,
+        alt: "Audience watching the PILLARS presentation",
+        caption: "Presenting the wearable sensing system to the judges.",
+      },
+      {
+        src: `${evidence}/pillars-award-team.webp`, width: 1600, height: 1056,
+        alt: "PILLARS team with their first runner-up award certificates",
+        caption: "The team receiving first runner-up at the 2026 IoT Challenge.",
+      },
+      {
+        src: `${evidence}/pillars-award-stage.webp`, width: 1600, height: 1066,
+        alt: "Wide view of the first runner-up ceremony on stage",
+        caption: "Award ceremony at the Grand Final.",
+      },
+    ],
     results: [
       "On subject-disjoint test data, freezing-of-gait recognition reached 97.15% PR-AUC and 90.49% F1. Four-class fall recognition reached 87.46% macro-F1.",
       "INT8 weights used 58.63% less storage than FP32. In a 100-run on-device check with the same INT8 model, partial accelerator offload reduced inference latency by 18.89%.",

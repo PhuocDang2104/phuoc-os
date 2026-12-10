@@ -23,6 +23,10 @@ const techStack = [
   ["LangGraph", "langgraph"],
   ["OpenCV", "opencv"],
   ["Docker", "docker"],
+  ["TensorFlow", "tensorflow"],
+  ["scikit-learn", "scikitlearn"],
+  ["ONNX", "onnx"],
+  ["FastAPI", "fastapi"],
 ] as const;
 
 const rankPattern = /(\b\d+(?:st|nd|rd|th)\b|\bTop \d+\b)/g;
@@ -256,7 +260,7 @@ export function PortfolioOverview() {
         </div>
         <div className="ov-about-grid">
           <Image
-            className="ov-about-portrait"
+            className="ov-about-portrait ov-reveal"
             src="/portfolio/portrait-cv.png"
             alt="Dang Nhu Phuoc"
             width={1254}
@@ -350,7 +354,6 @@ export function PortfolioOverview() {
             <figure
               className="ov-journey-photo"
               key={chapter.label}
-              data-organization={chapter.logo}
             >
               <Image
                 src={chapter.image}
@@ -415,7 +418,6 @@ export function PortfolioOverview() {
                 <p>{chapter.text}</p>
                 <figure
                   className="ov-journey-photo ov-chapter-photo"
-                  data-organization={chapter.logo}
                 >
                   <Image src={chapter.image} alt={chapter.imageAlt} fill sizes="90vw" />
                 </figure>
@@ -454,6 +456,7 @@ export function PortfolioOverview() {
             delete event.currentTarget.dataset.lit;
           }}
         >
+          <div className="ov-museum-curtain" aria-hidden="true" />
           <div className="ov-museum-lamp" aria-hidden="true" />
           <AchievementSparkles />
           <div className="ov-section ov-museum-heading ov-reveal">

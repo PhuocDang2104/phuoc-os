@@ -41,8 +41,8 @@ export const overviewJourney = [
     role: "Electrical & Electronic Engineering",
     logo: "hcmut",
     text: "Learning how signals, circuits and computation become systems. A foundation that connects the physical world to the models I build.",
-    image: "/portfolio/logos/hcmut.png",
-    imageAlt: "Ho Chi Minh City University of Technology logo",
+    image: "/portfolio/journey/hcmut.webp",
+    imageAlt: "Entrance to Ho Chi Minh City University of Technology",
     highlights: [
       "Electrical and electronic engineering",
       "Circuit analysis and signal processing",
@@ -57,8 +57,8 @@ export const overviewJourney = [
     role: "Embedded engineering internship",
     logo: "fpt-software",
     text: "Taking intelligence onto real devices. From collecting data to building firmware and bringing an edge AIoT system into use.",
-    image: "/portfolio/projects/iot_challenge_banner.png",
-    imageAlt: "S.C.E.N.T at the FPT IoT Challenge",
+    image: "/portfolio/journey/silicon-labs-2025.webp",
+    imageAlt: "S.C.E.N.T. team in front of the Silicon Labs logo",
     highlights: [
       "Led the S.C.E.N.T edge AIoT project",
       "Collected 5,000+ interactions across 50+ product SKUs",
@@ -74,8 +74,8 @@ export const overviewJourney = [
     role: "Research assistant",
     logo: "mliot",
     text: "Researching efficient models for wrist-based sensing and dense depth completion.",
-    image: "/portfolio/research/wrist-fall-overview.png",
-    imageAlt: "Wrist-based fall detection research overview",
+    image: "/portfolio/journey/mliot.webp",
+    imageAlt: "MLIoT Lab group photo on campus",
     highlights: [
       "Evaluated wrist-based fall recognition on BITS and WEDA",
       "Studied subject-independent evaluation and feature pruning",
@@ -91,8 +91,8 @@ export const overviewJourney = [
     role: "ML / DL AI engineering internship",
     logo: "fpt-software",
     text: "Connecting model development with deployment. Building compact learning pipelines and evaluating how they perform beyond the training set.",
-    image: "/portfolio/projects/pillars-wristband.png",
-    imageAlt: "PILLARS wristband with a Silicon Labs microcontroller",
+    image: "/portfolio/projects/evidence/pillars-presentation.webp",
+    imageAlt: "PILLARS team presenting their project at the 2026 IoT Challenge",
     highlights: [
       "Led development of the PILLARS sensing pipeline",
       "Trained compact DS-TCN models for wearable signals",

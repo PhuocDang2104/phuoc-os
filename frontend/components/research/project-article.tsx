@@ -36,6 +36,9 @@ function BarChart({ title, scale, suffix = "", note, points }: ProjectChart) {
 
 export function ProjectArticle({ entry }: { entry: WorkEntry }) {
   const study = caseStudies[entry.id];
+  const sections = study.eventPhotos
+    ? [...outline.slice(0, -1), { id: "event-photos", title: "Grand Final photos" }, outline[4]]
+    : outline;
 
   return (
     <article className={styles.layout}>
@@ -44,7 +47,7 @@ export function ProjectArticle({ entry }: { entry: WorkEntry }) {
         <h1>{entry.title}</h1>
         <p className={`${styles.byline} ${styles.achievement}`}>{study.achievement}</p>
       </header>
-      <ArticleContents sections={outline} />
+      <ArticleContents sections={sections} />
       <ArticleSection id="problem" title="Problem">
         <p>{study.problem}</p>
       </ArticleSection>
@@ -77,6 +80,13 @@ export function ProjectArticle({ entry }: { entry: WorkEntry }) {
         {study.chart && <BarChart {...study.chart} />}
         {study.secondaryFigure && <ArticleImage {...study.secondaryFigure} />}
       </ArticleSection>
+      {study.eventPhotos && (
+        <ArticleSection id="event-photos" title="Grand Final photos">
+          <div className={styles.eventPhotos}>
+            {study.eventPhotos.map((photo) => <ArticleImage key={photo.src} {...photo} />)}
+          </div>
+        </ArticleSection>
+      )}
       <ArticleSection id="links" title="Links">
         <ArticleLinks links={[...study.links, ...(entry.document ? [entry.document] : [])]} />
       </ArticleSection>

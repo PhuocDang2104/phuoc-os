@@ -388,3 +388,15 @@
   .chartRow { grid-template-columns: minmax(72px, 106px) minmax(0, 1fr) max-content; font-size: 12px; }
   .chartValue { font-size: 11px; }
 }
+.eventPhotos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px 24px;
+}
+
+@media (max-width: 600px) {
+  .eventPhotos {
+    grid-template-columns: 1fr;
+  }
+}

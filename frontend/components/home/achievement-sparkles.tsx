@@ -41,7 +41,7 @@ export function AchievementSparkles() {
         const pulse = ((1 + Math.sin(star.phase + elapsed * star.speed)) / 2) ** 2;
         const x = star.x * width + Math.sin(elapsed * 0.24 + star.phase) * 8;
         const y = (star.y * (height + 80) + elapsed * star.fall) % (height + 80) - 40;
-        ctx.globalAlpha = 0.19 + pulse * 0.66;
+        ctx.globalAlpha = 0.25 + pulse * 0.70;
         ctx.beginPath();
         ctx.arc(x, y, star.size, 0, Math.PI * 2);
         ctx.fill();
@@ -75,7 +75,7 @@ export function AchievementSparkles() {
       stars = Array.from({ length: quantity }, () => ({
         x: Math.random(),
         y: Math.random(),
-        size: 0.45 + Math.random() ** 2.35 * 0.88,
+        size: 0.52 + Math.random() ** 2.35 * 0.95,
         phase: Math.random() * Math.PI * 2,
         speed: 0.9 + Math.random() * 2.5,
         fall: 6 + Math.random() ** 2 * 15,
