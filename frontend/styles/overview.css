@@ -1165,7 +1165,8 @@
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
-    ellipse var(--light-radius-x, min(18vw, 185px)) var(--light-radius-y, 125px)
+    ellipse calc(var(--light-radius-x, min(18vw, 185px)) * 2)
+      calc(var(--light-radius-y, 125px) * 2)
       at var(--light-x, 50%) var(--light-y, 50%),
     var(--museum-light-core, #d9cdff50),
     var(--museum-light-edge, #9d88c528) 44%,
@@ -1341,6 +1342,14 @@
   pointer-events: none;
   overflow: hidden;
   background: radial-gradient(ellipse 80% 48% at 50% 0%, #100e15 0%, transparent 82%), #040405;
+}
+.ov-contact::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(36px, 7vh, 74px);
+  background: linear-gradient(to bottom, var(--contact-top-fade, #000) 0%, transparent 100%);
+  pointer-events: none;
 }
 .ov-contact-flow {
   position: absolute;
@@ -1674,6 +1683,7 @@
 }
 :root[data-theme="light"] .ov-contact {
   --contact-accent: #63409a;
+  --contact-top-fade: #fff;
   color: var(--ov-text);
   background: #fff;
 }
