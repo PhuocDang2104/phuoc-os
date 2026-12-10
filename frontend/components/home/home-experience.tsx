@@ -104,6 +104,9 @@ export function HomeExperience() {
       const height = screen.clientHeight;
       const distance = Math.max(1, root.offsetHeight - height);
       const progress = simple ? 0 : clamp((header - bounds.top) / distance);
+      const cueOpacity = 1 - smooth(clamp((header - bounds.top) / 120));
+      root.style.setProperty("--cue-opacity", String(cueOpacity));
+      root.toggleAttribute("data-cue-hidden", cueOpacity === 0);
 
       if (simple) {
         const introTop = intro.getBoundingClientRect().top;
@@ -130,7 +133,6 @@ export function HomeExperience() {
       root.style.setProperty("--desk-lift", `${-smooth(progress) * 22}px`);
       root.style.setProperty("--intro-opacity", String(smooth(clamp((progress - 0.52) / 0.27))));
       updateIntro(progress);
-      root.style.setProperty("--cue-opacity", String(1 - clamp(progress * 7)));
       root.dataset.progress = progress.toFixed(3);
       workspace.inert = progress > 0.28;
       bridge.inert = progress < 0.72;

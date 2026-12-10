@@ -1,8 +1,75 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { Texture } from "three";
 
 const texture = "/portfolio/achievement-curtain.webp";
+
+async function createCloth(canvas: HTMLCanvasElement) {
+  const THREE = await import("three");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+  camera.position.z = 3;
+  const geometry = new THREE.PlaneGeometry(2.12, 2.08, 96, 72);
+  const uniforms = {
+    fabric: { value: null as Texture | null },
+    crop: { value: new THREE.Vector2(1, 1) },
+    wind: { value: new THREE.Vector2(0.5, 0.5) },
+    gust: { value: 0 },
+    time: { value: 0 },
+  };
+  const material = new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader: `
+      uniform vec2 wind;
+      uniform float gust, time;
+      varying vec2 clothUv;
+      varying float sheen;
+      void main() {
+        clothUv = uv;
+        float freeCloth = pow(1.0 - uv.y, 0.9);
+        vec2 delta = uv - wind;
+        float falloff = exp(-dot(delta * vec2(4.7, 3.2), delta * vec2(4.7, 3.2)));
+        float wave = delta.y * 17.0 + delta.x * 10.0 - time * 6.0;
+        float ripple = gust * falloff * freeCloth;
+        vec3 p = position;
+        p.x += freeCloth * (sin(uv.y * 5.0 + time * 0.9) * 0.009 + sin(wave) * ripple);
+        p.y += cos(wave) * ripple * 0.18 * sin(uv.y * 3.14159);
+        sheen = 1.0 + cos(wave) * abs(ripple) * 2.6;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D fabric;
+      uniform vec2 crop;
+      varying vec2 clothUv;
+      varying float sheen;
+      void main() {
+        vec3 cloth = texture2D(fabric, (clothUv - 0.5) * crop + 0.5).rgb;
+        gl_FragColor = vec4(cloth * sheen, 1.0);
+        #include <colorspace_fragment>
+      }
+    `,
+  });
+  scene.add(new THREE.Mesh(geometry, material));
+  const dispose = () => {
+    uniforms.fabric.value?.dispose();
+    geometry.dispose();
+    material.dispose();
+    renderer.dispose();
+  };
+  try {
+    const image = await new THREE.TextureLoader().loadAsync(texture);
+    image.colorSpace = THREE.SRGBColorSpace;
+    uniforms.fabric.value = image;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    return { renderer, scene, camera, uniforms, aspect: image.image.width / image.image.height, dispose };
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+}
 
 export function MuseumCurtain({ reducedMotion }: { reducedMotion: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -11,11 +78,11 @@ export function MuseumCurtain({ reducedMotion }: { reducedMotion: boolean }) {
     const canvas = ref.current;
     const curtain = canvas?.parentElement;
     const room = canvas?.closest<HTMLElement>(".ov-museum-scene");
-    const ctx = canvas?.getContext("2d", { alpha: false });
-    if (!canvas || !curtain || !room || !ctx || reducedMotion) return;
+    if (!canvas || !curtain || !room || reducedMotion) return;
 
-    const image = new Image();
-    image.src = texture;
+    let cloth: Awaited<ReturnType<typeof createCloth>> | undefined;
+    let initialized = false;
+    let disposed = false;
     let visible = false;
     let frame = 0;
     let gust = 0;
@@ -26,59 +93,55 @@ export function MuseumCurtain({ reducedMotion }: { reducedMotion: boolean }) {
     let lastMove = 0;
     let previousX = 0;
     let drop: Animation | undefined;
+    let lastFrame = 0;
 
     const draw = (now: number) => {
       frame = 0;
-      if (!visible || document.hidden || !image.naturalWidth) return;
-      const { width, height } = canvas;
-      const scale = Math.max(width / image.width, height / image.height) * 1.10;
-      const sourceWidth = width / scale;
-      const sourceHeight = height / scale;
-      const left = (image.width - sourceWidth) / 2;
-      const top = (image.height - sourceHeight) / 2;
-      windX += (targetX - windX) * 0.07;
-      windY += (targetY - windY) * 0.07;
-      gust *= 0.94;
-      const time = now / 1000;
-      const rows = 36;
-      const columns = 16;
-
-      for (let row = 0; row < rows; row++) {
-        const y = row / rows;
-        const py = Math.floor(y * height);
-        const h = Math.floor((row + 1) * height / rows) - py;
-        const sway = Math.sin(y * 4 - time * 0.9) * y * 0.003;
-        const dy = y - windY;
-        const ripple = Math.sin(dy * 9 - time * 4) * gust * Math.exp(-7 * dy * dy) * y;
-        for (let col = 0; col < columns; col++) {
-          const x = col / columns;
-          const px = Math.floor(x * width);
-          const w = Math.floor((col + 1) * width / columns) - px;
-          const near = x - windX;
-          const far = near + 1 / columns;
-          const start = ripple * Math.exp(-20 * near * near);
-          const end = ripple * Math.exp(-20 * far * far);
-          ctx.drawImage(
-            image, left + px / scale + (sway + start) * sourceWidth, top + py / scale,
-            w / scale + (end - start) * sourceWidth, h / scale, px, py, w, h,
-          );
-        }
-      }
+      if (!visible || document.hidden || !cloth) return;
+      const step = Math.min(50, lastFrame ? now - lastFrame : 16.7);
+      lastFrame = now;
+      const follow = 1 - Math.exp(-step / 105);
+      windX += (targetX - windX) * follow;
+      windY += (targetY - windY) * follow;
+      gust *= Math.exp(-step / 360);
+      cloth.uniforms.wind.value.set(windX, 1 - windY);
+      cloth.uniforms.gust.value = gust;
+      cloth.uniforms.time.value = now / 1000;
+      cloth.renderer.render(cloth.scene, cloth.camera);
       canvas.dataset.clothReady = "true";
       frame = requestAnimationFrame(draw);
     };
     const sync = () => {
       cancelAnimationFrame(frame);
       frame = 0;
+      lastFrame = 0;
       if (visible && !document.hidden) frame = requestAnimationFrame(draw);
     };
-    const resize = new ResizeObserver(() => {
-      const scale = Math.min(1, 1080 / canvas.clientWidth);
-      canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale));
-      canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale));
-    });
+    const fit = () => {
+      if (!cloth) return;
+      const width = Math.max(1, canvas.clientWidth);
+      const height = Math.max(1, canvas.clientHeight);
+      const ratio = width / height / cloth.aspect;
+      cloth.uniforms.crop.value.set(Math.min(1, ratio), Math.min(1, 1 / ratio));
+      cloth.renderer.setSize(width, height, false);
+    };
+    const resize = new ResizeObserver(fit);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible && !initialized) {
+        initialized = true;
+        void createCloth(canvas).then((result) => {
+          if (disposed) {
+            result.dispose();
+            return;
+          }
+          cloth = result;
+          fit();
+          sync();
+        }).catch(() => {
+          // The CSS fabric image stays visible when WebGL is unavailable.
+        });
+      }
       if (visible && !drop) {
         drop = curtain.animate(
           [
@@ -101,23 +164,31 @@ export function MuseumCurtain({ reducedMotion }: { reducedMotion: boolean }) {
       targetX = (event.clientX - box.x) / box.width;
       targetY = (event.clientY - box.y) / box.height;
       if (now - lastMove < 110) {
-        const impulse = Math.max(-0.035, Math.min(0.035, (targetX - previousX) * 1.3));
-        gust = Math.max(-0.044, Math.min(0.044, gust + impulse));
+        const impulse = Math.max(-0.085, Math.min(0.085, (targetX - previousX) * 2.8));
+        gust = Math.max(-0.20, Math.min(0.20, gust + impulse));
       }
       previousX = targetX;
       lastMove = now;
     };
 
-    image.addEventListener("load", sync);
+    const loseContext = () => {
+      cancelAnimationFrame(frame);
+      delete canvas.dataset.clothReady;
+      cloth?.dispose();
+      cloth = undefined;
+    };
+    canvas.addEventListener("webglcontextlost", loseContext);
     resize.observe(canvas);
     observer.observe(room);
     room.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("visibilitychange", sync);
     return () => {
+      disposed = true;
       cancelAnimationFrame(frame);
       drop?.cancel();
       delete canvas.dataset.clothReady;
-      image.removeEventListener("load", sync);
+      canvas.removeEventListener("webglcontextlost", loseContext);
+      cloth?.dispose();
       room.removeEventListener("pointermove", move);
       document.removeEventListener("visibilitychange", sync);
       resize.disconnect();
