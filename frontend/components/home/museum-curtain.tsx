@@ -31,12 +31,12 @@ async function createCloth(canvas: HTMLCanvasElement) {
         float freeCloth = pow(1.0 - uv.y, 0.9);
         vec2 delta = uv - wind;
         float falloff = exp(-dot(delta * vec2(4.7, 3.2), delta * vec2(4.7, 3.2)));
-        float wave = delta.y * 17.0 + delta.x * 10.0 - time * 6.0;
+        float wave = delta.y * 12.0 + delta.x * 8.0 - time * 3.1;
         float ripple = gust * falloff * freeCloth;
         vec3 p = position;
-        p.x += freeCloth * (sin(uv.y * 5.0 + time * 0.9) * 0.009 + sin(wave) * ripple);
-        p.y += cos(wave) * ripple * 0.18 * sin(uv.y * 3.14159);
-        sheen = 1.0 + cos(wave) * abs(ripple) * 2.6;
+        p.x += freeCloth * (sin(uv.y * 5.0 + time * 0.55) * 0.004 + sin(wave) * ripple);
+        p.y += cos(wave) * ripple * 0.10 * sin(uv.y * 3.14159);
+        sheen = 1.0 + cos(wave) * abs(ripple) * 1.35;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
       }
     `,
@@ -100,10 +100,10 @@ export function MuseumCurtain({ reducedMotion }: { reducedMotion: boolean }) {
       if (!visible || document.hidden || !cloth) return;
       const step = Math.min(50, lastFrame ? now - lastFrame : 16.7);
       lastFrame = now;
-      const follow = 1 - Math.exp(-step / 105);
+      const follow = 1 - Math.exp(-step / 180);
       windX += (targetX - windX) * follow;
       windY += (targetY - windY) * follow;
-      gust *= Math.exp(-step / 360);
+      gust *= Math.exp(-step / 500);
       cloth.uniforms.wind.value.set(windX, 1 - windY);
       cloth.uniforms.gust.value = gust;
       cloth.uniforms.time.value = now / 1000;
@@ -143,17 +143,24 @@ export function MuseumCurtain({ reducedMotion }: { reducedMotion: boolean }) {
         });
       }
       if (visible && !drop) {
-        drop = curtain.animate(
-          [
-            { transform: "translateY(-100%)", offset: 0, easing: "cubic-bezier(.55,.03,.92,.61)" },
-            { transform: "translateY(0) scaleY(1.025)", offset: 0.58, easing: "cubic-bezier(.16,.65,.35,1)" },
-            { transform: "translateY(-2.6%) scaleY(1.028)", offset: 0.72, easing: "ease-in" },
-            { transform: "translateY(0) scaleY(1.009)", offset: 0.85, easing: "ease-out" },
-            { transform: "translateY(-0.6%) scaleY(1.007)", offset: 0.92, easing: "ease-in" },
-            { transform: "none", offset: 1 },
-          ],
-          { duration: 1080 },
-        );
+        // Ease into the descent, then let the hem settle as a damped oscillator.
+        const descent = 1.25;
+        const duration = 2.15;
+        const keyframes = Array.from({ length: 87 }, (_, index) => {
+          const offset = index / 86;
+          const time = offset * duration;
+          const t = Math.min(1, time / descent);
+          const travel = t * t * (3 - 2 * t);
+          const settle = Math.max(0, time - descent);
+          const stretch = 0.023 * Math.exp(-settle * 5.4) * Math.sin(settle * 12);
+          return {
+            offset,
+            transform: index === 86
+              ? "none"
+              : `translateY(${-100 * (1 - travel)}%) scaleY(${1 + stretch})`,
+          };
+        });
+        drop = curtain.animate(keyframes, { duration: duration * 1000 });
       }
       sync();
     });
@@ -164,8 +171,8 @@ export function MuseumCurtain({ reducedMotion }: { reducedMotion: boolean }) {
       targetX = (event.clientX - box.x) / box.width;
       targetY = (event.clientY - box.y) / box.height;
       if (now - lastMove < 110) {
-        const impulse = Math.max(-0.085, Math.min(0.085, (targetX - previousX) * 2.8));
-        gust = Math.max(-0.20, Math.min(0.20, gust + impulse));
+        const impulse = Math.max(-0.018, Math.min(0.018, (targetX - previousX) * 0.65));
+        gust = Math.max(-0.043, Math.min(0.043, gust + impulse));
       }
       previousX = targetX;
       lastMove = now;

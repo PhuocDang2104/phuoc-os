@@ -1134,6 +1134,8 @@
   position: absolute;
   inset: 0;
   background:
+    linear-gradient(#0004, #0004),
+    linear-gradient(to bottom, #000e, #0007 11%, transparent 32%),
     radial-gradient(ellipse at 50% 36%, transparent 26%, #07070835 64%, #07070891 100%),
     linear-gradient(#07070832, #07070848 62%, #070708af);
 }
