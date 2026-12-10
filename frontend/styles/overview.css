@@ -1165,9 +1165,10 @@
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
-    ellipse min(44vw, 680px) 465px at var(--light-x, 50%) var(--light-y, 50%),
-    var(--museum-light-core, #d9cdff91),
-    var(--museum-light-edge, #9d88c54d) 42%,
+    ellipse var(--light-radius-x, min(18vw, 185px)) var(--light-radius-y, 125px)
+      at var(--light-x, 50%) var(--light-y, 50%),
+    var(--museum-light-core, #d9cdff50),
+    var(--museum-light-edge, #9d88c528) 44%,
     transparent 100%
   );
   opacity: 0;
@@ -1231,6 +1232,13 @@
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 12px 16px #0008);
+  transition: filter 140ms ease-out;
+}
+.ov-museum-scene[data-lit] .ov-exhibit-image img {
+  filter: drop-shadow(
+    var(--exhibit-shadow-x, 0px) var(--exhibit-shadow-y, 12px)
+      13px var(--museum-title-shadow, #000d)
+  );
 }
 .ov-exhibit:hover .ov-exhibit-image,
 .ov-exhibit:focus-visible .ov-exhibit-image {
@@ -1242,6 +1250,15 @@
   display: grid;
   gap: 5px;
   color: #e1d4dc;
+  transition: text-shadow 140ms ease-out;
+}
+.ov-museum-scene[data-lit] .ov-exhibit-caption,
+.ov-museum-scene[data-lit] .ov-exhibit-caption b {
+  text-shadow:
+    calc(var(--exhibit-shadow-x, 0px) * 0.66) calc(var(--exhibit-shadow-y, 0px) * 0.66)
+      8px var(--museum-title-shadow, #000e),
+    var(--exhibit-shadow-x, 0px) var(--exhibit-shadow-y, 0px)
+      14px var(--museum-title-penumbra, #000a);
 }
 .ov-exhibit-caption strong {
   font-size: clamp(12px, 1.2vw, 17px);
@@ -1639,8 +1656,8 @@
 }
 :root[data-theme="light"] .ov-achievements {
   --museum-background: #fff;
-  --museum-light-core: #dfd1f3a8;
-  --museum-light-edge: #e6dcf287;
+  --museum-light-core: #dfd1f37a;
+  --museum-light-edge: #e6dcf24f;
   --museum-title-shadow: #4f3b7460;
   --museum-title-penumbra: #4f3b7433;
 }

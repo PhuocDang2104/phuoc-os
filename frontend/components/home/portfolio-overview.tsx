@@ -440,8 +440,26 @@ export function PortfolioOverview() {
             if (event.pointerType !== "mouse" || reducedMotion) return;
             const scene = event.currentTarget;
             const bounds = scene.getBoundingClientRect();
+            const exhibits = [...scene.querySelectorAll<HTMLElement>(".ov-exhibit")];
+            const exhibit = (event.target as Element).closest(".ov-exhibit") ?? exhibits[0];
+            const image = exhibit?.querySelector("img");
+            const imageBounds = image?.getBoundingClientRect();
             scene.style.setProperty("--light-x", `${event.clientX - bounds.left}px`);
             scene.style.setProperty("--light-y", `${event.clientY - bounds.top}px`);
+            if (image && imageBounds && image.naturalWidth) {
+              const ratio = image.naturalWidth / image.naturalHeight;
+              const width = Math.min(imageBounds.width, imageBounds.height * ratio);
+              const height = Math.min(imageBounds.height, imageBounds.width / ratio);
+              scene.style.setProperty("--light-radius-x", `${width * 0.62}px`);
+              scene.style.setProperty("--light-radius-y", `${height * 0.68}px`);
+            }
+            for (const item of exhibits) {
+              const box = item.getBoundingClientRect();
+              const x = (box.left + box.width / 2 - event.clientX) * 0.07;
+              const y = (box.top + box.height / 2 - event.clientY) * 0.07;
+              item.style.setProperty("--exhibit-shadow-x", `${Math.max(-25, Math.min(25, x))}px`);
+              item.style.setProperty("--exhibit-shadow-y", `${Math.max(-18, Math.min(22, y))}px`);
+            }
             const heading = scene.querySelector("#ov-achievements-title")?.getBoundingClientRect();
             if (heading) {
               const shadowX = (heading.left + heading.width / 2 - event.clientX) * 0.07;
