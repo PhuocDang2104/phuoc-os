@@ -13,6 +13,7 @@ import { ProjectCarousel } from "./project-carousel";
 import { AwardResult } from "../ui/award-result";
 import { useCertificateRotation } from "../ui/use-certificate-rotation";
 import { AchievementSparkles } from "./achievement-sparkles";
+import { JourneyPhoto } from "./journey-photo";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
@@ -27,6 +28,9 @@ const techStack = [
   ["scikit-learn", "scikitlearn"],
   ["ONNX", "onnx"],
   ["FastAPI", "fastapi"],
+  ["NumPy", "numpy"],
+  ["spaCy", "spacy"],
+  ["TensorRT", "nvidia"],
 ] as const;
 
 const rankPattern = /(\b\d+(?:st|nd|rd|th)\b|\bTop \d+\b)/g;
@@ -347,24 +351,11 @@ export function PortfolioOverview() {
         <div className="ov-journey-layout">
           <div className="ov-journey-sticky">
             <h2 id="ov-journey-title" className="ov-reveal">
-              From embedded systems
+              From systems that run
               <br />
-              <span>to applied AI.</span>
+              <span>to models that learn.</span>
             </h2>
-            <figure
-              className="ov-journey-photo"
-              key={chapter.label}
-            >
-              <Image
-                src={chapter.image}
-                alt={chapter.imageAlt}
-                fill
-                sizes="(max-width: 720px) 90vw, 540px"
-              />
-              <figcaption>
-                {chapter.organization} <span>{chapter.year}</span>
-              </figcaption>
-            </figure>
+            <JourneyPhoto index={activeChapter} reducedMotion={reducedMotion} />
             <div className="ov-journey-preview" key={`preview-${chapter.label}`}>
               <p>{chapter.role}</p>
               <ul>

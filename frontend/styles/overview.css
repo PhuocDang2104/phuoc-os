@@ -1063,6 +1063,17 @@
   object-fit: cover;
   object-position: center 43%;
 }
+.ov-journey-burn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.ov-journey-burn[data-burning] {
+  opacity: 1;
+}
 .ov-journey-photo figcaption {
   position: absolute;
   bottom: 0;
@@ -1142,20 +1153,30 @@
   inset: -9% -14%;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 42% 34%, #23222980, transparent 70%),
-    repeating-linear-gradient(99deg, #08080a 0%, #18171c 4%, #101014 7%, #08080a 12%);
-  mask-image: linear-gradient(transparent, #000 13% 83%, transparent);
-  opacity: 0.7;
+    repeating-linear-gradient(0deg, #b7b0c414 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(94deg, #cdc6d311 0 1px, transparent 1px 4px),
+    linear-gradient(155deg, #09090c77 4%, transparent 34%, #14121952 58%, #05050699 93%),
+    repeating-linear-gradient(
+      94deg,
+      #070708 0%,
+      #100f13 1.4%,
+      #2b2930 2.8%,
+      #35323a 3.6%,
+      #1d1b20 5%,
+      #09090b 7%
+    );
+  mask-image: linear-gradient(transparent, #000 9% 87%, transparent);
+  opacity: 0.88;
   transform-origin: top center;
 }
 @media (prefers-reduced-motion: no-preference) {
   .os-shell:not(.reduce-motion) .ov-museum-curtain {
-    animation: ov-curtain-sway 14s ease-in-out infinite alternate;
+    animation: ov-curtain-sway 11s ease-in-out infinite alternate;
   }
 }
 @keyframes ov-curtain-sway {
-  from { transform: skewX(-4deg) translateX(-2%) scaleY(1.02); }
-  to { transform: skewX(4deg) translateX(2%) scaleY(1.06); }
+  from { transform: skewX(-5deg) translateX(-3%) scale(1.02, 1.04); }
+  to { transform: skewX(5deg) translateX(3%) scale(1.09, 1.10); }
 }
 @media (min-width: 900px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
   .os-shell[data-hydrated="true"]:not(.reduce-motion) .ov-achievements::after {
@@ -1341,31 +1362,34 @@
   height: 75%;
   mask-image: linear-gradient(transparent, #000 24% 76%, transparent);
   background:
-    radial-gradient(ellipse 40% 53% at 18% 40%, #8a6aac26, transparent 88%),
-    radial-gradient(ellipse 40% 57% at 82% 54%, #68547325, transparent 86%),
+    radial-gradient(ellipse 40% 53% at 18% 40%, #9665bd45, transparent 88%),
+    radial-gradient(ellipse 40% 57% at 82% 54%, #78508f3d, transparent 86%),
     radial-gradient(ellipse 37% 40% at 52% 48%, #46547826, transparent 90%);
-  animation: contact-flow 11s linear infinite paused;
+  animation: contact-flow 7.5s linear infinite paused;
 }
 .ov-contact-flow-secondary {
   background:
     radial-gradient(ellipse 34% 43% at 70% 42%, #45598625, transparent 90%),
-    radial-gradient(ellipse 39% 53% at 26% 58%, #624d8128, transparent 89%);
-  animation-delay: -5.5s;
+    radial-gradient(ellipse 39% 53% at 26% 58%, #8054ad3a, transparent 89%);
+  animation-delay: -3.75s;
 }
 .ov-contact[data-contact-visible="true"] .ov-contact-flow {
   animation-play-state: running;
 }
 @keyframes contact-flow {
   from {
-    transform: translate3d(-4%, -75%, 0);
+    transform: translate3d(-15%, -75%, 0) rotate(-8deg) scale(0.94);
     opacity: 0;
   }
   25%,
   72% {
     opacity: 1;
   }
+  50% {
+    transform: translate3d(9%, 24%, 0) rotate(7deg) scale(1.12);
+  }
   to {
-    transform: translate3d(4%, 133%, 0);
+    transform: translate3d(-3%, 133%, 0) rotate(-5deg) scale(1.02);
     opacity: 0;
   }
 }
@@ -1375,7 +1399,7 @@
   mask-image: radial-gradient(ellipse closest-side, #000 54%, transparent);
   background: radial-gradient(
     ellipse min(440px, 58vw) min(310px, 45vh) at center,
-    #826d9b22,
+    #9e72c932,
     transparent 90%
   );
   opacity: 0;
