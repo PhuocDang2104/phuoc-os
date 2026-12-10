@@ -1117,6 +1117,7 @@
   z-index: -3;
   inset: 0;
   pointer-events: none;
+  transform-origin: top center;
   background: #09090b url("/portfolio/achievement-curtain.webp") center / cover no-repeat;
 }
 .ov-museum-curtain canvas {
@@ -1132,7 +1133,9 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(#07070824, #07070837 62%, #070708a6);
+  background:
+    radial-gradient(ellipse at 50% 36%, transparent 26%, #07070835 64%, #07070891 100%),
+    linear-gradient(#07070832, #07070848 62%, #070708af);
 }
 @media (min-width: 900px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
   .os-shell[data-hydrated="true"]:not(.reduce-motion) .ov-achievements::after {

@@ -9,9 +9,10 @@ export function MuseumCurtain({ reducedMotion }: { reducedMotion: boolean }) {
 
   useEffect(() => {
     const canvas = ref.current;
+    const curtain = canvas?.parentElement;
     const room = canvas?.closest<HTMLElement>(".ov-museum-scene");
     const ctx = canvas?.getContext("2d", { alpha: false });
-    if (!canvas || !room || !ctx || reducedMotion) return;
+    if (!canvas || !curtain || !room || !ctx || reducedMotion) return;
 
     const image = new Image();
     image.src = texture;
@@ -24,6 +25,7 @@ export function MuseumCurtain({ reducedMotion }: { reducedMotion: boolean }) {
     let windY = targetY;
     let lastMove = 0;
     let previousX = 0;
+    let drop: Animation | undefined;
 
     const draw = (now: number) => {
       frame = 0;
@@ -77,6 +79,19 @@ export function MuseumCurtain({ reducedMotion }: { reducedMotion: boolean }) {
     });
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible && !drop) {
+        drop = curtain.animate(
+          [
+            { transform: "translateY(-100%)", offset: 0, easing: "cubic-bezier(.55,.03,.92,.61)" },
+            { transform: "translateY(0) scaleY(1.025)", offset: 0.58, easing: "cubic-bezier(.16,.65,.35,1)" },
+            { transform: "translateY(-2.6%) scaleY(1.028)", offset: 0.72, easing: "ease-in" },
+            { transform: "translateY(0) scaleY(1.009)", offset: 0.85, easing: "ease-out" },
+            { transform: "translateY(-0.6%) scaleY(1.007)", offset: 0.92, easing: "ease-in" },
+            { transform: "none", offset: 1 },
+          ],
+          { duration: 1080 },
+        );
+      }
       sync();
     });
     const move = (event: PointerEvent) => {
@@ -95,11 +110,12 @@ export function MuseumCurtain({ reducedMotion }: { reducedMotion: boolean }) {
 
     image.addEventListener("load", sync);
     resize.observe(canvas);
-    observer.observe(canvas);
+    observer.observe(room);
     room.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("visibilitychange", sync);
     return () => {
       cancelAnimationFrame(frame);
+      drop?.cancel();
       delete canvas.dataset.clothReady;
       image.removeEventListener("load", sync);
       room.removeEventListener("pointermove", move);
