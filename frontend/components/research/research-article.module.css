@@ -114,6 +114,15 @@
   margin-inline: auto;
 }
 
+.articleVideo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 76svh;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
 .figureLink {
   display: block;
   width: fit-content;

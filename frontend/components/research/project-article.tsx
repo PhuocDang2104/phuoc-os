@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { WorkEntry } from "@/lib/editorial";
 import { caseStudies, type ProjectChart } from "@/lib/work-case-studies";
 import { ArticleContents, ArticleImage, ArticleLinks, ArticleSection } from "./article-parts";
+import { ArticleVideo } from "./article-video";
 import styles from "./research-article.module.css";
 
 const outline = [
@@ -47,6 +48,15 @@ export function ProjectArticle({ entry }: { entry: WorkEntry }) {
         <h1>{entry.title}</h1>
         <p className={`${styles.byline} ${styles.achievement}`}>{study.achievement}</p>
       </header>
+      {entry.id === "estagent" && (
+        <ArticleVideo
+          src="/portfolio/projects/estagent/seoul-tour.mp4"
+          poster="/portfolio/projects/estagent/seoul-tour.jpg"
+          subtitles="/portfolio/projects/estagent/seoul-tour-en.vtt"
+          width={1920} height={1080}
+          caption="A narrated walkthrough of the Seoul apartment, exported from Estagent."
+        />
+      )}
       <ArticleContents sections={sections} />
       <ArticleSection id="problem" title="Problem">
         <p>{study.problem}</p>
@@ -67,10 +77,11 @@ export function ProjectArticle({ entry }: { entry: WorkEntry }) {
         <ArticleImage {...study.figure} />
       </ArticleSection>
       <ArticleSection id="method" title="Method">
-        {study.method.map(([heading, paragraph]) => (
+        {study.method.map(([heading, paragraph, figure]) => (
           <div key={heading} className={styles.methodStep}>
             <h3>{heading}</h3>
             <p>{paragraph}</p>
+            {figure && <ArticleImage {...figure} />}
           </div>
         ))}
         {study.methodFigure && <ArticleImage {...study.methodFigure} />}

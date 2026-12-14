@@ -3,6 +3,7 @@ import "katex/dist/katex.min.css";
 import type { PaperEntry } from "@/lib/editorial";
 import { ArticleContents, ArticleImage, ArticleLinks, ArticleSection, paperOutline } from "./article-parts";
 import { DepthComparison } from "./depth-comparison";
+import { ArticleVideo } from "./article-video";
 import styles from "./research-article.module.css";
 
 const wrist = {
@@ -196,14 +197,6 @@ function JetODEStudy() {
       </ArticleSection>
 
       <ArticleSection id="method" title="Method">
-        <ArticleImage
-          src="/portfolio/research/jetode/architecture.webp"
-          width={1738}
-          height={625}
-          label="Fig. 2"
-          alt="JetODE architecture with RGB and LiDAR encoders, neural ODE jet evolution, analytic phase readout and sensor fusion"
-          caption="The coarse jet grid carries the geometry through all four field evaluations."
-        />
         <h3>RGB–LiDAR initialization</h3>
         <p>
           EfficientViT encodes the RGB image at multiple scales. The sparse branch uses masked
@@ -316,6 +309,7 @@ function JetODEStudy() {
       </ArticleSection>
 
       <ArticleSection id="results" title="Results">
+        <DepthComparison />
         <p>
           On the Small checkpoint, RMSE before sensor fusion falls from 926.6 mm at
           initialization to 780.2 mm after the two midpoint steps. The deployment benchmark
@@ -361,6 +355,20 @@ function JetODEStudy() {
           { label: "KITTI depth completion benchmark", href: "https://www.cvlibs.net/datasets/kitti/eval_depth.php?benchmark=depth_completion" },
         ]} />
       </ArticleSection>
+      <ArticleSection id="videos" title="Videos">
+        <ArticleVideo
+          src="/portfolio/research/jetode/depth-comparison.mp4"
+          poster="/portfolio/research/jetode/depth-comparison.jpg"
+          width={1484} height={1128} autoplay
+          caption="JetODE-Small and LRRU-Mini on a 10 Hz camera–LiDAR sequence. The overlays show the source frame, prediction age and skipped frames."
+        />
+        <ArticleVideo
+          src="/portfolio/research/jetode/pixel-lifting.mp4"
+          poster="/portfolio/research/jetode/pixel-lifting.jpg"
+          width={1440} height={810} autoplay
+          caption="From one KITTI image to a 3D point cloud. Each pixel moves along its camera ray to the depth predicted by JetODE-Medium."
+        />
+      </ArticleSection>
     </>
   );
 }
@@ -376,8 +384,17 @@ export function ResearchArticle({ entry }: { entry: PaperEntry }) {
         <h1>{paper.title}</h1>
         {isWrist && <p className={styles.byline}>{wrist.authors} · HCMUT, VNU-HCM</p>}
       </header>
-      {!isWrist && <DepthComparison />}
-      <ArticleContents sections={paperOutline} />
+      {!isWrist && (
+        <ArticleImage
+          src="/portfolio/research/jetode/architecture-s1.webp"
+          width={2480}
+          height={1405}
+          label="Fig. S1"
+          alt="JetODE-Small architecture showing RGB and LiDAR encoders, jet evolution, analytic readout and depth refinement"
+          caption="JetODE-Small from camera and LiDAR inputs to dense depth. Open the supplementary figure to inspect the feature scales, solver and readout."
+        />
+      )}
+      <ArticleContents sections={isWrist ? paperOutline : [...paperOutline, { id: "videos", title: "Videos" }]} />
       {isWrist ? <WristStudy document={entry.document} /> : <JetODEStudy />}
     </article>
   );

@@ -12,7 +12,7 @@ type CaseStudy = {
   achievement: string;
   problem: string;
   approach: string;
-  method: [heading: string, text: string][];
+  method: [heading: string, text: string, figure?: ArticleFigure][];
   pipeline?: string[];
   figure: ArticleFigure;
   methodFigure?: ArticleFigure;
@@ -115,7 +115,7 @@ export const caseStudies: Record<WorkId, CaseStudy> = {
     },
     links: [
       { label: "GitHub", href: minute },
-      { label: "Prototype", href: "https://minute-lpbank-vnpt.vercel.app/" },
+      { label: "Open Stanford CS231N study workspace", href: "https://minute-lpbank-vnpt.vercel.app/#/app/study" },
       { label: "Retrieval design", href: `${minute}/blob/main/docs/architecture/RAG_SYSTEM.md` },
     ],
   },
@@ -168,7 +168,18 @@ export const caseStudies: Record<WorkId, CaseStudy> = {
     approach: "Combine wrist and ankle IMUs, run compact detectors on the wearable, and route event summaries through a Raspberry Pi station to the caregiver app.",
     method: [
       ["Multi-sensor windows and feature selection", "The dataset includes 2.18 million fall and daily-activity time steps. Wrist and ankle IMUs synchronize at 25 Hz. Every 2.56-second window advances by 0.64 seconds and yields 1,122 features. LightGBM and TreeSHAP select 256 features in a fixed order shared by training and firmware."],
-      ["Temporal model and wrist firmware", "The DS-TCN receives ten windows and uses depthwise temporal blocks with dilations of 1, 2 and 4. Separate heads score freezing of gait and four-class fall direction. TensorFlow Lite Micro dispatches supported INT8 kernels to the EFR32xG26 Matrix Vector Processor. The wrist can issue an alert when disconnected."],
+      ["Temporal model and wrist firmware", "The DS-TCN receives ten windows and uses depthwise temporal blocks with dilations of 1, 2 and 4. Separate heads score freezing of gait and four-class fall direction. TensorFlow Lite Micro dispatches supported INT8 kernels to the EFR32xG26 Matrix Vector Processor. The wrist can issue an alert when disconnected.", {
+        src: `${evidence}/pillars-ds-tcn.webp`, width: 1600, height: 900,
+        alt: "DS-TCN processes ten Shared-256 windows through three dilated temporal blocks, then splits into fall-direction and freezing-of-gait heads",
+        caption: "Motion model on wrist MCU A. The softmax head distinguishes no fall, forward, backward and lateral falls. A separate sigmoid scores freezing of gait.",
+        source: `${pillars}/blob/465c6d9f866e5ede32b39f0648963f99e4f204e8/assets/slide-dstcn.jpg`,
+      }],
+      ["Keyword and cough recognition", "A separate INT8 TENet12 runs on the microphone MCU. Its convolutional stem and three residual stages classify a spectrogram as help, good, cough or unknown. A spoken help triggers an SOS event.", {
+        src: `${evidence}/pillars-tenet12.webp`, width: 1600, height: 841,
+        alt: "TENet12 audio classifier with spectrogram input, residual depthwise convolutions and four output classes",
+        caption: "Audio model on wrist MCU B. The keyword and cough classifier runs independently of the motion model.",
+        source: `${pillars}/blob/465c6d9f866e5ede32b39f0648963f99e4f204e8/assets/slide-tenet.jpg`,
+      }],
       ["Events and caregiver access", "A second wrist MCU relays compact events over BLE to the Raspberry Pi station. The station records events locally before cloud sync. The caregiver app and LangGraph assistant query patient reports and histories according to the viewer’s access permissions."],
     ],
     pipeline: ["Wrist and ankle IMUs", "Feature extraction", "INT8 detectors", "Pi station", "Patient and caregiver views"],

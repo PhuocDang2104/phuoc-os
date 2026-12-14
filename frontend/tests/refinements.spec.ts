@@ -98,7 +98,7 @@ test("theme and social links work across routes and reload", async ({ page }) =>
 test("Work and Research have project directories and searchable indexes", async ({ page }) => {
   const archives = [
     { area: "work", title: "Estagent", id: "estagent", outline: ["Problem", "Approach", "Method", "Results", "Links"] },
-    { area: "research", title: "JetODE", id: "depth-completion", outline: ["Abstract", "Method", "Results", "Links"] },
+    { area: "research", title: "JetODE", id: "depth-completion", outline: ["Abstract", "Method", "Results", "Links", "Videos"] },
   ];
   for (const { area, title, id, outline } of archives) {
     await page.goto(`/${area}`);
