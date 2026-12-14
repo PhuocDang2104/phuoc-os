@@ -50,11 +50,10 @@ export function ProjectArticle({ entry }: { entry: WorkEntry }) {
       </header>
       {entry.id === "estagent" && (
         <ArticleVideo
-          src="/portfolio/projects/estagent/seoul-tour.mp4"
-          poster="/portfolio/projects/estagent/seoul-tour.jpg"
-          subtitles="/portfolio/projects/estagent/seoul-tour-en.vtt"
+          src="/portfolio/projects/estagent/estagent-demo.mp4"
+          poster="/portfolio/projects/estagent/estagent-demo.jpg"
           width={1920} height={1080}
-          caption="A narrated walkthrough of the Seoul apartment, exported from Estagent."
+          caption="Estagent Studio turns property photos into a floor plan, a guided 3D tour and a space visitors can explore by voice."
         />
       )}
       <ArticleContents sections={sections} />

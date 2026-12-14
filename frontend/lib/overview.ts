@@ -17,13 +17,14 @@ export const overviewMetrics = [
   { value: 50, suffix: "+", label: "Problems solved", note: "LeetCode & AI Olympiad" },
 ] as const;
 
-const evidence = "/portfolio/projects/evidence";
+const previews = "/portfolio/projects/previews";
 
 export const overviewProjects = [
-  { title: "Estagent", image: `${evidence}/estagent-graph.webp`, href: "/work/estagent" },
-  { title: "PILLARS", image: `${evidence}/pillars-training.webp`, href: "/work/pillars" },
-  { title: "Minute", image: `${evidence}/minute-architecture.webp`, href: "/work/vnpt-meetmate" },
-  { title: "S.C.E.N.T", image: `${evidence}/scent-architecture.webp`, href: "/work/fpt-iot" },
+  { title: "JetODE", image: `${previews}/jetode.jpg`, video: `${previews}/jetode.mp4`, href: "/research/depth-completion" },
+  { title: "Estagent", image: `${previews}/estagent.jpg`, video: `${previews}/estagent.mp4`, href: "/work/estagent" },
+  { title: "PILLARS", image: `${previews}/pillars.jpg`, video: `${previews}/pillars.mp4`, href: "/work/pillars" },
+  { title: "Minute", image: `${previews}/minute.jpg`, video: `${previews}/minute.mp4`, href: "/work/vnpt-meetmate" },
+  { title: "S.C.E.N.T", image: `${previews}/scent.jpg`, video: `${previews}/scent.mp4`, href: "/work/fpt-iot" },
   {
     title: "Wrist-Based Fall Detection",
     image: "/portfolio/research/wrist/pipeline.webp",

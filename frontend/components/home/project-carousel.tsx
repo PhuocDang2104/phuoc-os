@@ -16,6 +16,7 @@ import { Icon } from "../ui/icon";
 
 const count = overviewProjects.length;
 const edge = 2;
+const dwellMs = 5000;
 const slides = [
   ...overviewProjects.slice(-edge),
   ...overviewProjects,
@@ -48,11 +49,11 @@ export function ProjectCarousel() {
   const deck = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: number; x: number; left: number; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
-  const resumeAfter = useRef(0);
   const animation = useRef(0);
   const moving = useRef(false);
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [centerSlide, setCenterSlide] = useState(edge);
+  const [visible, setVisible] = useState(false);
+  const active = realIndex(centerSlide);
 
   useLayoutEffect(() => {
     const element = deck.current!;
@@ -69,7 +70,7 @@ export function ProjectCarousel() {
   const settle = useCallback(
     (element: HTMLDivElement, index: number) => {
       element.scrollLeft = slideOffset(element, realIndex(index) + edge);
-      setActive(realIndex(index));
+      setCenterSlide(realIndex(index) + edge);
       stopMotion(element);
     },
     [stopMotion],
@@ -103,12 +104,12 @@ export function ProjectCarousel() {
   useEffect(() => {
     const element = deck.current!;
     let settled: ReturnType<typeof setTimeout>;
-    let current = 0;
+    let current = edge;
     function onScroll() {
-      const index = realIndex(slideIndex(element));
+      const index = slideIndex(element);
       if (index !== current) {
         current = index;
-        setActive(index);
+        setCenterSlide(index);
       }
       clearTimeout(settled);
       settled = setTimeout(() => {
@@ -121,7 +122,7 @@ export function ProjectCarousel() {
     }
     const resize = new ResizeObserver(() => {
       stopMotion(element);
-      element.scrollLeft = slideOffset(element, current + edge);
+      element.scrollLeft = slideOffset(element, realIndex(current) + edge);
     });
     resize.observe(element);
     element.addEventListener("scroll", onScroll, { passive: true });
@@ -134,38 +135,37 @@ export function ProjectCarousel() {
   }, [stopMotion]);
 
   useEffect(() => {
-    if (reducedMotion || paused) return;
     const element = deck.current!;
-    let timer: ReturnType<typeof setInterval> | undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        clearInterval(timer);
-        if (entry.intersectionRatio < 0.4) return;
-        timer = setInterval(() => {
-          if (
-            document.hidden ||
-            drag.current ||
-            moving.current ||
-            performance.now() < resumeAfter.current ||
-            element.parentElement?.querySelector(":focus-visible") ||
-            document.querySelector("dialog[open]")
-          )
-            return;
-          glide(element, Math.min(slides.length - 1, slideIndex(element) + 1), false);
-        }, 3000);
-      },
-      { threshold: 0.4 },
-    );
+    let inView = false;
+    const sync = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.4;
+      sync();
+    }, { threshold: 0.4 });
     observer.observe(element);
+    document.addEventListener("visibilitychange", sync);
     return () => {
       observer.disconnect();
-      clearInterval(timer);
+      document.removeEventListener("visibilitychange", sync);
     };
-  }, [glide, paused, reducedMotion]);
+  }, []);
+
+  useEffect(() => {
+    if (!visible || reducedMotion) return;
+    const element = deck.current!;
+    const timer = window.setInterval(() => {
+      if (
+        document.hidden || drag.current || moving.current ||
+        element.parentElement?.querySelector(":focus-visible") ||
+        document.querySelector("dialog[open]")
+      ) return;
+      glide(element, Math.min(slideIndex(element) + 1, slides.length - 1), false);
+    }, dwellMs);
+    return () => clearInterval(timer);
+  }, [active, glide, reducedMotion, visible]);
 
   function step(direction: number) {
     const element = deck.current!;
-    resumeAfter.current = performance.now() + 3000;
     glide(
       element,
       Math.max(0, Math.min(slides.length - 1, slideIndex(element) + direction)),
@@ -204,7 +204,6 @@ export function ProjectCarousel() {
     if (!start.moved) return;
     const element = event.currentTarget;
     suppressClick.current = true;
-    resumeAfter.current = performance.now() + 3000;
     const nearest = slideIndex(element);
     glide(element, nearest, reducedMotion);
     delete element.dataset.dragging;
@@ -249,7 +248,7 @@ export function ProjectCarousel() {
         >
           {slides.map((project, index) => {
             const clone = index < edge || index >= count + edge;
-            const centered = realIndex(index) === active;
+            const centered = index === centerSlide;
             return (
               <article
                 className="ov-project-slide"
@@ -265,7 +264,7 @@ export function ProjectCarousel() {
                   aria-label={`Explore ${project.title}`}
                   prefetch={false}
                 >
-                  <div className="ov-project-image">
+                  <div className="ov-project-image" data-film={project.video ? "" : undefined}>
                     <Image
                       src={project.image}
                       alt=""
@@ -273,6 +272,16 @@ export function ProjectCarousel() {
                       sizes="(max-width: 720px) 82vw, 65vw"
                       draggable={false}
                     />
+                    {project.video && centered && visible && !reducedMotion && (
+                      <video
+                        src={project.video}
+                        poster={project.image}
+                        autoPlay muted playsInline loop
+                        disablePictureInPicture disableRemotePlayback
+                        draggable={false}
+                        aria-hidden="true"
+                      />
+                    )}
                     <span className="ov-project-launch">
                       <Icon name="external" size={21} />
                     </span>
@@ -302,14 +311,6 @@ export function ProjectCarousel() {
           <button onClick={() => step(1)} aria-label="Next project">
             <Icon name="next" size={19} />
           </button>
-          {!reducedMotion && (
-            <button
-              onClick={() => setPaused(!paused)}
-              aria-label={paused ? "Play carousel" : "Pause carousel"}
-            >
-              <Icon name={paused ? "play" : "pause"} size={15} />
-            </button>
-          )}
         </div>
       </div>
     </section>

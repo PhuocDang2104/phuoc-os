@@ -95,26 +95,27 @@ test("project carousel advances with controls and keyboard", async ({ page }) =>
   await page.goto("/");
   const carousel = page.getByRole("region", { name: "Selected projects", exact: true });
   await carousel.scrollIntoViewIfNeeded();
+  await expect(page.getByRole("button", { name: "Show JetODE", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Next project", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Show PILLARS", exact: true })).toHaveAttribute(
+  await expect(page.getByRole("button", { name: "Show Estagent", exact: true })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
   await carousel.focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("button", { name: "Show Minute", exact: true })).toHaveAttribute(
+  await expect(page.getByRole("button", { name: "Show PILLARS", exact: true })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
-  await page.getByRole("link", { name: "Explore Minute", exact: true }).click();
-  await expect(page).toHaveURL(/\/work\/vnpt-meetmate$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Minute");
+  await page.getByRole("link", { name: "Explore PILLARS", exact: true }).click();
+  await expect(page).toHaveURL(/\/work\/pillars$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("PILLARS");
   await expect(page.getByRole("link", { name: "Work", exact: true }).first()).toHaveAttribute(
     "aria-current",
     "page",
   );
   await page.reload();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Minute");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("PILLARS");
 });
 
 test("small laptop fits the résumé beside the panels and moves focus into the overview", async ({
