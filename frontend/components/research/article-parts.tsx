@@ -7,6 +7,7 @@ import styles from "./research-article.module.css";
 export const paperOutline = [
   { id: "abstract", title: "Abstract" },
   { id: "method", title: "Method" },
+  { id: "evaluation", title: "Evaluation" },
   { id: "results", title: "Results" },
   { id: "links", title: "Links" },
 ] as const;

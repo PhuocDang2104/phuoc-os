@@ -143,11 +143,11 @@ test("small laptop fits the résumé beside the panels and moves focus into the 
   await expect(page.locator("#overview-promise")).toBeInViewport();
 });
 
-test("overview text and destination links survive without JavaScript", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
+test("overview text and destination links survive without JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   try {
-    await page.goto("http://localhost:3000/");
+    await page.goto("/");
     await page.locator("#overview").scrollIntoViewIfNeeded();
     await expect(page.locator("#overview-promise")).toBeVisible();
     await expect(page.locator(".ov-metric")).toHaveCount(4);

@@ -1,0 +1,283 @@
+[
+  {
+    "name": "Entrance",
+    "yaw": -16,
+    "pitch": -6,
+    "legend": [
+      [
+        "wall",
+        "988ac6",
+        53.1
+      ],
+      [
+        "floor",
+        "67b7ab",
+        19.8
+      ],
+      [
+        "ceiling",
+        "ced9f2",
+        7.9
+      ],
+      [
+        "cabinet",
+        "cf955a",
+        5.5
+      ],
+      [
+        "shelf",
+        "ac6f50",
+        4.3
+      ],
+      [
+        "plant",
+        "99c875",
+        3.6
+      ]
+    ]
+  },
+  {
+    "name": "Kitchen",
+    "yaw": -45,
+    "pitch": -10,
+    "legend": [
+      [
+        "wall",
+        "988ac6",
+        64.9
+      ],
+      [
+        "chair",
+        "5a86de",
+        13.7
+      ],
+      [
+        "windowpane",
+        "77c7ef",
+        7.9
+      ],
+      [
+        "floor",
+        "67b7ab",
+        4.8
+      ],
+      [
+        "table",
+        "eeb35d",
+        4.6
+      ],
+      [
+        "ceiling",
+        "ced9f2",
+        1.8
+      ]
+    ]
+  },
+  {
+    "name": "Living room",
+    "yaw": 8,
+    "pitch": -8,
+    "legend": [
+      [
+        "wall",
+        "988ac6",
+        50.4
+      ],
+      [
+        "windowpane",
+        "77c7ef",
+        12.7
+      ],
+      [
+        "sofa",
+        "ef8469",
+        11.0
+      ],
+      [
+        "floor",
+        "67b7ab",
+        5.8
+      ],
+      [
+        "television receiver",
+        "507b9e",
+        4.3
+      ],
+      [
+        "cushion",
+        "edacc9",
+        4.0
+      ]
+    ]
+  },
+  {
+    "name": "Balcony",
+    "yaw": 19,
+    "pitch": -7,
+    "legend": [
+      [
+        "wall",
+        "988ac6",
+        50.4
+      ],
+      [
+        "floor",
+        "67b7ab",
+        15.8
+      ],
+      [
+        "windowpane",
+        "77c7ef",
+        7.0
+      ],
+      [
+        "column",
+        "586b63",
+        5.2
+      ],
+      [
+        "door",
+        "b1689b",
+        4.4
+      ],
+      [
+        "river",
+        "de43b1",
+        4.4
+      ]
+    ]
+  },
+  {
+    "name": "Hallway",
+    "yaw": -21,
+    "pitch": -7,
+    "legend": [
+      [
+        "wall",
+        "988ac6",
+        72.2
+      ],
+      [
+        "painting",
+        "e5cc73",
+        10.6
+      ],
+      [
+        "railing",
+        "7390a7",
+        5.8
+      ],
+      [
+        "floor",
+        "67b7ab",
+        3.6
+      ],
+      [
+        "cabinet",
+        "cf955a",
+        3.5
+      ],
+      [
+        "mirror",
+        "81b8ba",
+        1.9
+      ]
+    ]
+  },
+  {
+    "name": "Bathroom",
+    "yaw": 37,
+    "pitch": -14,
+    "legend": [
+      [
+        "wall",
+        "988ac6",
+        79.1
+      ],
+      [
+        "toilet",
+        "5783d9",
+        19.9
+      ],
+      [
+        "painting",
+        "e5cc73",
+        1.0
+      ]
+    ]
+  },
+  {
+    "name": "Alcove",
+    "yaw": 56,
+    "pitch": -9,
+    "legend": [
+      [
+        "wall",
+        "988ac6",
+        37.3
+      ],
+      [
+        "bed",
+        "ea839b",
+        29.1
+      ],
+      [
+        "windowpane",
+        "77c7ef",
+        15.0
+      ],
+      [
+        "painting",
+        "e5cc73",
+        6.5
+      ],
+      [
+        "table",
+        "eeb35d",
+        5.0
+      ],
+      [
+        "floor",
+        "67b7ab",
+        3.3
+      ]
+    ]
+  },
+  {
+    "name": "Bedroom",
+    "yaw": 5,
+    "pitch": -10,
+    "legend": [
+      [
+        "wall",
+        "988ac6",
+        28.7
+      ],
+      [
+        "cushion",
+        "edacc9",
+        23.5
+      ],
+      [
+        "bed",
+        "ea839b",
+        12.7
+      ],
+      [
+        "windowpane",
+        "77c7ef",
+        8.5
+      ],
+      [
+        "railing",
+        "7390a7",
+        7.7
+      ],
+      [
+        "table",
+        "eeb35d",
+        7.3
+      ]
+    ]
+  }
+]

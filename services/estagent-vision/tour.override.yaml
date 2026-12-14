@@ -1,0 +1,6 @@
+services:
+  assistant:
+    volumes:
+      - ${SEOUL_OVERLAY:?Set the absolute path of the generated overlay}/seoul.html:/app/web/demos/seoul.html:ro
+      - ${SEOUL_OVERLAY}/seoul.css:/app/web/demos/seoul.css:ro
+      - ${SEOUL_OVERLAY}/seoul.js:/app/web/demos/seoul.js:ro

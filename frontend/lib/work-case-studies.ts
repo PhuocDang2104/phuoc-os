@@ -81,7 +81,11 @@ export const caseStudies: Record<WorkId, CaseStudy> = {
       points: [{ label: "Original GLB", value: 115.27 }, { label: "Web GLB", value: 30.73, highlight: true }],
     },
     links: [
+      { label: "Seoul tour", href: "https://estagent.duckdns.org/demos/seoul-apartment" },
+      { label: "Vision demo", href: "https://estagent.duckdns.org/vision/?camera=2" },
       { label: "GitHub", href: estagent },
+      { label: "RT-MonoDepth-S indoor weights", href: "https://github.com/whothemann/cyclops-vision-depth" },
+      { label: "SegFormer-B0", href: "https://huggingface.co/Xenova/segformer-b0-finetuned-ade-512-512" },
       { label: "Seoul demo release notes", href: `${estagent}/blob/main/docs/STUDIO-SEOUL-RELEASE.md` },
       { label: "Studio evaluation", href: `${estagent}/blob/main/tests/ai/evidence/local-live/RESULTS.md` },
     ],

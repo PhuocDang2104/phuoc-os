@@ -3,6 +3,7 @@ import type { WorkEntry } from "@/lib/editorial";
 import { caseStudies, type ProjectChart } from "@/lib/work-case-studies";
 import { ArticleContents, ArticleImage, ArticleLinks, ArticleSection } from "./article-parts";
 import { ArticleVideo } from "./article-video";
+import { SeoulTour } from "./seoul-tour";
 import styles from "./research-article.module.css";
 
 const outline = [
@@ -37,7 +38,9 @@ function BarChart({ title, scale, suffix = "", note, points }: ProjectChart) {
 
 export function ProjectArticle({ entry }: { entry: WorkEntry }) {
   const study = caseStudies[entry.id];
-  const sections = study.eventPhotos
+  const sections = entry.id === "estagent"
+    ? [{ id: "seoul", title: "3D tour" }, { id: "vision", title: "Vision" }, ...outline]
+    : study.eventPhotos
     ? [...outline.slice(0, -1), { id: "event-photos", title: "Grand Final photos" }, outline[4]]
     : outline;
 
@@ -50,6 +53,7 @@ export function ProjectArticle({ entry }: { entry: WorkEntry }) {
       </header>
       {study.video && <ArticleVideo {...study.video} />}
       <ArticleContents sections={sections} />
+      {entry.id === "estagent" && <SeoulTour />}
       <ArticleSection id="problem" title="Problem">
         <p>{study.problem}</p>
       </ArticleSection>
@@ -66,7 +70,7 @@ export function ProjectArticle({ entry }: { entry: WorkEntry }) {
             </ol>
           </figure>
         )}
-        <ArticleImage {...study.figure} />
+        {entry.id !== "estagent" && <ArticleImage {...study.figure} />}
       </ArticleSection>
       <ArticleSection id="method" title="Method">
         {study.method.map(([heading, paragraph, figure]) => (

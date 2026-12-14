@@ -5,6 +5,7 @@ import { ArrowDown } from "lucide-react";
 import { Desktop } from "../desktop/desktop";
 import { useWorkstation } from "../shell";
 import { OverviewIntro, PortfolioOverview } from "./portfolio-overview";
+import { ScrollFlow } from "./scroll-flow";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 const smooth = (value: number) => value * value * (3 - 2 * value);
@@ -201,6 +202,7 @@ export function HomeExperience() {
             </a>
           </div>
           <div className="home-portal" id="overview" ref={portal} tabIndex={-1}>
+            {!reducedMotion && <ScrollFlow intro />}
             <div className="home-portal-grid" aria-hidden="true" />
             <div className="home-portal-content">
               <OverviewIntro />

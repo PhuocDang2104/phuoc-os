@@ -145,6 +145,42 @@
   overflow: clip;
   position: relative;
 }
+.ov-flow {
+  position: sticky;
+  height: 0;
+  top: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.ov-flow canvas {
+  display: block;
+  width: 100%;
+  height: 100lvh;
+  mask-image: linear-gradient(transparent, black 12%, black 85%, transparent);
+}
+.home-portal .ov-flow {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  opacity: var(--intro-opacity, 1);
+}
+.home-portal .ov-flow canvas { height: 100%; }
+:root[data-theme="light"] .ov-flow canvas {
+  filter: brightness(0.7);
+  opacity: 0.64;
+}
+.ov-flow-page {
+  position: fixed;
+  inset: 0;
+  height: auto;
+  z-index: 1;
+  opacity: 0.56;
+  mask-image: linear-gradient(90deg, black, transparent 22%, transparent 78%, black);
+}
+.os-shell:has(.editorial-light) .ov-flow-page canvas { filter: brightness(0.58); }
+@media (prefers-reduced-motion: reduce) {
+  .ov-flow { display: none; }
+}
 .ov-section {
   width: min(1160px, calc(100% - 112px));
   margin: 0 auto;
@@ -855,7 +891,7 @@
 
 .ov-projects {
   padding: clamp(56px, 6vw, 105px) 0 26px;
-  background: radial-gradient(ellipse at 57% 58%, #1b191f 0%, #09090b 55%, transparent 78%);
+  background: radial-gradient(ellipse at 57% 58%, #1b191fc2, transparent 75%);
 }
 .ov-project-heading,
 .ov-museum-heading {

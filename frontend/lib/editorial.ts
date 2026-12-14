@@ -123,7 +123,7 @@ export const entries: EditorialEntry[] = [
   },
   {
     id: "wrist-fall",
-    navTitle: "Wrist-Based Fall Detection",
+    navTitle: "Wrist IMU",
     area: "research",
     category: "Intelligent sensing",
     kind: "Accepted paper · CSoNet 2026",

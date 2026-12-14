@@ -409,3 +409,223 @@
     grid-template-columns: 1fr;
   }
 }
+
+.paper {
+  max-width: 1050px;
+  --reading-width: 760px;
+}
+.paper .header {
+  margin-top: 2px;
+  max-width: 950px;
+}
+.paper .status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.paper .status::before,
+.paper .status::after {
+  content: "";
+  background: #c4b6e3;
+  width: 32px;
+  height: 1px;
+}
+.paper h1 {
+  font-size: clamp(34px, 4vw, 58px);
+  letter-spacing: -0.054em;
+  line-height: 1.09;
+}
+.question {
+  margin: 18px auto 0;
+  max-width: 60ch;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.48;
+  text-wrap: balance;
+  color: var(--secondary);
+}
+.paper .byline {
+  margin-top: 11px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 830px;
+  margin: 26px auto 0;
+  padding: 20px 0;
+  border-block: 1px solid var(--border);
+}
+.findings div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-inline: 6px;
+}
+.findings div + div { border-left: 1px solid var(--border-soft); }
+.findings dt {
+  font-size: clamp(11px, 1vw, 13px);
+  color: var(--muted);
+  text-wrap: balance;
+}
+.findings dd {
+  font-size: clamp(16px, 2.2vw, 30px);
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--accent);
+}
+.paper .contents {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  background: #fff;
+  margin-block: 28px 42px;
+  gap: 0 clamp(14px, 3vw, 36px);
+}
+.paper .contents a { color: var(--secondary); font-weight: 500; }
+.paper .section { scroll-margin-top: 54px; }
+.paper .section :is(h2, h3, p), .paper .tableWrap {
+  max-width: var(--reading-width);
+}
+.paper .section h2 { text-align: left; }
+.paper .section h3 { margin-top: 36px; }
+.paper .section h2 + h3 { margin-top: 20px; }
+.paper .section p { color: #393644; }
+.paper .section .note { color: var(--muted); }
+.paper .section .citation { margin-bottom: 16px; font-size: 15px; }
+.paper .section .links { justify-content: flex-start; max-width: var(--reading-width); }
+.paper .tableWrap { overflow-x: auto; }
+.paper .tableWrap :is(th, td) { padding-inline: clamp(4px, 1vw, 10px); }
+.paper .tableWrap th { text-wrap: balance; }
+.paper .viewer { margin: 30px auto 36px; }
+.viewer :global(.paper-figure) { margin-block: 0; }
+.viewer .figureLink { position: relative; }
+.viewer .figureLink > svg {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  color: var(--accent);
+  background: white;
+  padding: 7px;
+  width: 31px;
+  height: 31px;
+  box-shadow: 0 1px 8px #29134c22;
+  opacity: 0;
+  transition: opacity 160ms;
+}
+.viewer .figureLink:is(:hover, :focus-visible) > svg { opacity: 1; }
+@media (hover: none) {
+  .viewer .figureLink > svg { opacity: 0.9; }
+}
+/* Leave the figure and its caption legible beside the corner launcher. */
+:global(.os-shell):has(.paper) :global(.milo-docked .milo-pet) {
+  transform-origin: right bottom;
+  scale: 0.74;
+}
+.viewer .selector + figure .figureLink {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  height: clamp(225px, 35vw, 460px);
+}
+.viewer .selector + figure img { height: 100%; min-height: 0; }
+.paper > .viewer .selector + figure .figureLink {
+  height: auto;
+  aspect-ratio: 2480 / 1405;
+}
+.selector {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-bottom: 18px;
+}
+.selector button {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 7px 0;
+  border-bottom: 2px solid transparent;
+}
+.selector button[aria-pressed="true"], .selector button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.reader {
+  width: 96vw;
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: auto;
+  border: 0;
+  color: var(--text);
+  background: white;
+  overscroll-behavior: contain;
+}
+.reader[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.reader::backdrop { background: rgb(13 10 21 / 72%); }
+:global(body):has(.reader[open]) { overflow: hidden; }
+.reader header {
+  padding: 8px 16px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-bottom: 1px solid var(--border-soft);
+  font: 12px var(--mono);
+}
+.reader header strong { margin-right: auto; color: var(--accent); }
+.reader :is(button, a) { display: grid; place-items: center; width: 36px; height: 36px; }
+.reader :is(button, a):hover { background: var(--editorial-tint); }
+.reader > div { overflow: auto; display: flex; overscroll-behavior: contain; }
+.reader img { display: block; flex: none; margin: auto; object-fit: contain; height: auto; max-width: none; }
+.paper .reader p {
+  font: 14px/1.5 var(--sans);
+  padding: 11px 16px;
+  text-align: center;
+  margin: 0 auto;
+  max-height: 19dvh;
+  overflow: auto;
+}
+.matrix { max-width: 680px; margin: 28px auto; }
+.matrix table {
+  width: 100%;
+  border-spacing: 3px;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(14px, 1.45vw, 19px);
+}
+.matrix th { color: var(--secondary); font-size: clamp(10px, 1.1vw, 14px); font-weight: 500; }
+.matrix th:first-child { text-align: left; }
+.matrix td { text-align: center; padding: 14px 0; width: 21%; font-weight: 600; }
+.matrix small { display: block; font-size: 0.72em; margin-top: 3px; font-weight: 400; }
+.matrix figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+.matrix figcaption span { font: 12px var(--mono); color: var(--accent); margin-right: 6px; }
+
+@media (max-width: 600px) {
+  :global(.os-shell):has(.paper) :global(.milo-docked .milo-pet) { scale: 0.59; }
+  .viewer .figureLink > svg { width: 24px; height: 24px; padding: 4px; }
+  .paper .status { font-size: 10px; gap: 6px; }
+  .paper .status::before, .paper .status::after { width: 12px; }
+  .paper h1 { font-size: clamp(28px, 8vw, 38px); }
+  .paper .contents { gap: 0 13px; margin-bottom: 28px; }
+  .paper .contents a { font-size: 12px; }
+  .paper .section { scroll-margin-top: 50px; }
+  .paper .tableWrap table { font-size: 11px; }
+  .findings { margin-top: 20px; padding-block: 15px; }
+  .findings dd { font-size: clamp(14px, 4.6vw, 22px); }
+  .selector { gap: 2px 15px; }
+  .selector button { font-size: 12px; }
+  .viewer .selector + figure .figureLink { height: 54vw; }
+  .reader header { padding: 6px; gap: 2px; }
+  .matrix table { border-spacing: 2px; }
+  .matrix td { padding: 10px 0; }
+}
+@media (max-width: 370px) {
+  .paper .section { scroll-margin-top: 82px; }
+}

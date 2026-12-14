@@ -19,6 +19,7 @@ import { CommandPalette } from "./command-palette";
 import { Companion } from "./companion";
 import { AppWindow } from "./desktop/window";
 import { AppContent } from "./desktop/app-content";
+import { ScrollFlow } from "./home/scroll-flow";
 
 export type WindowState = { id: AppId; minimized: boolean };
 type Workstation = {
@@ -380,6 +381,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
         {children}
+        {pathname !== "/" && !reducedMotion && <ScrollFlow key={pathname} page />}
         <div ref={aperture} className="route-aperture" aria-hidden="true" />
         {windows.some((item) => item.id === "draw" && !item.minimized) && (
           <div className="global-window-layer">

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seoul apartment · Depth and semantics</title>
+  <link rel="stylesheet" href="vision.css">
+  <script type="module" src="vision.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="room">
+        <button id="previous" aria-label="Previous room">‹</button>
+        <select id="room" aria-label="Room"></select>
+        <button id="next" aria-label="Next room">›</button>
+      </div>
+      <div class="modes" role="group" aria-label="Image comparison">
+        <button data-mode="all" aria-pressed="true">Compare</button>
+        <button data-mode="rgb" aria-pressed="false">RGB</button>
+        <button data-mode="depth" aria-pressed="false">Depth</button>
+        <button data-mode="mask" aria-pressed="false">Segments</button>
+      </div>
+    </header>
+    <div id="stage" data-mode="all" tabindex="0" role="group" aria-label="Drag horizontally or use the arrow keys to move the camera">
+      <figure data-layer="rgb"><canvas width="640" height="360"></canvas><figcaption>RGB</figcaption></figure>
+      <figure data-layer="depth"><canvas width="640" height="360"></canvas><figcaption>RT-MonoDepth-S</figcaption></figure>
+      <figure data-layer="mask"><canvas width="640" height="360"></canvas><figcaption>SegFormer-B0</figcaption></figure>
+    </div>
+    <div id="key">
+      <span class="range">Far <i></i> Near</span>
+      <ul id="classes" aria-label="Predicted classes by image area"></ul>
+    </div>
+    <footer>
+      <div class="move">
+        <button id="left" aria-label="Turn left">←</button>
+        <button id="reset">Reset</button>
+        <button id="right" aria-label="Turn right">→</button>
+      </div>
+      <span id="tip">Drag a view to look around</span>
+      <output id="status" aria-live="off">Opening…</output>
+    </footer>
+    <noscript>Enable JavaScript to explore the live models. <a href="2.jpg">View the living room outputs</a></noscript>
+  </main>
+</body>
+</html>

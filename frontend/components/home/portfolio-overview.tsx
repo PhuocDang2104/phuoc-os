@@ -15,6 +15,7 @@ import { useCertificateRotation } from "../ui/use-certificate-rotation";
 import { AchievementSparkles } from "./achievement-sparkles";
 import { JourneyPhoto } from "./journey-photo";
 import { MuseumCurtain } from "./museum-curtain";
+import { ScrollFlow } from "./scroll-flow";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
@@ -258,6 +259,7 @@ export function PortfolioOverview() {
 
   return (
     <div className="portfolio-overview" ref={root}>
+      {!reducedMotion && <ScrollFlow />}
       <section className="ov-about ov-section" id="overview-about" aria-labelledby="ov-about-title">
         <div className="ov-section-top ov-reveal">
           <span className="ov-kicker">01 / THE PERSON BEHIND THE WORK</span>

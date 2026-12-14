@@ -1,0 +1,28 @@
+name: estagent-vision
+services:
+  vision:
+    image: estagent-vision:seoul-v1
+    build: .
+    restart: unless-stopped
+    read_only: true
+    init: true
+    cpus: 3
+    mem_limit: 1g
+    pids_limit: 96
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks:
+      edge:
+        aliases: [seoul-vision]
+    volumes:
+      - ${SEOUL_PANOS:?Set the directory of the eight Seoul JPEGs}:/panos:ro
+      - ../../frontend/public/portfolio/projects/estagent/vision:/viewer:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+networks:
+  edge:
+    external: true
+    name: estagent-assistant-edge
