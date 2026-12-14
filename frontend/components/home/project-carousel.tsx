@@ -16,7 +16,7 @@ import { Icon } from "../ui/icon";
 
 const count = overviewProjects.length;
 const edge = 2;
-const dwellMs = 5000;
+const dwellMs = 7000;
 const slides = [
   ...overviewProjects.slice(-edge),
   ...overviewProjects,
