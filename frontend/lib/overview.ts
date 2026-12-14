@@ -22,8 +22,8 @@ const previews = "/portfolio/projects/previews";
 export const overviewProjects = [
   { title: "JetODE", image: `${previews}/jetode.jpg`, video: `${previews}/jetode.mp4`, href: "/research/depth-completion" },
   { title: "Estagent", image: `${previews}/estagent.jpg`, video: `${previews}/estagent.mp4`, href: "/work/estagent" },
-  { title: "PILLARS", image: `${previews}/pillars.jpg`, video: `${previews}/pillars.mp4`, href: "/work/pillars" },
-  { title: "Minute", image: `${previews}/minute.jpg`, video: `${previews}/minute.mp4`, href: "/work/vnpt-meetmate" },
+  { title: "PILLARS", image: `${previews}/pillars-challenge-2026.jpg`, video: `${previews}/pillars-challenge-2026.mp4`, href: "/work/pillars" },
+  { title: "Minute", image: `${previews}/minute-study.jpg`, video: `${previews}/minute-study.mp4`, href: "/work/vnpt-meetmate" },
   { title: "S.C.E.N.T", image: `${previews}/scent.jpg`, video: `${previews}/scent.mp4`, href: "/work/fpt-iot" },
   {
     title: "Wrist-Based Fall Detection",

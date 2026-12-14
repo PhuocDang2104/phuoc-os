@@ -48,14 +48,7 @@ export function ProjectArticle({ entry }: { entry: WorkEntry }) {
         <h1>{entry.title}</h1>
         <p className={`${styles.byline} ${styles.achievement}`}>{study.achievement}</p>
       </header>
-      {entry.id === "estagent" && (
-        <ArticleVideo
-          src="/portfolio/projects/estagent/estagent-demo.mp4"
-          poster="/portfolio/projects/estagent/estagent-demo.jpg"
-          width={1920} height={1080}
-          caption="Estagent Studio turns property photos into a floor plan, a guided 3D tour and a space visitors can explore by voice."
-        />
-      )}
+      {study.video && <ArticleVideo {...study.video} />}
       <ArticleContents sections={sections} />
       <ArticleSection id="problem" title="Problem">
         <p>{study.problem}</p>

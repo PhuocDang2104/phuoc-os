@@ -10,6 +10,7 @@ export type ProjectChart = {
 
 type CaseStudy = {
   achievement: string;
+  video?: { src: string; poster: string; width: number; height: number; caption: string };
   problem: string;
   approach: string;
   method: [heading: string, text: string, figure?: ArticleFigure][];
@@ -35,6 +36,11 @@ const greenflow = `${git}/green-flow-agentic-building-energy-control`;
 
 export const caseStudies: Record<WorkId, CaseStudy> = {
   estagent: {
+    video: {
+      src: "/portfolio/projects/estagent/estagent-demo.mp4", poster: "/portfolio/projects/estagent/estagent-demo.jpg",
+      width: 1920, height: 1080,
+      caption: "Estagent Studio turns property photos into a floor plan, a guided 3D tour and a space visitors can explore by voice.",
+    },
     achievement: "First runner-up · 2nd of 400 teams at the OpenAI Codex Hackathon, Vietnam edition",
     problem: "Listing photos leave visitors to infer how rooms connect, where the camera stood and what is visible from each viewpoint. Reconstructing and narrating a tour by hand takes another editing pass for every room.",
     approach: "Turn panoramas and an optional floor plan into a draft layout. Let the creator review the geometry and narration before publishing the tour.",
@@ -81,6 +87,11 @@ export const caseStudies: Record<WorkId, CaseStudy> = {
     ],
   },
   "vnpt-meetmate": {
+    video: {
+      src: "/portfolio/projects/minute/stanford-study.mp4", poster: "/portfolio/projects/minute/stanford-study.jpg",
+      width: 1440, height: 900,
+      caption: "A live Minute study session. Follow the Stanford CS231n transcript, then ask the tutor how AlexNet’s first convolution produces a 55 × 55 × 96 output.",
+    },
     achievement: "Second runner-up · Top 3 of 200+ teams at the VNPT AI Hackathon",
     problem: "Meeting conversations, transcripts and company documents live in different places. A useful assistant needs to answer during a call while keeping material scoped to the right meeting and people.",
     approach: "Use a shared workflow before, during and after the meeting. Stream the transcript from VNPT GoMeet and retrieve only sources the participant is allowed to see.",
@@ -163,6 +174,11 @@ export const caseStudies: Record<WorkId, CaseStudy> = {
     ],
   },
   pillars: {
+    video: {
+      src: "/portfolio/projects/pillars/iot-challenge-2026.mp4", poster: "/portfolio/projects/pillars/iot-challenge-2026.jpg",
+      width: 1226, height: 720,
+      caption: "The Edgelectronix team demonstrates the ankle and wrist wearables, medication station and caregiver dashboard for the 2026 IoT Challenge.",
+    },
     achievement: "First runner-up · 2nd of 687 teams at the 2026 FPT Software and Silicon Labs IoT Challenge",
     problem: "Brief motion events between appointments can be hard to reconstruct from memory. A home monitoring prototype needs to capture motion on constrained hardware and make event history available to patients and authorized caregivers.",
     approach: "Combine wrist and ankle IMUs, run compact detectors on the wearable, and route event summaries through a Raspberry Pi station to the caregiver app.",
