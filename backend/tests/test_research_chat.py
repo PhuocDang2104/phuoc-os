@@ -45,6 +45,9 @@ def test_duplicate_equation_is_shown_once():
 
 def test_topic_and_figure_resolution():
     assert research_topics(["JetODE", "Loss bài này?"], "wrist-fall") == ["wrist-fall"]
+    assert research_topics(["Hey Milo, what does Phước research?"], None) == [
+        "depth", "wrist-fall"
+    ]
     assert research_topics(["JetODE", "How does its solver work?"], "wrist-fall") == ["depth"]
     assert research_topics(["JetODE", "Loss của CSoNet?"], "depth") == ["wrist-fall"]
     assert research_topics(["How does this use depth?"], "estagent") == ["estagent"]

@@ -88,6 +88,7 @@ FIGURES = {
 # transcribe backslashes, subscripts and line breaks into JSON on every request.
 EQUATIONS = {
     "depth": {
+        "projection": r"\mathbf P=d\,K^{-1}\begin{bmatrix}u\\v\\1\end{bmatrix}",
         "surface": r"q_i(\xi)=d_i+\mathbf g_i^\top\xi+\tfrac12\xi^\top\mathbf H_i\xi",
         "shift": r"\begin{aligned}"
         r"d'&=d+\mathbf g^\top\delta+\tfrac12\delta^\top\mathbf H\delta\\"
@@ -198,7 +199,7 @@ TOPICS = {
     "scent": r"scent\w*|perfume|nuoc hoa|iot challenge 2025",
     "xlstm": r"xlstm|stock|chung khoan",
     "awards": r"awards?|achievements?|prizes?|giai thuong|thanh tich|olympiad",
-    "workspace": r"nav\.?ai|workspace|draw to navigate|phuoc\.os|milo",
+    "workspace": r"nav\.?ai|workspace|draw to navigate|phuoc\.os",
     "resume": (
         r"cv|resume|school|university|internship\w*|experience|gpa|ielts|truong|"
         r"thuc tap|kinh nghiem|hcmut|mliot"
@@ -236,6 +237,8 @@ def research_topics(questions: list[str], page_source: str | None) -> list[str]:
             return ["wrist-fall"]
         if re.search(RESEARCH, tokens):
             if re.search(r"both|two|2|huong|orientation|interests|hai bai|hai nghien cuu", tokens):
+                return list(DETAILS)
+            if re.search(r"\b(papers|publications|published|cong bo|research)\b", tokens):
                 return list(DETAILS)
             break
         if re.search(r"\b(projects?|du an|langgraph|agents?)\b", tokens):
@@ -299,8 +302,10 @@ def context(topics: list[str], page: str | None, section: str, figures: list[str
             if figures == ["jet_3d"]:
                 parts.append(
                     "Fig S8 is about back-projection only. Each pixel moves along its "
-                    "camera ray to the predicted metric depth. With calibrated intrinsics K, "
-                    "the 3D point is depth times the inverse of K times (u,v,1). "
+                    "camera ray to predicted depth d. K is the camera intrinsic matrix "
+                    "(ma trận nội tại của camera). K inverse maps the homogeneous image "
+                    "coordinates (u,v,1) to a camera ray. Use [[projection]] for the equation. "
+                    f"[[projection]] {EQUATIONS['depth']['projection']}\n"
                     "All four reconstructions use 41,472 points. At pixel (391,62) the "
                     "green star is at measured depth 11.23 m. Medium misses by 1.13 m."
                 )

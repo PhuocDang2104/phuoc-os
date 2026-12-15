@@ -307,7 +307,9 @@ async def chat(payload: ChatRequest, request: Request):
         if is_vietnamese(questions[-1]):
             evidence += (
                 "\nWrite the answer in natural Vietnamese. Keep technical names. "
-                "Use 'phát hiện ngã' for fall detection and 'độ sâu' for depth."
+                "Use 'phát hiện ngã' for fall detection, 'độ sâu' for depth, "
+                "'ma trận nội tại của camera' for camera intrinsics, "
+                "'phép chiếu ngược' for back-projection, and 'hàm mất mát' for loss."
             )
         messages = [{"role": "system", "content": SYSTEM_PROMPT + evidence}] + [
             message.model_dump() for message in payload.messages[-6:]
