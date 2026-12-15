@@ -8,6 +8,8 @@ import {
   useSyncExternalStore,
   type PointerEvent,
 } from "react";
+import dynamic from "next/dynamic";
+import { RotateCcw } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useWorkstation } from "./shell";
 import { Icon } from "./ui/icon";
@@ -15,7 +17,12 @@ import { CatArt } from "./milo/cat-art";
 import { useCatMotion } from "./milo/use-cat-motion";
 import { askMilo, checkMiloConnection, type ChatLine } from "@/lib/milo-chat";
 
-const suggestions = ["What is Phuoc building?", "Tell me about NAV.AI", "How can I contact Phuoc?"];
+const MiloAnswer = dynamic(() => import("./milo/answer"));
+const suggestions = [
+  "What are Phước’s research interests?",
+  "Explain JetODE’s surface equation",
+  "How does the wrist model detect falls?",
+];
 const guideHints = {
   "overview-projects": {
     text: "Drag the projects to browse. Open any slide to read how it was built.",
@@ -122,11 +129,15 @@ export function Companion() {
     return () => controller.abort();
   }, [open]);
   useEffect(() => {
-    transcript.current?.scrollTo({
-      top: transcript.current.scrollHeight,
+    const log = transcript.current;
+    if (!open || !log) return;
+    const question = log.querySelectorAll<HTMLElement>(".milo-message.user");
+    const last = question.item(question.length - 1);
+    log.scrollTo({
+      top: last ? last.offsetTop - 14 : 0,
       behavior: reducedMotion ? "instant" : "smooth",
     });
-  }, [messages, busy, reducedMotion]);
+  }, [open, messages, busy, reducedMotion]);
   useLayoutEffect(() => {
     if (!open) return;
     const element = dialog.current!;
@@ -152,7 +163,7 @@ export function Companion() {
     setMessages(next);
     setBusy(true);
     try {
-      const reply = await askMilo(next);
+      const reply = await askMilo(next, pathname);
       setMessages((current) => [...current, reply]);
       setConnection("ready");
     } catch (error) {
@@ -282,7 +293,9 @@ export function Companion() {
           ref={dialog}
           className="milo-dialog milo-chat"
           aria-label="Milo workspace assistant"
-          onCancel={() => setOpen(false)}
+          onCancel={(event) => {
+            if (event.target === event.currentTarget) setOpen(false);
+          }}
           onClick={(event) => {
             if (event.target === event.currentTarget) setOpen(false);
           }}
@@ -295,6 +308,21 @@ export function Companion() {
               <strong>Milo</strong>
               <span>Phuoc’s portfolio guide</span>
             </div>
+            {!!messages.length && (
+              <button
+                className="icon-button"
+                aria-label="New conversation"
+                title="New conversation"
+                disabled={busy}
+                onClick={() => {
+                  setMessages([]);
+                  setPrompt("");
+                  input.current?.focus();
+                }}
+              >
+                <RotateCcw size={16} />
+              </button>
+            )}
             <button className="icon-button" onClick={() => setOpen(false)} aria-label="Close Milo">
               <Icon name="close" size={18} />
             </button>
@@ -316,16 +344,25 @@ export function Companion() {
           >
             {messages.length === 0 && (
               <div className="milo-welcome">
-                <span className="milo-welcome-kicker">A little curiosity goes a long way</span>
+                <span className="milo-welcome-kicker">RESEARCH & PROJECTS</span>
                 <h2>
                   What would you
                   <br />
                   like to explore?
                 </h2>
                 <p>
-                  I can help you discover Phuoc’s projects, research and the ideas behind this
-                  workspace.
+                  Ask about Phước’s work. I can walk you through a method, explain a formula
+                  or show you a figure from a paper.
                 </p>
+              </div>
+            )}
+            {messages.length === 0 && (
+              <div className="milo-prompts" aria-label="Suggested questions">
+                {suggestions.map((suggestion) => (
+                  <button key={suggestion} onClick={() => send(suggestion)}>
+                    {suggestion} <Icon name="external" size={14} />
+                  </button>
+                ))}
               </div>
             )}
             {messages.map((line, index) => (
@@ -334,7 +371,18 @@ export function Companion() {
                 className={`milo-message ${line.role}${line.error ? " is-error" : ""}`}
               >
                 <span>{line.role === "user" ? "you" : line.error ? "connection" : "milo"}</span>
-                <p>{line.content}</p>
+                {line.role === "assistant" && !line.error ? (
+                  <>
+                    {line.fallback && (
+                      <small className="milo-fallback">
+                        Live chat is busy. Showing a summary from the portfolio.
+                      </small>
+                    )}
+                    <MiloAnswer content={line.content} figures={line.figures} />
+                  </>
+                ) : (
+                  <p>{line.content}</p>
+                )}
                 {!!line.sources?.length && (
                   <ul className="milo-sources" aria-label="Portfolio sources">
                     {line.sources.map((source) => (
@@ -359,15 +407,6 @@ export function Companion() {
               </div>
             )}
           </div>
-          {messages.length === 0 && (
-            <div className="milo-prompts" aria-label="Suggested questions">
-              {suggestions.map((suggestion) => (
-                <button key={suggestion} onClick={() => send(suggestion)}>
-                  {suggestion} <Icon name="external" size={14} />
-                </button>
-              ))}
-            </div>
-          )}
           <div className="milo-chat-links">
             <button onClick={() => navigate(() => router.push("/work"))}>Work ↗</button>
             <button onClick={() => navigate(() => router.push("/research"))}>Research ↗</button>
@@ -399,7 +438,7 @@ export function Companion() {
             </button>
           </form>
           <div className="milo-chat-note mono">
-            Built with curiosity. Grounded in Phuoc’s portfolio.
+            Check the linked sources for details.
           </div>
         </dialog>
       )}

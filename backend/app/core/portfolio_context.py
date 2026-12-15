@@ -15,7 +15,9 @@ SOURCES = {
         "Profile & contact",
         "/",
         "Dang Nhu Phuoc is an AI & Embedded Engineer based in Ho Chi Minh City, Vietnam. "
-        "Focus: Edge AI, computer vision and embedded systems. Open to opportunities. "
+        "Research focus: efficient perception on edge hardware. His two research studies "
+        "recover 3D geometry from sparse sensing and infer falls from wrist motion. "
+        "He also builds AI agents and embedded systems. Open to opportunities. "
         "Public email: phuoc.dang2104@gmail.com. "
         "GitHub account: PhuocDang2104. LinkedIn profile: dangnhuphuoc.",
     ),
@@ -38,19 +40,26 @@ SOURCES = {
         "artifacts. The recorded run used 3 real panoramas, identified 18 fixtures and "
         "produced 4 narration clips totaling 50.85 seconds. The Seoul GLB shrank from "
         "115.27 MB to 30.73 MB (73.3%) with 1,686,672 triangles preserved. "
-        "Second place at the OpenAI/Sea Codex Hackathon Vietnam edition.",
+        "Second place at the OpenAI/Sea Codex Hackathon Vietnam edition. "
+        "A later Vision demo compares RGB, relative RT-MonoDepth-S depth and SegFormer-B0 "
+        "semantic masks at eight Seoul camera positions. It leaves the GLB unchanged. "
+        "The living room example (tour_vision) labels wall 50.4%, window 12.7%, sofa 11%. "
+        "Depth Anything, segmentation and 3D Gaussian Splatting were separate prototypes.",
     ),
     "pillars": Source(
         "PILLARS",
         "/work/pillars",
         "PILLARS is a Parkinson’s AIoT project, first runner-up among 687 teams at "
         "FPT Software / Silicon Labs IoT Challenge 2026. The sensing pipeline uses "
-        "2.18 million sensor samples with subject-independent evaluation. LightGBM "
+        "2.18 million time steps with subject-independent evaluation. Wrist and ankle "
+        "IMUs at 25 Hz use windows of 2.56 s with 0.64 s stride. LightGBM "
         "and TreeSHAP reduce 1,122 features to 256. The freezing-of-gait model "
         "(FoG) is a 30K-parameter DS-TCN with 293K MACs; FoG evaluation achieved "
-        "97.15% PR-AUC and 90.49% F1. Fall direction and voice are separate model "
-        "paths. INT8 deployment on Silicon Labs MCUs reduced model storage by "
-        "58.63% and inference latency by 18.89%. Portfolio results are research "
+        "97.15% PR-AUC and 90.49% F1. Ten windows and dilations 1,2,4. Four-class fall "
+        "macro-F1 87.46%. Separate TENet12 audio model (help/good/cough/unknown). "
+        "INT8 storage down 58.63% vs FP32, accelerator offload on EFR32xG26 reduced "
+        "latency by 18.89% vs INT8 CPU. BLE to Raspberry Pi, permission-scoped "
+        "LangGraph reports for patients and caregivers. Portfolio results are research "
         "and competition evidence, not clinical claims.",
     ),
     "minute": Source(
@@ -58,7 +67,9 @@ SOURCES = {
         "/work/vnpt-meetmate",
         "Minute is an agentic RAG workspace for meetings in BFSI. It integrates "
         "VNPT GoMeet ASR, event-driven REST/WebSockets, FastAPI, PostgreSQL with "
-        "pgvector, Docker and private VNPT Cloud deployment. Phuoc led the team. "
+        "pgvector, Docker and private VNPT Cloud deployment. LangGraph handles pre-meeting "
+        "ingestion, live cited Q&A with document and meeting permissions, then versioned "
+        "minutes. GoMeet streams 16 kHz mono PCM. Phuoc led the team. "
         "Top 3 among 200+ teams at VNPT AI Hackathon 2025.",
     ),
     "scent": Source(
@@ -66,29 +77,63 @@ SOURCES = {
         "/work/fpt-iot",
         "S.C.E.N.T. is an Edge AIoT project for perfume recommendations, inventory "
         "and bottle drop/breakage detection. The team collected over 5,000 interactions "
-        "across 50+ SKUs. spaCy NER supports recommendations. The case study describes "
-        "embedding-based ranking and a separate audio classifier. The system uses "
-        "Silicon Labs devices and a Raspberry Pi Linux gateway. First runner-up "
+        "across 50+ SKUs. spaCy NER (92.38% entity F1), contrastive MLP (260 inputs, "
+        "64-dimensional embeddings), cosine ranking on EFR32xG24 in INT8. Separate "
+        "spectrogram CNN on xG26, ~4,500 drop clips plus background sounds. Raspberry Pi "
+        "Linux gateway runs Flask, Redis and Thread. First runner-up "
         "among 140 teams at the 2025 FPT IoT Challenge.",
     ),
     "wrist-fall": Source(
         "Wrist-based fall detection paper",
         "/research/wrist-fall",
-        "Explainable wrist-based detection and three-direction recognition on BITS "
-        "and WEDA, accepted for CSoNet 2026 / Springer LNCS. Subject-disjoint "
-        "evaluation on 10 outer folds. Integrated Gradients, Gradient × Input and "
+        "Explainable Compact Neural Network for Wrist-Based Fall Detection and Direction "
+        "Recognition Using XAI-Guided Feature Pruning. Dang Nhu Phuoc (first author) "
+        "and Loi Nguyen Khanh, accepted at CSoNet 2026 / Springer LNCS. BITS and WEDA "
+        "wrist IMU, 5,008 four-second windows. Five subject-disjoint folds per dataset. "
+        "Integrated Gradients, Gradient × Input and "
         "Permutation Loss Delta select 256 from 561 IMU features. The two-head MLP "
-        "has 6,653 parameters. The supplied paper PDF is linked on the project page. "
+        "has 6,653 parameters. 95.89% mean fall recall. Gated three-direction macro-F1 "
+        "rose from 0.7669 to 0.8179. PDF linked on the research page. "
         "The FoG metrics from PILLARS do not describe this paper.",
     ),
     "depth": Source(
         "JetODE · Depth completion",
         "/research/depth-completion",
-        "Research manuscript on dense metric depth completion from RGB and sparse LiDAR. "
-        "JetODE evolves second-order surface jets on a stride-four grid with four neural field "
+        "JetODE: Efficient Depth Completion via Surface Jet Evolution. First author Dang "
+        "Nhu Phuoc, research manuscript, no confirmed acceptance or publication. PyTorch, "
+        "EfficientViT and a neural ODE turn RGB and sparse LiDAR into dense metric depth. "
+        "Second-order surface jets evolve on a stride-four grid with four neural field "
         "evaluations. JetODE-Small achieves 776.60 mm RMSE on KITTI validation and 46.45 ms "
         "median GPU-to-GPU latency at batch one on a Jetson Orin NX using mixed-precision "
-        "TensorRT with CUDA Graphs.",
+        "TensorRT with CUDA Graphs. JetODE-Medium: 733.18 mm KITTI test RMSE. "
+        "No paper download is linked. The article includes an interactive pipeline link.",
+    ),
+    "greenflow": Source(
+        "GreenFlow",
+        "/work/greenflow",
+        "Digital twin for HVAC control, LightGBM forecasts, LangGraph approval and "
+        "EnergyPlus simulation. Over 61 simulated days, energy use fell 8.82% and peak "
+        "demand 8.88%. Top 30 of 500 at the Asian Hackathon for Green Future 2026.",
+    ),
+    "aiming": Source(
+        "AIMING",
+        "/work/aiming",
+        "Fruit inspection using RGB MobileNetV3 with four heads and separate near-infrared "
+        "MLP. Fruit recognition 91%, ripeness 88%, external defect accuracy 85%. "
+        "Keras to ONNX to OpenVINO, up to 3x inference speedup on Intel.",
+    ),
+    "savina": Source(
+        "SAVINA",
+        "/work/savina",
+        "HumanLog 2025 humanitarian logistics. RFID inventory, ESP32-CAM and drone "
+        "video with YOLO alerts for restricted zones. MQTT dashboard and K-means pilot.",
+    ),
+    "xlstm": Source(
+        "xLSTM ranking",
+        "/work/xlstm-ranking",
+        "HCMUT stock ranking course project. Chronological splits for five-session "
+        "Vietnamese stock selection. Hybrid xLSTM mean daily Pearson IC 0.0904 and "
+        "rank IC 0.0852 across 29,535 held-out stock-date rows.",
     ),
     "awards": Source(
         "Awards archive",
@@ -109,7 +154,3 @@ SOURCES = {
         "to open portfolio sections. Use the command palette to find Draw to navigate.",
     ),
 }
-
-PORTFOLIO_CONTEXT = "\n".join(
-    f"[{source_id}] {source.facts}" for source_id, source in SOURCES.items()
-)

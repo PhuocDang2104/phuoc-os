@@ -1,9 +1,12 @@
 type ChatSource = { label: string; href: string };
+export type MiloFigure = { label: string; caption: string; src: string };
 export type ChatLine = {
   role: "user" | "assistant";
   content: string;
   error?: boolean;
   sources?: ChatSource[];
+  figures?: MiloFigure[];
+  fallback?: boolean;
 };
 
 const configured = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
@@ -21,18 +24,23 @@ export async function checkMiloConnection(signal?: AbortSignal): Promise<boolean
   }
 }
 
-export async function askMilo(messages: ChatLine[]): Promise<ChatLine> {
+export async function askMilo(messages: ChatLine[], path: string): Promise<ChatLine> {
   if (!base) throw new Error("Add NEXT_PUBLIC_API_URL to connect Milo to the backend.");
+  const active = Array.from(document.querySelectorAll("article section[id]"))
+    .filter((element) => element.getBoundingClientRect().top <= window.innerHeight * 0.4)
+    .at(-1);
   let response: Response;
   try {
     response = await fetch(`${base}/ai/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        path,
+        section: active?.id,
         messages: messages
           .filter((message) => !message.error)
           .slice(-12)
-          .map(({ role, content }) => ({ role, content })),
+          .map(({ role, content }) => ({ role, content: content.slice(0, 1800) })),
       }),
     });
   } catch {
@@ -43,7 +51,7 @@ export async function askMilo(messages: ChatLine[]): Promise<ChatLine> {
   if (response.status === 429)
     throw new Error("Milo is taking a short break. Please try again soon.");
   if (!response.ok) throw new Error("Milo could not answer just now. Please try again.");
-  const data = (await response.json()) as { reply?: unknown; sources?: unknown };
+  const data = (await response.json()) as { reply?: unknown; sources?: unknown; figures?: unknown; fallback?: boolean };
   if (typeof data.reply !== "string" || !data.reply.trim())
     throw new Error("Milo received an empty answer. Please try again.");
   const sources = Array.isArray(data.sources)
@@ -56,5 +64,16 @@ export async function askMilo(messages: ChatLine[]): Promise<ChatLine> {
         )
         .slice(0, 3)
     : [];
-  return { role: "assistant", content: data.reply.trim(), sources };
+  const figures = Array.isArray(data.figures)
+    ? data.figures
+        .filter(
+          (item): item is MiloFigure =>
+            typeof item?.label === "string" &&
+            typeof item.caption === "string" &&
+            typeof item.src === "string" &&
+            /^\/portfolio\/(?:research|projects)\/(?:[\w-]+\/)*[\w-]+\.(?:webp|png|jpg)$/.test(item.src),
+        )
+        .slice(0, 2)
+    : [];
+  return { role: "assistant", content: data.reply.trim(), sources, figures, fallback: data.fallback };
 }
