@@ -145,41 +145,114 @@
   overflow: clip;
   position: relative;
 }
-.ov-flow {
-  position: sticky;
-  height: 0;
-  top: 0;
-  z-index: -1;
+.ov-flow-page {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.56;
   pointer-events: none;
+  mask-image: linear-gradient(90deg, black, transparent 22%, transparent 78%, black);
 }
-.ov-flow canvas {
+.ov-flow-page canvas {
   display: block;
   width: 100%;
   height: 100lvh;
   mask-image: linear-gradient(transparent, black 12%, black 85%, transparent);
 }
-.home-portal .ov-flow {
-  position: absolute;
-  inset: 0;
-  height: auto;
-  opacity: var(--intro-opacity, 1);
-}
-.home-portal .ov-flow canvas { height: 100%; }
-:root[data-theme="light"] .ov-flow canvas {
+:root[data-theme="light"] .ov-flow-page canvas {
   filter: brightness(0.7);
   opacity: 0.64;
 }
-.ov-flow-page {
-  position: fixed;
-  inset: 0;
-  height: auto;
-  z-index: 1;
-  opacity: 0.56;
-  mask-image: linear-gradient(90deg, black, transparent 22%, transparent 78%, black);
-}
 .os-shell:has(.editorial-light) .ov-flow-page canvas { filter: brightness(0.58); }
 @media (prefers-reduced-motion: reduce) {
-  .ov-flow { display: none; }
+  .ov-flow-page { display: none; }
+}
+
+/* Each chapter carries two cropped banks of ink; the center stays clear. */
+.ov-about, .ov-journey, .ov-affiliations { position: relative; }
+.ink-mist {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  --ink-strength: 0.34;
+}
+:is(.ov-about, .ov-journey) > .ink-mist {
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+}
+.ink-mist > span {
+  position: absolute;
+  width: 52%;
+  height: min(85svh, 780px);
+  left: -5%;
+  top: 0;
+  opacity: var(--ink-strength);
+  mask-image: radial-gradient(ellipse 100% 51% at 8% 50%, #000 0%, #0008 48%, transparent 95%);
+  transform: translate3d(var(--ink-x, 0px), var(--ink-y, 0px), 0);
+  transition: transform 720ms cubic-bezier(.22,.61,.36,1);
+}
+.ink-mist > span + span {
+  inset: auto -5% 0 auto;
+  mask-image: radial-gradient(ellipse 98% 51% at 92% 50%, #000 0%, #0009 48%, transparent 95%);
+  transform: translate3d(var(--ink-x, 0px), calc(-1 * var(--ink-y, 0px)), 0);
+}
+.ink-mist > span::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background: url("/portfolio/ink.webp") left center / max(182%, 75svh) 100% no-repeat;
+  animation: ink-drift 17s ease-in-out -5s alternate infinite paused;
+}
+.ink-mist > span + span::before {
+  background-position: right center;
+  animation-duration: 21s;
+  animation-delay: -16s;
+}
+.ink-mist[data-active] > span::before {
+  animation-play-state: running;
+}
+.home-portal .ink-mist {
+  --ink-strength: 0.52;
+  opacity: var(--intro-opacity, 1);
+}
+.home-portal .ink-mist > span { height: 100%; width: 60%; }
+.ov-affiliations .ink-mist {
+  inset-block: -40svh -27svh;
+}
+.ov-affiliations .ink-mist > span {
+  height: min(70svh, 590px);
+  top: auto;
+  bottom: -13%;
+}
+.ov-affiliations .ink-mist > span + span {
+  bottom: auto;
+  top: 6%;
+}
+.ov-journey .ink-mist > span:first-child { top: 28%; }
+.ov-journey .ink-mist > span:last-child { bottom: 7%; }
+:root[data-theme="light"] .ink-mist {
+  --ink-strength: 0.16;
+}
+:root[data-theme="light"] .ink-mist > span::before,
+:root[data-theme="light"] .ov-contact-atmosphere {
+  filter: grayscale(1) invert(1);
+}
+@keyframes ink-drift {
+  from { transform: translate3d(-4%, 4%, 0) skewY(-4deg) scale(1.04, 1.1); }
+  to { transform: translate3d(4%, -4%, 0) skewY(4deg) scale(1.14, 1.03); }
+}
+@media (max-width: 720px) {
+  .ink-mist > span {
+    height: min(64svh, 495px);
+    width: 44%;
+  }
+  .ink-mist > span::before { background-size: max(225%, 55svh) 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-mist > span::before { animation: none; }
 }
 .ov-section {
   width: min(1160px, calc(100% - 112px));
@@ -381,8 +454,100 @@
   transform: rotate(45deg);
 }
 
+.ov-affiliations {
+  padding: clamp(58px, 6.4vw, 116px) 0 clamp(42px, 5vw, 90px);
+}
+.ov-affiliations h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.45vw;
+  margin: 0 auto clamp(38px, 4.6vw, 72px);
+  font-size: clamp(26px, 2.65vw, 42px);
+  font-weight: 420;
+  color: var(--ov-text);
+  letter-spacing: -0.055em;
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.1;
+}
+.ov-affiliations h3::before,
+.ov-affiliations h3::after {
+  content: "";
+  width: min(6vw, 104px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+  opacity: 0.3;
+}
+.ov-affiliations h3::after { transform: scaleX(-1); }
+.ov-marks {
+  overflow: clip;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+.ov-marks-track {
+  display: flex;
+  width: max-content;
+  animation: marks-lap var(--lap, 44s) linear infinite paused;
+}
+.ov-marks ul {
+  --gap: clamp(55px, 7.5vw, 154px);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex: none;
+  list-style: none;
+  gap: var(--gap);
+  padding: 6px calc(var(--gap) * 0.5);
+  margin: 0;
+  min-width: 100vw;
+}
+.ov-marks a {
+  display: grid;
+  place-items: center;
+  height: 70px;
+  opacity: 0.88;
+  transition: opacity 200ms, transform 300ms;
+}
+.ov-marks img {
+  object-fit: contain;
+  max-width: none;
+  filter: brightness(0) invert(1);
+}
+.ov-marks .ov-knockout { filter: url(#mark-ink); }
+:root[data-theme="light"] .ov-marks img { filter: brightness(0); }
+:root[data-theme="light"] .ov-marks .ov-knockout { filter: url(#mark-ink) invert(1); }
+.ov-marks a:is(:hover,:focus-visible) { transform: translateY(-3px); opacity: 1; }
+.ov-marks[data-running] .ov-marks-track { animation-play-state: running; }
+@media (hover: hover) {
+  .ov-marks:hover .ov-marks-track { animation-play-state: paused; }
+}
+@keyframes marks-lap { to { transform: translate3d(-50%, 0, 0); } }
+@media (max-width: 720px) {
+  .ov-affiliations h3 { max-width: 300px; }
+  .ov-affiliations h3::before, .ov-affiliations h3::after { display: none; }
+  .ov-marks a { height: 56px; }
+  .ov-marks img { zoom: 0.81; }
+}
+:is(.reduce-motion, .os-shell:not([data-hydrated="true"])) .ov-marks-track,
+.ov-marks:has(:focus-visible) .ov-marks-track {
+  animation: none;
+  width: 100%;
+}
+:is(.reduce-motion, .os-shell:not([data-hydrated="true"])) .ov-marks ul,
+.ov-marks:has(:focus-visible) ul {
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 24px 44px;
+  padding-inline: 7vw;
+  justify-content: center;
+}
+:is(.reduce-motion, .os-shell:not([data-hydrated="true"])) .ov-marks ul[aria-hidden],
+.ov-marks:has(:focus-visible) ul[aria-hidden] {
+  display: none;
+}
 .ov-journey {
-  padding-top: clamp(120px, 13vw, 190px);
+  padding-top: clamp(62px, 7vw, 110px);
   padding-bottom: 110px;
 }
 .ov-journey-layout {
@@ -891,7 +1056,7 @@
 
 .ov-projects {
   padding: clamp(56px, 6vw, 105px) 0 26px;
-  background: radial-gradient(ellipse at 57% 58%, #1b191fc2, transparent 75%);
+  background: radial-gradient(ellipse 68% 48% at 55% 51%, #1b191fc2, transparent);
 }
 .ov-project-heading,
 .ov-museum-heading {
@@ -1389,8 +1554,22 @@
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(ellipse 80% 48% at 50% 0%, #100e15 0%, transparent 82%), #040405;
+  background: url("/portfolio/ink.webp") center / 100% 100% no-repeat;
+  mask-image: linear-gradient(transparent, #000 31%, #000 68%, transparent 98%);
+  opacity: 0.43;
 }
+.ov-contact-atmosphere canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.ov-contact-atmosphere:has(canvas[data-ready]) {
+  opacity: 0.95;
+  transition: opacity 0.6s ease;
+}
+.ov-contact-atmosphere canvas[data-ready] { opacity: 1; }
 .ov-contact::before {
   content: "";
   position: absolute;
@@ -1398,58 +1577,6 @@
   height: clamp(44px, 9vh, 96px);
   background: linear-gradient(to bottom, var(--contact-top-fade, #000) 0%, transparent 100%);
   pointer-events: none;
-}
-.ov-contact-flow {
-  position: absolute;
-  inset: 0 -18% auto;
-  height: 75%;
-  mask-image: linear-gradient(transparent, #000 24% 76%, transparent);
-  background:
-    radial-gradient(ellipse 40% 53% at 18% 40%, #9665bd45, transparent 88%),
-    radial-gradient(ellipse 40% 57% at 82% 54%, #78508f3d, transparent 86%),
-    radial-gradient(ellipse 37% 40% at 52% 48%, #46547826, transparent 90%);
-  animation: contact-flow 7.5s linear infinite paused;
-}
-.ov-contact-flow-secondary {
-  background:
-    radial-gradient(ellipse 34% 43% at 70% 42%, #45598625, transparent 90%),
-    radial-gradient(ellipse 39% 53% at 26% 58%, #8054ad3a, transparent 89%);
-  animation-delay: -3.75s;
-}
-.ov-contact[data-contact-visible="true"] .ov-contact-flow {
-  animation-play-state: running;
-}
-@keyframes contact-flow {
-  from {
-    transform: translate3d(-15%, -75%, 0) rotate(-8deg) scale(0.94);
-    opacity: 0;
-  }
-  25%,
-  72% {
-    opacity: 1;
-  }
-  50% {
-    transform: translate3d(9%, 24%, 0) rotate(7deg) scale(1.12);
-  }
-  to {
-    transform: translate3d(-3%, 133%, 0) rotate(-5deg) scale(1.02);
-    opacity: 0;
-  }
-}
-.ov-contact-pointer {
-  position: absolute;
-  inset: 0;
-  mask-image: radial-gradient(ellipse closest-side, #000 54%, transparent);
-  background: radial-gradient(
-    ellipse min(440px, 58vw) min(310px, 45vh) at center,
-    #9e72c932,
-    transparent 90%
-  );
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-.ov-contact[data-pointer-light] .ov-contact-pointer {
-  opacity: 1;
 }
 .ov-contact-content {
   position: relative;
@@ -1689,7 +1816,7 @@
   color: var(--ov-accent);
 }
 :root[data-theme="light"] .ov-projects {
-  background: #fff;
+  background: transparent;
 }
 :root[data-theme="light"] .ov-carousel-controls button {
   color: #51485e;
@@ -1736,7 +1863,7 @@
   background: #fff;
 }
 :root[data-theme="light"] .ov-contact-atmosphere {
-  background: #fff;
+  opacity: 0.24;
 }
 :root[data-theme="light"] .ov-contact h2 > span {
   background-image: linear-gradient(105deg, #4f297e, #725196 65%, #604084);

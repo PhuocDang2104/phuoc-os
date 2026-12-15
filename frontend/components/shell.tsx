@@ -381,7 +381,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
         {children}
-        {pathname !== "/" && !reducedMotion && <ScrollFlow key={pathname} page />}
+        {pathname !== "/" && !reducedMotion && <ScrollFlow key={pathname} />}
         <div ref={aperture} className="route-aperture" aria-hidden="true" />
         {windows.some((item) => item.id === "draw" && !item.minimized) && (
           <div className="global-window-layer">

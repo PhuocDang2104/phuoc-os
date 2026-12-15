@@ -15,7 +15,8 @@ import { useCertificateRotation } from "../ui/use-certificate-rotation";
 import { AchievementSparkles } from "./achievement-sparkles";
 import { JourneyPhoto } from "./journey-photo";
 import { MuseumCurtain } from "./museum-curtain";
-import { ScrollFlow } from "./scroll-flow";
+import { Affiliations } from "./affiliations";
+import { InkMist } from "./ink";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
@@ -259,8 +260,8 @@ export function PortfolioOverview() {
 
   return (
     <div className="portfolio-overview" ref={root}>
-      {!reducedMotion && <ScrollFlow />}
       <section className="ov-about ov-section" id="overview-about" aria-labelledby="ov-about-title">
+        <InkMist />
         <div className="ov-section-top ov-reveal">
           <span className="ov-kicker">01 / THE PERSON BEHIND THE WORK</span>
           <span className="ov-section-coordinate">ABOUT.MD</span>
@@ -342,12 +343,14 @@ export function PortfolioOverview() {
       </section>
 
       <ProjectCarousel />
+      <Affiliations />
 
       <section
         className="ov-journey ov-section"
         id="overview-journey"
         aria-labelledby="ov-journey-title"
       >
+        <InkMist />
         <div className="ov-section-top ov-reveal">
           <span className="ov-kicker">Experience journey</span>
         </div>

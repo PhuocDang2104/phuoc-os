@@ -14,7 +14,7 @@ const clamp = (v: number, low: number, high: number) => Math.min(high, Math.max(
 
 // A pair of counter-rotating vortices bends the ink around each scroll impulse.
 // Work in a small, aspect-correct field. The browser interpolates the soft density.
-function paint(image: ImageData, wake: Wake[], phase: number, page: boolean) {
+function paint(image: ImageData, wake: Wake[], phase: number) {
   const { width, height, data } = image;
   const aspect = width / height;
   const radius = Math.min(0.34, aspect * 0.48);
@@ -42,8 +42,7 @@ function paint(image: ImageData, wake: Wake[], phase: number, page: boolean) {
       const fold = line + 0.12 * Math.sin(7 * x + 5 * line - 0.7 * phase);
       const silk = 0.46 * Math.exp(-19 * line * line) + 0.28 * Math.exp(-172 * fold * fold)
         + 0.26 * Math.exp(-1850 * line * line);
-      const density = (page ? 0 : (0.036 + 0.09 * edge * edge) * silk)
-        + glow * ((page ? 0.16 : 0.084) + 0.18 * silk + 0.057 * Math.sin(25 * fold + 2.5 * curl));
+      const density = glow * (0.16 + 0.18 * silk + 0.057 * Math.sin(25 * fold + 2.5 * curl));
       data[pixel++] = 171;
       data[pixel++] = 161;
       data[pixel++] = 197;
@@ -52,15 +51,13 @@ function paint(image: ImageData, wake: Wake[], phase: number, page: boolean) {
   }
 }
 
-export function ScrollFlow({ intro = false, page = false }: { intro?: boolean; page?: boolean }) {
+export function ScrollFlow() {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const surface = canvas.current!;
     const ctx = surface.getContext("2d");
     if (!ctx) return;
-    const region = surface.closest<HTMLElement>(page ? ".os-shell" : intro ? ".home-hero-track" : ".portfolio-overview")!;
-    const end = region.querySelector(".ov-achievements");
     const wake: Wake[] = [];
     let image: ImageData;
     let frame = 0;
@@ -79,12 +76,6 @@ export function ScrollFlow({ intro = false, page = false }: { intro?: boolean; p
       const rect = surface.getBoundingClientRect();
       const delta = scrollY - lastY;
       lastY = scrollY;
-      if (rect.top > innerHeight || rect.bottom < 0 || (end && end.getBoundingClientRect().top <= 0)) return;
-      if (intro && region.dataset.scrollReady === "true") {
-        const bounds = region.getBoundingClientRect();
-        if (-bounds.top < (bounds.height - rect.height) * 0.4) return;
-      }
-
       const width = clamp(Math.round(rect.width / 7), 84, 224);
       const height = clamp(Math.round(rect.height / 7), 64, 170);
       if (!image || width !== image.width || height !== image.height) {
@@ -104,7 +95,7 @@ export function ScrollFlow({ intro = false, page = false }: { intro?: boolean; p
       }
       if (delta) {
         const u = clamp((point.x - rect.left) / rect.width, 0.04, 0.96);
-        const x = page ? (u < 0.5 ? 0.055 : 0.945) : u;
+        const x = u < 0.5 ? 0.055 : 0.945;
         const y = clamp((point.y - rect.top) / rect.height, 0.12, 0.88);
         const last = wake[0];
         if (!last || last.age > 0.26 || Math.abs(x - last.x) + Math.abs(y - last.y) > 0.17) {
@@ -114,11 +105,11 @@ export function ScrollFlow({ intro = false, page = false }: { intro?: boolean; p
         const amount = Math.sign(delta) * Math.min(0.32, Math.abs(delta) / 330);
         wake[0].force = clamp(wake[0].force + amount, -0.55, 0.55);
       }
-      if (page && !wake.length) {
+      if (!wake.length) {
         ctx.clearRect(0, 0, width, height);
         return;
       }
-      paint(image, wake, 0.7 + scrollY / innerHeight * 0.27, page);
+      paint(image, wake, 0.7 + scrollY / innerHeight * 0.27);
       ctx.putImageData(image, 0, 0);
       if (wake.length) schedule();
     };
@@ -140,7 +131,7 @@ export function ScrollFlow({ intro = false, page = false }: { intro?: boolean; p
       window.removeEventListener("scroll", schedule);
       document.removeEventListener("visibilitychange", schedule);
     };
-  }, [intro, page]);
+  }, []);
 
-  return <div className={page ? "ov-flow ov-flow-page" : "ov-flow"} aria-hidden="true"><canvas ref={canvas} /></div>;
+  return <div className="ov-flow-page" aria-hidden="true"><canvas ref={canvas} /></div>;
 }
