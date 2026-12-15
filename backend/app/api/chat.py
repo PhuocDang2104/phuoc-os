@@ -21,6 +21,7 @@ from app.core.research import (
     is_vietnamese,
     normalize,
     orientation,
+    projection_note,
     research_summary,
     research_topics,
 )
@@ -302,6 +303,14 @@ async def chat(payload: ChatRequest, request: Request):
         answer = overview(questions[-1])
         topics = list(DETAILS)
         figures_available = answer.figure_ids
+    elif figures_available == ["jet_3d"] and re.search(
+        r"projection|chieu|3d", normalize(questions[-1])
+    ) and not re.search(r"compar|so sanh|why|tai sao|code", normalize(questions[-1])):
+        answer = ModelReply(
+            reply=projection_note(is_vietnamese(questions[-1])),
+            source_ids=["depth"],
+            figure_ids=figures_available,
+        )
     else:
         evidence = context(topics, page, payload.section, figures_available)
         if is_vietnamese(questions[-1]):

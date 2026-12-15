@@ -37,6 +37,16 @@ def test_research_orientation(client, question, intro):
     assert [f["source"] for f in result["figures"]] == ["depth", "wrist-fall"]
 
 
+def test_projection_uses_inverse_intrinsics_and_correct_illustration(client):
+    result = client.post(
+        "/ai/chat",
+        json={"messages": [{"role": "user", "content": "Giải thích phép chiếu 3D ở Fig S8"}]},
+    ).json()
+    assert EQUATIONS["depth"]["projection"] in result["reply"]
+    assert "ma trận nội tại" in result["reply"]
+    assert result["figures"][0]["src"] == FIGURES["jet_3d"].src
+
+
 def test_duplicate_equation_is_shown_once():
     tex = r"$$\mathcal L = \mathcal L_{\text{fall}} + 1.25\,\mathcal L_{\text{dir}}$$"
     result = format_reply(tex + "\n[[multitask]]", EQUATIONS["wrist-fall"])

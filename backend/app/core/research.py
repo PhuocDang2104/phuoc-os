@@ -343,6 +343,35 @@ def orientation(question: str) -> bool:
     )
 
 
+def projection_note(vietnamese: bool) -> str:
+    """Keep the forward and inverse mappings explicit in the Fig. S8 explanation."""
+    if vietnamese:
+        return (
+            "**Fig. S8 · Từ pixel đến điểm 3D**\n\n"
+            "Phép chiếu ngược đặt mỗi pixel $(u,v)$ lên một tia xuất phát từ camera. "
+            "Độ sâu dự đoán $d$ xác định vị trí của điểm trên tia đó.\n\n[[projection]]\n\n"
+            "- $K$ là **ma trận nội tại của camera**. Phép chiếu từ hệ tọa độ camera "
+            "lên ảnh dùng $K$.\n"
+            "- $K^{-1}$ biến tọa độ ảnh thuần nhất thành hướng tia có thành phần $z=1$. "
+            "Nhân với $d$ cho điểm $\\mathbf P$ trong hệ tọa độ camera.\n\n"
+            "Cả bốn mô hình đều tái dựng **41.472 điểm**. Tại pixel $(391,62)$, "
+            "độ sâu đo được là **11,23 m**. Điểm do JetODE-Medium dự đoán cách "
+            "điểm tham chiếu **1,13 m**."
+        )
+    return (
+        "**Fig. S8 · From a pixel to a 3D point**\n\n"
+        "Back-projection places pixel $(u,v)$ on a ray from the camera. The predicted "
+        "depth $d$ determines where the point lies along that ray.\n\n[[projection]]\n\n"
+        "- $K$ is the **camera intrinsic matrix**, used to project camera coordinates "
+        "onto the image.\n"
+        "- $K^{-1}$ maps the homogeneous pixel coordinates to a ray with $z=1$. "
+        "Multiplying by $d$ gives the point $\\mathbf P$ in camera coordinates.\n\n"
+        "All four reconstructions contain **41,472 points**. At pixel $(391,62)$ the "
+        "measured depth is **11.23 m**. JetODE-Medium’s prediction is **1.13 m** from "
+        "the reference point."
+    )
+
+
 def research_summary(vietnamese: bool) -> str:
     if vietnamese:
         return (
