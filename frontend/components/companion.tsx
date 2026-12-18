@@ -9,7 +9,7 @@ import {
   type PointerEvent,
 } from "react";
 import dynamic from "next/dynamic";
-import { RotateCcw } from "lucide-react";
+import { MessageCircle, RotateCcw } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useWorkstation } from "./shell";
 import { Icon } from "./ui/icon";
@@ -75,7 +75,7 @@ export function Companion() {
   const transcript = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
   const drag = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null);
-  const suppressPet = useRef(false);
+  const suppressClick = useRef(false);
   const gallery = pathname === "/" && windows.some((w) => w.id === "gallery" && !w.minimized);
   const { body, action, speech } = useCatMotion({
     reducedMotion,
@@ -179,7 +179,7 @@ export function Companion() {
   }
   function dragStart(event: PointerEvent<HTMLButtonElement>) {
     if (event.button !== 0 || docked) return;
-    suppressPet.current = false;
+    suppressClick.current = false;
     drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
@@ -188,7 +188,7 @@ export function Companion() {
     if (!start || start.id !== event.pointerId) return;
     if (!start.moved && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6) {
       start.moved = true;
-      suppressPet.current = true;
+      suppressClick.current = true;
       window.dispatchEvent(
         new CustomEvent("milo:drag-start", { detail: { x: start.x, y: start.y } }),
       );
@@ -215,33 +215,28 @@ export function Companion() {
         <span className="milo-shadow" aria-hidden="true" />
         <button
           className="milo-pet"
-          aria-label={docked ? "Open Milo portfolio guide" : "Pet or drag Milo"}
-          aria-haspopup={docked ? "dialog" : undefined}
-          aria-expanded={docked ? open : undefined}
+          aria-label={docked ? "Open Milo portfolio guide" : "Chat with Milo or drag to move"}
+          aria-haspopup="dialog"
+          aria-expanded={open}
           onPointerDown={dragStart}
           onPointerMove={dragMove}
           onPointerUp={dragEnd}
           onPointerCancel={dragEnd}
-          onClick={() => {
-            if (docked) return show();
-            if (suppressPet.current) {
-              suppressPet.current = false;
+          onClick={(event) => {
+            if (suppressClick.current && event.detail) {
+              suppressClick.current = false;
               return;
             }
-            window.dispatchEvent(new Event("milo:pet"));
+            if (!docked) window.dispatchEvent(new Event("milo:pet"));
+            show();
           }}
-          title={docked ? "Ask Milo" : "Click to pet · drag to move"}
+          title={docked ? "Ask Agent" : "Click to chat · drag to move"}
         >
           <span className="milo-orientation">
             <span className="milo-direction">
               <CatArt action={action} />
             </span>
           </span>
-          {docked && (
-            <span className="milo-dock-label" aria-hidden="true">
-              Ask Milo <Icon name="spark" size={15} />
-            </span>
-          )}
         </button>
         {pathname === "/" && docked && guideHint && !open && (
           <aside className="milo-guide-tip" aria-label="Tip from Milo">
@@ -263,7 +258,7 @@ export function Companion() {
             <p>{guideHint.text}</p>
             <div className="milo-guide-tip-actions">
               <button onClick={show}>
-                Ask Milo <Icon name="arrow" size={13} />
+                Ask Agent <Icon name="arrow" size={13} />
               </button>
               <button
                 onClick={() => {
@@ -288,6 +283,16 @@ export function Companion() {
           </button>
         )}
       </div>
+      <button
+        type="button"
+        className="milo-agent"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={show}
+      >
+        <MessageCircle aria-hidden="true" size={18} strokeWidth={2} />
+        Ask Agent
+      </button>
       {open && (
         <dialog
           ref={dialog}

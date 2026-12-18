@@ -3,8 +3,21 @@
 import { useEffect, useRef } from "react";
 import { useWorkstation } from "../shell";
 
-// Use the same pigment field at the edges of each chapter. No canvas or
-// render loop is needed while the visitor reads an article or uses the city.
+const clamp = (x: number) => Math.max(0, Math.min(1, x));
+const ease = (x: number) => x * x * (3 - 2 * x);
+
+// The sticky banner stays at the same viewport position during its reveal.
+// Read its native scroll timeline. Other sections travel through the viewport.
+function flowPosition(field: HTMLElement, track: HTMLElement | null) {
+  if (track?.dataset.scrollReady === "true") {
+    return ease(clamp((Number(track.dataset.progress ?? 0) - 0.44) / 0.48));
+  }
+  const box = field.getBoundingClientRect();
+  return ease(clamp((innerHeight - box.top) / (innerHeight + box.height)));
+}
+
+// Reading sections only need compositor translations. Move the two banks in the
+// same direction and let their separate travel distances give a sense of depth.
 export function InkMist() {
   const root = useRef<HTMLDivElement>(null);
   const { reducedMotion } = useWorkstation();
@@ -12,32 +25,25 @@ export function InkMist() {
   useEffect(() => {
     if (reducedMotion) return;
     const field = root.current!;
-    const follow = (event: PointerEvent) => {
-      if (event.pointerType === "mouse") {
-        field.style.setProperty("--ink-x", `${(event.clientX / innerWidth - 0.5) * 30}px`);
-      }
-    };
     const drift = () => {
-      const bounds = field.getBoundingClientRect();
-      const progress = (innerHeight - bounds.top) / (innerHeight + bounds.height);
-      field.style.setProperty("--ink-y", `${(progress - 0.5) * 115}px`);
+      const progress = flowPosition(field, null);
+      field.style.setProperty("--ink-y", `${(progress - 0.5) * Math.min(innerHeight * 0.18, 145)}px`);
     };
     const observer = new IntersectionObserver(([entry]) => {
       field.toggleAttribute("data-active", entry.isIntersecting);
       if (entry.isIntersecting) {
         drift();
         window.addEventListener("scroll", drift, { passive: true });
-        window.addEventListener("pointermove", follow, { passive: true });
+        window.addEventListener("resize", drift);
       } else {
         window.removeEventListener("scroll", drift);
-        window.removeEventListener("pointermove", follow);
+        window.removeEventListener("resize", drift);
       }
     }, { rootMargin: "60px 0px" });
     observer.observe(field);
     return () => {
       window.removeEventListener("scroll", drift);
-      window.removeEventListener("pointermove", follow);
-      field.style.removeProperty("--ink-x");
+      window.removeEventListener("resize", drift);
       observer.disconnect();
       field.removeAttribute("data-active");
       field.style.removeProperty("--ink-y");
@@ -52,50 +58,64 @@ export function InkMist() {
   );
 }
 
-export function ContactInk() {
+export function InkStream({ banner = false }: { banner?: boolean }) {
   const { reducedMotion } = useWorkstation();
   const surface = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     if (reducedMotion) return;
     const canvas = surface.current!;
-    const area = canvas.closest("section")!;
+    const area = canvas.closest<HTMLElement>(banner ? ".home-portal" : ".ov-contact")!;
+    const track = banner ? area.closest<HTMLElement>(".home-hero-track") : null;
     const controller = new AbortController();
     const { signal } = controller;
     let renderer: Awaited<ReturnType<typeof import("./ink-renderer").createInk>> | undefined;
-    let visible = false;
+    let inViewport = false;
     let loading = false;
     let frame = 0;
     let previous = 0;
     let time = 0;
-    let previousScroll = scrollY;
-    let scroll = 0;
+    let position = flowPosition(area, track);
+    let velocity = 0;
+    let target = position;
+    let dirty = true;
+    const invalidate = () => {
+      dirty = true;
+    };
+    const visible = () => inViewport && !document.hidden && !(
+      track?.dataset.scrollReady === "true" && document.documentElement.dataset.heroActive === "true"
+    );
 
     function draw(now: number) {
       frame = 0;
-      if (document.hidden || !visible || !renderer) return;
-      const delta = Math.min((now - previous) / 1000, 0.05);
-      if (delta >= 1 / 32) {
+      if (!visible() || !renderer) return;
+      const delta = Math.min((now - previous) / 1000, 0.064);
+      // Critical damping has no overshoot. Stopping the wheel leaves the water
+      // downstream instead of reversing the displacement as the velocity fades.
+      if (delta >= (Math.abs(target - position) > 0.001 || dirty ? 1 / 65 : 1 / 32)) {
         previous = now;
+        if (dirty || track?.dataset.scrollReady === "true") {
+          dirty = false;
+          target = flowPosition(area, track);
+        }
+        const speed = banner ? 9 : 7;
+        const distance = position - target;
+        const impulse = velocity + speed * distance;
+        const decay = Math.exp(-speed * delta);
+        position = target + (distance + impulse * delta) * decay;
+        velocity = (velocity - speed * impulse * delta) * decay;
         time += delta;
-        scroll *= Math.exp(-3 * delta);
-        const movement = (scrollY - previousScroll) / innerHeight;
-        previousScroll = scrollY;
-        scroll = Math.min(0.6, Math.max(-0.6, scroll + movement));
-        renderer.draw(time, delta, scroll);
+        renderer.draw(time, delta, position, banner);
         if (!canvas.hasAttribute("data-ready")) canvas.dataset.ready = "";
       }
       frame = requestAnimationFrame(draw);
     }
 
-    function sync() {
+    async function sync() {
       cancelAnimationFrame(frame);
-      if (visible && !document.hidden && renderer) frame = requestAnimationFrame(draw);
-    }
-
-    const observer = new IntersectionObserver(async ([entry]) => {
-      visible = entry.isIntersecting;
-      previousScroll = scrollY;
-      if (visible && !loading) {
+      if (!visible()) return;
+      // Keep the city as the only active WebGL scene before the opening.
+      if (!loading) {
+        position = track?.dataset.scrollReady === "true" ? 0 : flowPosition(area, track);
         loading = true;
         try {
           const { createInk } = await import("./ink-renderer");
@@ -110,14 +130,28 @@ export function ContactInk() {
           return;
         }
       }
+      if (visible() && renderer) {
+        previous = performance.now();
+        invalidate();
+        frame = requestAnimationFrame(draw);
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      inViewport = entry.isIntersecting;
       sync();
     });
-    const size = new ResizeObserver(() => renderer?.resize());
+    const size = new ResizeObserver(() => {
+      renderer?.resize();
+      invalidate();
+      if (banner) sync();
+    });
+    window.addEventListener("scroll", invalidate, { passive: true, signal });
+    if (banner) window.addEventListener("phuoc:hero-visibility", sync, { signal });
     observer.observe(area);
     size.observe(canvas);
     document.addEventListener("visibilitychange", sync, { signal });
     canvas.addEventListener("webglcontextlost", () => {
-      visible = false;
+      inViewport = false;
       observer.disconnect();
       cancelAnimationFrame(frame);
       delete canvas.dataset.ready;
@@ -131,10 +165,10 @@ export function ContactInk() {
       renderer?.dispose();
       delete canvas.dataset.ready;
     };
-  }, [reducedMotion]);
+  }, [banner, reducedMotion]);
 
   return (
-    <div className="ov-contact-atmosphere" aria-hidden="true">
+    <div className={banner ? "ov-banner-stream" : "ov-contact-atmosphere"} aria-hidden="true">
       <canvas ref={surface} />
     </div>
   );

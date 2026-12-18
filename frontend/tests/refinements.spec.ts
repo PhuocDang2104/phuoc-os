@@ -17,6 +17,7 @@ test("Milo can be dragged without triggering the pet action", async ({ page }) =
   const dropped = (await cat.boundingBox())!;
   expect(dropped.x).toBeLessThan(start.x - 100);
   await expect(cat).not.toHaveAttribute("data-action", "lie");
+  await expect(page.locator(".milo-dialog")).toHaveCount(0);
 });
 
 test("Journey stays portrait and Milo settles below windows", async ({ page, isMobile }) => {
@@ -199,7 +200,7 @@ test("Overview portrait loads and Awards frames open a rotatable inspector", asy
 });
 
 test("Milo shows an honest offline chat state and keeps direct navigation", async ({ page }) => {
-  await page.route("http://localhost:8000/ai/**", (route) => route.abort());
+  await page.route("**/ai/**", (route) => route.abort());
   await page.goto("/");
   await page.getByRole("button", { name: "Talk to Milo, the workspace companion" }).click();
   const dialog = page.getByRole("dialog", { name: "Milo workspace assistant" });
@@ -214,7 +215,7 @@ test("Milo shows an honest offline chat state and keeps direct navigation", asyn
 
 test("Milo sends a multi-turn chat history to the configured API", async ({ page }) => {
   const requests: Array<{ messages: Array<{ role: string; content: string }> }> = [];
-  await page.route("http://localhost:8000/ai/**", async (route) => {
+  await page.route("**/ai/**", async (route) => {
     const request = route.request();
     const headers = {
       "access-control-allow-origin": "http://localhost:3000",

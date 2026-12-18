@@ -117,7 +117,7 @@ test("Milo enters the actual city, traverses its platforms, and remains draggabl
       { timeout: 12000 },
     )
     .toBeGreaterThan(35);
-  const pet = page.getByRole("button", { name: "Pet or drag Milo" });
+  const pet = page.getByRole("button", { name: "Chat with Milo or drag to move" });
   await expect(pet).toBeVisible();
   await pet.hover();
   const rect = (await pet.boundingBox())!;
@@ -126,6 +126,7 @@ test("Milo enters the actual city, traverses its platforms, and remains draggabl
   await page.mouse.move(650, 400, { steps: 12 });
   await page.mouse.up();
   await expect(cat).toHaveAttribute("data-dragging", "false");
+  await expect(page.locator(".milo-dialog")).toHaveCount(0);
   await page
     .getByRole("button", { name: "Talk to Milo, the workspace companion", exact: true })
     .click();

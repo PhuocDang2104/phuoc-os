@@ -99,29 +99,34 @@ test("NAV.AI stays open and in place across navigation until explicitly closed",
   await expect(popup).toHaveCount(0);
 });
 
-test("Milo reacts to clicks, lies down when petted, and keeps shortcuts separate", async ({
-  page,
-}) => {
+test("Milo opens the assistant from the hero, with focus restored on Escape", async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("**/ai/status", (route) => route.fulfill({
+    headers: { "access-control-allow-origin": "*" }, json: { ready: true },
+  }));
   await page.goto("/");
-  const cat = page.locator(".milo");
-  await expect(cat).toBeVisible();
-  expect((await cat.boundingBox())!.width).toBeGreaterThan(100);
-  await page.mouse.click(page.viewportSize()!.width - 30, 200);
-  await expect(cat).toHaveAttribute("data-action", "hop");
-  await page.waitForTimeout(800);
-  const rect = (await cat.boundingBox())!;
-  await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
-  await page.getByRole("button", { name: "Pet or drag Milo" }).click();
-  await expect(cat).toHaveAttribute("data-action", "lie");
-  await expect(page.getByRole("dialog", { name: "Milo workspace assistant" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Talk to Milo, the workspace companion" }).click();
-  await expect(page.getByRole("textbox", { name: "Ask Milo anything" })).toBeVisible();
-  await page
-    .getByRole("dialog", { name: "Milo workspace assistant" })
-    .getByRole("button", { name: /^NAV\.AI/ })
-    .click();
+  const cat = page.getByRole("button", { name: "Chat with Milo or drag to move" });
+  if (isMobile) {
+    await expect(page.locator(".window-resume .resume-toolbar")).not.toBeInViewport();
+  }
+  await cat.click();
+  const dialog = page.getByRole("dialog", { name: "Milo workspace assistant" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("textbox")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(cat).toBeFocused();
+  const launcher = page.getByRole("button", { name: "Ask Agent", exact: true });
+  await launcher.click();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(launcher).toBeFocused();
+  await page.locator("#overview-contact").scrollIntoViewIfNeeded();
+  await expect(page.locator(".milo")).toHaveAttribute("data-docked", "true");
+  await launcher.click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: /^NAV\.AI/ }).click();
   await expect(page.getByRole("region", { name: "Draw to navigate", exact: true })).toBeVisible();
-  await expect(page.getByRole("dialog", { name: "Milo workspace assistant" })).toHaveCount(0);
+  await expect(dialog).toHaveCount(0);
 });
 
 test("reduced motion stops gallery autoplay and ambient locomotion", async ({ page }) => {

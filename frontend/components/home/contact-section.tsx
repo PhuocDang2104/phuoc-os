@@ -2,7 +2,7 @@
 
 import { ArrowUp, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { profile } from "@/lib/portfolio";
-import { ContactInk } from "./ink";
+import { InkStream } from "./ink";
 
 export function ContactSection() {
   return (
@@ -11,7 +11,7 @@ export function ContactSection() {
       id="overview-contact"
       aria-labelledby="ov-contact-title"
     >
-      <ContactInk />
+      <InkStream />
       <div className="ov-contact-content ov-section">
         <span className="ov-contact-kicker ov-reveal">Get in touch</span>
         <h2 id="ov-contact-title" className="ov-reveal">

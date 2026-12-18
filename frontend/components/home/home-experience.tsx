@@ -5,7 +5,7 @@ import { ArrowDown } from "lucide-react";
 import { Desktop } from "../desktop/desktop";
 import { useWorkstation } from "../shell";
 import { OverviewIntro, PortfolioOverview } from "./portfolio-overview";
-import { InkMist } from "./ink";
+import { InkStream } from "./ink";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 const smooth = (value: number) => value * value * (3 - 2 * value);
@@ -132,7 +132,7 @@ export function HomeExperience() {
       root.style.setProperty("--portal-radius", `${radius.toFixed(2)}px`);
       root.style.setProperty("--desk-scale", String(1 - smooth(progress) * 0.035));
       root.style.setProperty("--desk-lift", `${-smooth(progress) * 22}px`);
-      root.style.setProperty("--intro-opacity", String(smooth(clamp((progress - 0.52) / 0.27))));
+      root.style.setProperty("--intro-opacity", String(smooth(clamp((progress - 0.38) / 0.27))));
       updateIntro(progress);
       root.dataset.progress = progress.toFixed(3);
       workspace.inert = progress > 0.28;
@@ -143,7 +143,7 @@ export function HomeExperience() {
         bridge.focus({ preventScroll: true });
         focusIntro.current = false;
       }
-      publish(progress < 0.28 && bounds.bottom > header, progress < 0.6 && bounds.bottom > header);
+      publish(progress < 0.28 && bounds.bottom > header, progress < 0.57 && bounds.bottom > header);
     };
 
     const schedule = () => {
@@ -202,7 +202,7 @@ export function HomeExperience() {
             </a>
           </div>
           <div className="home-portal" id="overview" ref={portal} tabIndex={-1}>
-            <InkMist />
+            <InkStream banner />
             <div className="home-portal-grid" aria-hidden="true" />
             <div className="home-portal-content">
               <OverviewIntro />

@@ -487,7 +487,7 @@ export class SpatialEngine {
     return (
       target instanceof Element &&
       !!target.closest(
-        ".app-window,.work-gallery,.app-launcher,.workspace-dock,.minimized-tray,.spatial-controls,.spatial-inspector,.spatial-footer button,.spatial-footer select,.milo,dialog",
+        ".app-window,.work-gallery,.app-launcher,.workspace-dock,.minimized-tray,.spatial-controls,.spatial-inspector,.spatial-footer button,.spatial-footer select,.milo,.milo-agent,dialog",
       )
     );
   }

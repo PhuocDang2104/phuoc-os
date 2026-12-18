@@ -10,7 +10,11 @@ export type ChatLine = {
 };
 
 const configured = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
-const base = configured || (process.env.NODE_ENV === "development" ? "http://localhost:8000" : "");
+// Migrate the retired production endpoint while older Vercel environments
+// still point at VNPT. Custom API hosts and the Docker /api proxy stay intact.
+const base = configured === "https://phuoc-os.14-225-168-28.sslip.io/api"
+  ? "https://phuoc-os.34-87-189-25.sslip.io"
+  : configured || (process.env.NODE_ENV === "development" ? "http://localhost:8000" : "");
 
 export async function checkMiloConnection(signal?: AbortSignal): Promise<boolean> {
   if (!base) return false;

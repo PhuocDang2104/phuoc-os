@@ -140,7 +140,12 @@ SECRET_KEY vì chưa có authentication. Chat Groq dùng `GROQ_API_KEY` riêng �
 4. Caddy có sẵn trên VM reverse proxy API domain về `127.0.0.1:8000`.
 5. Vercel dùng **Root Directory: `frontend`**, framework Next.js. Nếu override
    Build Command, dùng `npm run build` để chạy cả bước copy WASM.
-6. Đặt `NEXT_PUBLIC_API_URL` khi thêm tính năng gọi API; Home hiện không cần biến này.
+6. Trong Vercel, chọn **Settings → Environment Variables → Production**, đặt
+   `NEXT_PUBLIC_API_URL=https://phuoc-os.34-87-189-25.sslip.io` và redeploy.
+   Frontend tự nối `/ai/status` và `/ai/chat`. Kiểm tra trạng thái ở
+   [Milo trên Google Cloud](https://phuoc-os.34-87-189-25.sslip.io/ai/status).
+   Chỉ đặt `GROQ_API_KEY`, `GROQ_API_KEY_2` và `GROQ_API_KEY_3` trong file
+   môi trường Docker Compose trên máy chủ backend.
 
 Xem `docs/implementation.md` cho quyết định kỹ thuật và các phần còn chờ dữ liệu.
 Không có Caddy container hoặc cấu hình host Caddy bị ghi đè trong repo.

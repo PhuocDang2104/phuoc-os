@@ -334,7 +334,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <button
               className="icon-button"
               aria-label="Talk to Milo, the workspace companion"
-              title="Ask Milo"
+              title="Ask Agent"
               onClick={() => window.dispatchEvent(new Event("milo:chat"))}
               disabled={!hydrated}
             >

@@ -4,7 +4,9 @@ The slow logo strip and ink motion draw on [Quan Hoang’s portfolio](https://qu
 
 ## Ink
 
-Run `node scripts/render-ink.mjs` from `frontend` to regenerate `public/portfolio/ink.webp`. The chapters share this image. Adjust `--ink-strength` in `frontend/styles/overview.css` to change its opacity. The contact section loads its WebGL renderer on entry and uses a static image when WebGL is unavailable or motion is disabled.
+Run `node scripts/render-ink.mjs` from `frontend` to regenerate `public/portfolio/ink.webp`. The chapters share this image. Adjust `--ink-strength` in `frontend/styles/overview.css` to change its opacity in the reading sections.
+
+The banner and contact section load a WebGL shader on entry. Scroll position moves the pigment downstream with a damped response. The two overlapping texture samples drift at different rates and fade out before each loop. Both sections use a static image when WebGL is unavailable or motion is disabled.
 
 ## Organizations
 

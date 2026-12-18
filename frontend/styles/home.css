@@ -177,6 +177,18 @@
     bottom: auto;
   }
 }
+@media (max-width: 520px) {
+  .home-scroll-cue {
+    left: 12px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    height: 42px;
+    gap: 6px;
+    padding: 0 10px;
+    transform: none;
+    font-size: clamp(8px, 2.55vw, 11px);
+    letter-spacing: 0.03em;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .home-scroll-cue,
   .home-scroll-cue span,

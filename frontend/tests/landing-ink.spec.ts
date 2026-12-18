@@ -53,6 +53,26 @@ test("ink follows scroll and stops when motion is paused", async ({ page }) => {
   await expect(page.locator(".ov-contact-email")).toHaveAttribute("href", "mailto:phuoc.dang2104@gmail.com");
 });
 
+test("banner current advances with the reveal and pauses with reduced motion", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('.os-shell[data-hydrated="true"]').waitFor();
+  const banner = page.locator(".ov-banner-stream canvas");
+  await page.locator("#overview").evaluate((portal) => {
+    const track = portal.closest<HTMLElement>(".home-hero-track")!;
+    if (track.dataset.scrollReady === "true") {
+      const stage = portal.parentElement!;
+      window.scrollTo(0, (track.offsetHeight - stage.offsetHeight) * 0.8);
+    } else {
+      portal.scrollIntoView({ block: "center" });
+    }
+  });
+  await expect(banner).toHaveAttribute("data-ready", "");
+  await expect(banner).toBeInViewport();
+  await expect(banner).toHaveCSS("pointer-events", "none");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(banner).not.toHaveAttribute("data-ready");
+});
+
 test("contact retains the ink texture without WebGL", async ({ page }) => {
   await page.addInitScript(() => {
     const getContext = HTMLCanvasElement.prototype.getContext;

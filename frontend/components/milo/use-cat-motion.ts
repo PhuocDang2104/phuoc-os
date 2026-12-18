@@ -60,7 +60,7 @@ export function useCatMotion({
       let idleStep = 0;
       const dockWidth = 110;
       const dockHeight = 80;
-      const target = () => ({ x: innerWidth - dockWidth - 16, y: innerHeight - dockHeight - 35 });
+      const target = () => ({ x: innerWidth - dockWidth - 19, y: innerHeight - dockHeight - 61 });
       const rest = () => {
         if (!active || paused || reducedMotion) return;
         const gestures: CatAction[] = ["sit", "groom", "sit", "lie", "sleep", "stretch"];
@@ -232,7 +232,7 @@ export function useCatMotion({
         h: rect.height || 98,
         top: (document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 38) + 8,
         floor:
-          (gallery ? innerHeight - gallery.offsetHeight - 14 : innerHeight - 24) -
+          (gallery ? innerHeight - gallery.offsetHeight - 14 : innerHeight - 61) -
           (rect.height || 98),
         maxX: innerWidth - (rect.width || 136) - 4,
       };
@@ -1104,7 +1104,7 @@ export function useCatMotion({
         event.button !== 0 ||
         paused ||
         target.closest(
-          ".milo, .milo-dialog, .topbar, .spatial-controls, .spatial-inspector, .spatial-footer, canvas:not(.neural-field):not(.spatial-canvas), dialog, .gallery-rail",
+          ".milo, .milo-agent, .milo-dialog, .topbar, .spatial-controls, .spatial-inspector, .spatial-footer, canvas:not(.neural-field):not(.spatial-canvas), dialog, .gallery-rail",
         )
       )
         return;
