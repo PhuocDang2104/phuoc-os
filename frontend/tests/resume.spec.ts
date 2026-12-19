@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { test, expect } from "@playwright/test";
 
 test("Home opens only the full-width CV with optional page fit", async ({ page, request }) => {
@@ -39,10 +40,15 @@ test("Home opens only the full-width CV with optional page fit", async ({ page, 
   expect(fitted.y + fitted.height).toBeLessThanOrEqual(viewport.y + viewport.height + 1);
   const downloadEvent = page.waitForEvent("download");
   await resume.getByRole("link", { name: "Download", exact: true }).click();
-  expect((await downloadEvent).suggestedFilename()).toBe("DangNhuPhuoc_FresherAIEngineer.pdf");
+  expect((await downloadEvent).suggestedFilename()).toBe("DangNhuPhuoc_AI_Research_CV.pdf");
   const pdf = await request.get("/resume.pdf");
   expect(pdf.status()).toBe(200);
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
   expect(pdf.headers()["x-frame-options"]).toBe("SAMEORIGIN");
-  expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  const body = await pdf.body();
+  expect(body.subarray(0, 5).toString()).toBe("%PDF-");
+  const version = createHash("sha256").update(body).digest("hex").slice(0, 12);
+  for (const [index, image] of (await images.all()).entries()) {
+    await expect(image).toHaveAttribute("src", `/documents/resume/page-${index + 1}-${version}.webp`);
+  }
 });

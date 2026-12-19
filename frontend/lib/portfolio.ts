@@ -9,7 +9,7 @@ export const profile = {
   github: "https://github.com/PhuocDang2104",
   linkedin: "https://www.linkedin.com/in/dangnhuphuoc/",
   resume: "/resume.pdf",
-  resumeFilename: "DangNhuPhuoc_FresherAIEngineer.pdf",
+  resumeFilename: "DangNhuPhuoc_AI_Research_CV.pdf",
   portrait: "/portrait-github.png",
   bio: "I build intelligent systems across hardware, firmware, machine learning, and real-world deployment.",
   focus: ["Edge AI", "Computer Vision", "Embedded Systems"],

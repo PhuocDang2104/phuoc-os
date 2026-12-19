@@ -21,5 +21,6 @@ test-results/
 playwright-report/
 .artifacts/
 frontend/public/ort/
+frontend/public/resume.pdf
 *.log
 .DS_Store

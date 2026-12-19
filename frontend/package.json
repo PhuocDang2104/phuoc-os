@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "predev": "node scripts/copy-ort.mjs",
-    "prebuild": "node scripts/copy-ort.mjs",
+    "predev": "node scripts/fetch-resume.mjs && node scripts/copy-ort.mjs",
+    "prebuild": "node scripts/fetch-resume.mjs && node scripts/copy-ort.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
